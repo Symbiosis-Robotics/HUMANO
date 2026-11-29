@@ -30,8 +30,7 @@ Section 3.1 of the revised HUMANO manuscript credits iTHOR scenes distributed th
 | --- | --- |
 | Hero videos | B-8 episode 5 (FloorPlan307), L-9 episode 7 (FloorPlan4), O-2 episode 49 (FloorPlan308), and C-2 episodes 41 and 17 (FloorPlan17 and FloorPlan8). The B-8 episode uses the Extwin-marked box model `box/box_007`. |
 | Overview room stills in `resources/images/scenes/` | Kitchen · FloorPlan10, living room · FloorPlan218, bedroom · FloorPlan325. The overview renderer loads each room from the MolmoSpaces iTHOR background collection. |
-| Data Pipeline operator photo (`resources/images/pipeline/pico-operator.png`) | Operator pose reference from Figure 3(a) of the revised HUMANO manuscript. |
-| Data Pipeline simulation stills (`mujoco_third.png`, `isaac_third.png`) | HUMANO task L-2, episode 24, frame 1654 in iTHOR FloorPlan8. Both show the same replay from the same third-person camera. |
+| Data Pipeline figure (`resources/images/pipeline/humano-data-pipeline.pdf`, with a PNG preview) | Figure 3 from the HUMANO manuscript, supplied by the authors. Includes PICO teleoperation, SONIC control, MuJoCo simulation, and Isaac Sim rendering. Scene and object sources are credited above. |
 | HUMANO-Plus A-1 Background in `resources/ood/A-1/` | FloorPlan19 (reference), FloorPlan13, FloorPlan21 and FloorPlan28 (held-out backgrounds). |
 | HUMANO-Plus A-1 Distractors in `resources/ood/A-1/distractors-thor.mp4` | `Soap_Bar_1`, `Bowl_1`, `Potato_1`, `Mug_1`, and `Pepper_Shaker_1` from Ai2’s MolmoSpaces THOR object collection. |
 

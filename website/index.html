@@ -119,24 +119,10 @@
 </section>
 <section class="tasks-preview section-shell" id="tasks" aria-labelledby="tasks-title"><div class="section-top"><p class="eyebrow">02 / TASK EXPLORER</p><div class="section-heading-grid"><h2 id="tasks-title">Eight suites.<br><em>One capability map.</em></h2><p>Explore the structure behind HUMANO's 100 tasks. Each suite captures a distinct source of difficulty in humanoid loco-manipulation.</p></div></div><div class="suite-grid" id="suite-grid"></div><div class="tasks-preview-bottom"><div><span class="kicker-small">FULL TASK CATALOG</span><p>Search by task, skill, environment ID, or instruction. Inspect variants without manually segmenting video timelines.</p></div><a class="arrow-link" href="tasks.html">Explore all 100 tasks <span>↗</span></a></div></section>
 <section class="pipeline-section section-shell" id="pipeline" aria-labelledby="pipeline-title"><div class="section-top"><p class="eyebrow">03 / DATA PIPELINE</p><div class="section-heading-grid"><h2 id="pipeline-title">Demonstration Collection<br><em>and Rendering</em></h2><p>Human teleoperation generates robot demonstrations in simulation. Saved states are replayed offline to render egocentric images and assemble multimodal training trajectories.</p></div></div>
-<div class="pipeline-card"><div class="pipeline-label"><span>01 / DEMONSTRATION COLLECTION & RENDERING</span><span>REPRESENTATIVE SONIC PATH</span></div><div class="flow-main">
-<div class="flow-node"><span class="flow-icon" data-icon="person-standing"></span><b>PICO VR</b><small>Human teleoperation</small></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><span class="flow-icon" data-icon="waypoints"></span><b>SONIC</b><small>Encode motion; decode to body commands</small><span class="micro-pill">64-D MOTION LATENT</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><span class="flow-icon" data-icon="bot"></span><b>MuJoCo</b><small>Physics execution; save robot and object states</small></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><span class="flow-icon" data-icon="monitor-play"></span><b>Isaac Sim</b><small>Replay saved states offline; render egocentric RGB</small></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node flow-node-last"><span class="flow-icon" data-icon="database"></span><b>HUMANO Data</b><small>Images · State · Actions · Language</small></div>
-</div><div class="flow-footnotes"><span><span class="footnote-dot"></span> Hand commands are collected separately from SONIC body-motion control.</span><span><span class="footnote-dot"></span> Isaac Sim rendering is an offline replay step, not part of the live MuJoCo control loop.</span><span><span class="footnote-dot"></span> HUMANO also supports demonstration collection with the AMO and TWIST2 whole-body controllers.</span></div>
-<div class="pipeline-stills" role="group" aria-label="Operator pose reference and demonstration replay">
-  <figure>
-    <img src="resources/images/pipeline/pico-operator.png" width="519" height="693" alt="A standing PICO operator holds the right controller in front of the torso." loading="lazy">
-    <figcaption>PICO operator · Pose reference</figcaption>
-  </figure>
-  <figure>
-    <img src="resources/images/pipeline/mujoco_third.png" width="960" height="640" alt="In MuJoCo, the robot holds a plate over an open drawer." loading="lazy">
-    <figcaption>MuJoCo · Recorded state</figcaption>
-  </figure>
-  <figure>
-    <img src="resources/images/pipeline/isaac_third.png" width="960" height="640" alt="In the rendered kitchen, the same robot holds the plate above the drawer." loading="lazy">
-    <figcaption>Isaac Sim · Rendered state</figcaption>
-  </figure>
-</div>
-<p class="pipeline-stills-caption">The two simulations show the same moment in task L-2, placing a plate into a drawer. Both use the same third-person camera (episode 24, frame 1654).</p>
+<div class="pipeline-card"><div class="pipeline-label"><span>01 / DEMONSTRATION COLLECTION & RENDERING</span><span>REPRESENTATIVE SONIC PATH</span></div><a class="pipeline-figure" href="resources/images/pipeline/humano-data-pipeline.pdf" target="_blank" rel="noopener" aria-label="Open the demonstration collection and rendering pipeline PDF">
+<img src="resources/images/pipeline/humano-data-pipeline.png" width="2844" height="913" alt="SONIC-based whole-body demonstration collection in MuJoCo, followed by state replay and egocentric rendering in Isaac Sim." loading="lazy">
+<span>View full-resolution PDF ↗</span>
+</a><div class="flow-footnotes"><span><span class="footnote-dot"></span> Hand commands are collected separately from SONIC body-motion control.</span><span><span class="footnote-dot"></span> Isaac Sim rendering is an offline replay step, not part of the live MuJoCo control loop.</span><span><span class="footnote-dot"></span> HUMANO also supports demonstration collection with the AMO and TWIST2 whole-body controllers.</span></div>
 <div class="flow-divider"></div><div class="pipeline-label"><span>02 / UNIFIED POLICY EXECUTION</span><span>SHARED EVALUATION PATH</span></div><p class="pipeline-execution-note">In the v1 benchmark, the policy predicts a 78-dimensional action for the body and both hands.</p>
 <div class="policy-strip">
   <span>Robot Observation + Language</span><b aria-hidden="true">→</b><span>High-Level Policy</span><b aria-hidden="true">→</b>

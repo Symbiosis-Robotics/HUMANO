@@ -380,3 +380,7 @@ h1,h2,h3 {color:#292929}
 }
 .dataset-mirrors a:hover, .dataset-mirrors a:focus-visible { background: var(--soft); }
 @media (max-width: 590px) { .dataset-picker { flex: 1; min-width: 94px; } }
+
+.pipeline-figure { display: block; margin: 24px 0 22px; }
+.pipeline-figure img { display: block; width: 100%; height: auto; }
+.pipeline-figure > span { display: block; margin-top: 10px; text-align: right; font-size: 12px; color: var(--muted); }
