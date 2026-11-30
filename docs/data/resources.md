@@ -1,14 +1,10 @@
 # Install simulation resources
 
-HUMANO installs simulation resources under `data/resources/`. Install the five base archives and four supplements for the resource files used by the released tasks. The supplements supply additional objects, robot models, scenes, material libraries and corrected model references.
-
-## Download and extract
-
-Run from the HUMANO checkout, extracting the base archives before the supplements.
+Install the six resource archives into `data/resources/`. Each archive contains its complete resource category, including the specific model instances used by the released tasks. For an existing installation, download the current archives and extract with `unzip -o` to update files.
 
 ```bash
 mkdir -p data/resources
-for name in molmospaces-ithor rigid-objects unitree-g1-urdf humano_material polyfork-kitchen-bin objects-supplement robots-supplement materials-supplement scenes-supplement; do
+for name in molmospaces-ithor rigid-objects assets_articulated unitree-g1-urdf humano_material polyfork-kitchen-bin; do
   archive="resources/$name.zip"
   modelscope download --repo-type dataset SymbiosisRobotics/HUMANO "$archive" --local-dir downloads
   unzip -o "downloads/$archive" -d data/resources/
@@ -17,25 +13,17 @@ test -f data/resources/objects/articulated/006/output_mjcf/006.xml
 test -f data/resources/objects/rigid/apple/apple_001/original/output_usd/apple_001.extracted_visual.usd
 ```
 
-For Hugging Face, replace the download line with `hf download --repo-type dataset Symbiosis-Robotics/HUMANO "$archive" --local-dir downloads`. Both mirrors provide the same archives.
+For Hugging Face, replace the download line with `hf download --repo-type dataset Symbiosis-Robotics/HUMANO "$archive" --local-dir downloads`. Both mirrors provide the same resource archives. Browser downloads can be extracted using the same `unzip -o` command.
 
-If the five base archives are already installed, download and extract only `objects-supplement.zip`, `robots-supplement.zip`, `materials-supplement.zip`, and `scenes-supplement.zip`, in that order, using `unzip -o` into `data/resources/`. The supplements add missing files and replace files whose references need correction. Keep all contained paths and model instance names intact. Each supplement includes its file inventory under `package_info/`.
-
-| Supplement | Contents |
+| Archive | Contents under data/resources |
 | --- | --- |
-| `objects-supplement.zip` | Additional rigid instances, articulated models including 006–008, GraspNet resources, meshes, textures and corrected object references. |
-| `robots-supplement.zip` | Additional G1 robot MJCF, USD, URDF and mesh resources. |
-| `materials-supplement.zip` | Material libraries, textures and the matching HUMANO `material_split.npy` assignments. |
-| `scenes-supplement.zip` | Additional scene assets and corrected scene references. |
+| `rigid-objects.zip` | Rigid task objects and GraspNet resources, with their meshes, collision geometry and textures under `objects/rigid/` and `objects/graspnet/`. |
+| `assets_articulated.zip` | Articulated objects under `objects/articulated/`, including button 006, dolly 007 and drawer 008. |
+| `molmospaces-ithor.zip` | Scene catalog, iTHOR and HSSD scene resources under `scenes/`, plus referenced THOR models and textures under `objects/thor/`. |
+| `unitree-g1-urdf.zip` | Robot URDF, MJCF, USD and mesh resources under `robots/`. |
+| `humano_material.zip` | Material libraries, textures and matching HUMANO `material_split.npy` assignments under `materials/`. |
+| `polyfork-kitchen-bin.zip` | Polyfork source model and attribution under `objects/source/polyfork/kitchen_bin/`. |
 
-Download the [task ZIP](../../data/README.md) as well for demonstrations, frozen evaluation configurations, and placement bindings. Install the Python/simulator environment and SONIC components using the [installation guide](../install.md). TensorRT software is required only for configurations that select it.
+Keep all contained paths and model instance names intact. Each archive includes a file inventory under `package_info/`. The historical archive names are retained, with expanded contents as listed above.
 
-## Base archives
-
-| Archive | What it installs |
-| --- | --- |
-| `molmospaces-ithor.zip` | The scene catalog, 90 iTHOR FloorPlans covering 93 room entries, and their referenced THOR models and textures under `scenes/` and `objects/thor/`. |
-| `rigid-objects.zip` | 65 rigid object models under `objects/rigid/`: 31 apples, 30 plates and four pens, with the included visual and collision files. |
-| `unitree-g1-urdf.zip` | Three G1 URDFs (29-DoF body, Dex3 and whole-body Dex3) and the 52 STL meshes they reference under `robots/g1/`. |
-| `humano_material.zip` | The HUMANO matte-brown table material under `materials/vMaterials_2/SolidColor/`. It imports NVIDIA's MDL core definitions. |
-| `polyfork-kitchen-bin.zip` | The optional Polyfork Kitchen Bin source GLB and attribution under `objects/source/polyfork/kitchen_bin/`. The GLB has no simulated joint or collision configuration. |
+Download the [task ZIP](../../data/README.md) as well for demonstrations, frozen evaluation configurations, and placement bindings. Install the Python/simulator environment and SONIC components using the [installation guide](../install.md). Isaac supplies its built-in MDL shaders. TensorRT software is required only for configurations that select it.
