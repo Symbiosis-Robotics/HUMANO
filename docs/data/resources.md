@@ -2,6 +2,20 @@
 
 Install the six resource archives into `data/resources/`. Each archive contains its complete resource category, including the specific model instances used by the released tasks. For an existing installation, download the current archives and extract with `unzip -o` to update files.
 
+The repository download script installs all six archives automatically from Hugging Face:
+
+```bash
+bash scripts/setup/download_data.sh
+```
+
+To inspect the selected files, add `--dry-run`. To retain downloaded archives, add `--keep-zip`. The Python entry point also defaults to `data/resources/`:
+
+```bash
+python scripts/setup/download_data.py
+```
+
+For ModelScope or manual archive installation:
+
 ```bash
 mkdir -p data/resources
 for name in molmospaces-ithor rigid-objects assets_articulated unitree-g1-urdf humano_material polyfork-kitchen-bin; do

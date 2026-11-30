@@ -9,7 +9,7 @@ from urllib.request import urlopen
 
 import typer
 from dotenv import load_dotenv
-from huggingface_hub import hf_hub_download, list_repo_files, snapshot_download
+from huggingface_hub import hf_hub_download, list_repo_files
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from humano.utils.paths import canonical_resource_path  # noqa: E402
@@ -17,12 +17,21 @@ from humano.utils.resource_layers import relocate_resource_layer  # noqa: E402
 
 load_dotenv()
 
-DEFAULT_REPO_ID = "USC-PSI-Lab/SIMPLE"
+DEFAULT_REPO_ID = "Symbiosis-Robotics/HUMANO"
 DEFAULT_REPO_TYPE = "dataset"
-DEFAULT_LOCAL_DIR = "."
+DEFAULT_LOCAL_DIR = "data/resources"
 BRAINCO_REVISION = "da568324b86b74538dd1e08479103faa90dd9647"
 
 CORE_ZIPS = (
+    "resources/rigid-objects.zip",
+    "resources/assets_articulated.zip",
+    "resources/unitree-g1-urdf.zip",
+    "resources/humano_material.zip",
+    "resources/polyfork-kitchen-bin.zip",
+)
+SCENE_ZIP = "resources/molmospaces-ithor.zip"
+
+LEGACY_CORE_ZIPS = (
     "vMaterials_2.zip",
     "assets_graspnet.zip",
     "assets_objects.zip",
@@ -109,7 +118,14 @@ def _select_default_zips(
     include_scenes: bool,
     all_scenes: bool,
 ) -> list[str]:
-    zips: list[str] = [name for name in CORE_ZIPS if name in repo_files]
+    if any(name in repo_files for name in (*CORE_ZIPS, SCENE_ZIP)):
+        selected = [*CORE_ZIPS, *([SCENE_ZIP] if include_scenes else [])]
+        missing = [name for name in selected if name not in repo_files]
+        if missing:
+            raise RuntimeError(f"Missing resource archives: {', '.join(missing)}")
+        return sorted(selected)
+
+    zips: list[str] = [name for name in LEGACY_CORE_ZIPS if name in repo_files]
     if include_scenes:
         if all_scenes:
             zips.extend(
@@ -157,7 +173,7 @@ def download_from_huggingface(
         None,
         "--remote-dir",
         "-r",
-        help="A file or folder/prefix to download. Defaults to HUMANO/SIMPLE resource zips.",
+        help="A file or folder/prefix to download. Defaults to the six HUMANO resource archives.",
     ),
     local_dir: Path = typer.Option(  # noqa: B008 - Typer option declaration
         Path(DEFAULT_LOCAL_DIR),
@@ -167,11 +183,11 @@ def download_from_huggingface(
     ),
     include_scenes: bool = typer.Option(
         True,
-        help="Include the default scenes from the original SIMPLE data directory.",
+        help="Include the scene resource archive.",
     ),
     all_scenes: bool = typer.Option(
         False,
-        help="Download every scenes_hssd_*.zip from the dataset.",
+        help="Download every scenes_hssd_*.zip when using the legacy SIMPLE repository.",
     ),
     extract: bool = typer.Option(True, help="Extract downloaded zip files."),
     keep_zip: bool = typer.Option(False, help="Keep zip files after extraction."),
@@ -180,10 +196,9 @@ def download_from_huggingface(
         False, "--brainco", help="Install only fixed official Revo2 assets for hand-type brainco."
     ),
 ) -> None:
-    """Download HUMANO/SIMPLE data from Hugging Face.
+    """Download the complete HUMANO resource archives from Hugging Face.
 
-    With no arguments this downloads the common resource zips from
-    USC-PSI-Lab/SIMPLE and extracts them into the current data directory.
+    With no arguments, install all six archives into data/resources/.
     """
 
     if brainco:
@@ -202,21 +217,7 @@ def download_from_huggingface(
             targets = [remote_dir]
         else:
             prefix = remote_dir.rstrip("/") + "/"
-            if dry_run:
-                print(f"Would download {prefix} from {repo_id}")
-                return
-            local_path = snapshot_download(
-                repo_id=repo_id,
-                allow_patterns=f"{remote_dir.rstrip('/')}/**",
-                local_dir=str(local_dir),
-                repo_type=repo_type,
-                token=_hf_token(),
-            )
-            for filename in repo_files:
-                if filename.startswith(prefix):
-                    _install_downloaded_resource(local_dir, filename)
-            print("Downloaded folder to:", local_path)
-            return
+            targets = sorted(name for name in repo_files if name.startswith(prefix))
     else:
         targets = _select_default_zips(
             repo_files,
