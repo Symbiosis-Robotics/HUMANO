@@ -1,8 +1,36 @@
 # Install simulation resources
 
-HUMANO installs simulation resources under `data/resources/`. For offline training on the recorded videos and demonstrations, download the [task archive](../../data/README.md). For simulation, also install the resources used by the task and its robot configuration. The task ZIP supplies the frozen evaluation bindings.
+HUMANO installs simulation resources under `data/resources/`. Install the five base archives and four supplements for the resource files used by the released tasks. The supplements supply additional objects, robot models, scenes, material libraries and corrected model references.
 
-## Resource archives
+## Download and extract
+
+Run from the HUMANO checkout, extracting the base archives before the supplements.
+
+```bash
+mkdir -p data/resources
+for name in molmospaces-ithor rigid-objects unitree-g1-urdf humano_material polyfork-kitchen-bin objects-supplement robots-supplement materials-supplement scenes-supplement; do
+  archive="resources/$name.zip"
+  modelscope download --repo-type dataset SymbiosisRobotics/HUMANO "$archive" --local-dir downloads
+  unzip -o "downloads/$archive" -d data/resources/
+done
+test -f data/resources/objects/articulated/006/output_mjcf/006.xml
+test -f data/resources/objects/rigid/apple/apple_001/original/output_usd/apple_001.extracted_visual.usd
+```
+
+For Hugging Face, replace the download line with `hf download --repo-type dataset Symbiosis-Robotics/HUMANO "$archive" --local-dir downloads`. Both mirrors provide the same archives.
+
+If the five base archives are already installed, download and extract only `objects-supplement.zip`, `robots-supplement.zip`, `materials-supplement.zip`, and `scenes-supplement.zip`, in that order, using `unzip -o` into `data/resources/`. The supplements add missing files and replace files whose references need correction. Keep all contained paths and model instance names intact. Each supplement includes its file inventory under `package_info/`.
+
+| Supplement | Contents |
+| --- | --- |
+| `objects-supplement.zip` | Additional rigid instances, articulated models including 006–008, GraspNet resources, meshes, textures and corrected object references. |
+| `robots-supplement.zip` | Additional G1 robot MJCF, USD, URDF and mesh resources. |
+| `materials-supplement.zip` | Material libraries, textures and the matching HUMANO `material_split.npy` assignments. |
+| `scenes-supplement.zip` | Additional scene assets and corrected scene references. |
+
+Download the [task ZIP](../../data/README.md) as well for demonstrations, frozen evaluation configurations, and placement bindings. Install the Python/simulator environment and SONIC components using the [installation guide](../install.md). TensorRT software is required only for configurations that select it.
+
+## Base archives
 
 | Archive | What it installs |
 | --- | --- |
@@ -11,22 +39,3 @@ HUMANO installs simulation resources under `data/resources/`. For offline traini
 | `unitree-g1-urdf.zip` | Three G1 URDFs (29-DoF body, Dex3 and whole-body Dex3) and the 52 STL meshes they reference under `robots/g1/`. |
 | `humano_material.zip` | The HUMANO matte-brown table material under `materials/vMaterials_2/SolidColor/`. It imports NVIDIA's MDL core definitions. |
 | `polyfork-kitchen-bin.zip` | The optional Polyfork Kitchen Bin source GLB and attribution under `objects/source/polyfork/kitchen_bin/`. The GLB has no simulated joint or collision configuration. |
-
-Download the selected ZIPs from the `resources/` folder of the [HUMANO dataset on ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO). From the HUMANO checkout, install the iTHOR scenes with:
-
-```bash
-archive='resources/molmospaces-ithor.zip'
-modelscope download --repo-type dataset SymbiosisRobotics/HUMANO "$archive" --local-dir downloads
-mkdir -p data/resources
-unzip "downloads/$archive" -d data/resources/
-test -f data/resources/scenes/molmo_ithor_ithor120_background/scene_catalog.json
-```
-
-For a browser download, use the saved ZIP path in the same extraction command. Extract each selected archive to the same destination. Each ZIP carries its own file list, sources, revisions and attribution under `package_info/`.
-
-## Additional dependencies
-
-The archives cover the selections in the table. Depending on the task, evaluation can also require other task objects, a simulation-ready robot MJCF or USD, the SONIC decoder, or a material library and the matching `material_split.npy`. Use the [installation guide](../install.md) for SONIC and the [data layout guide](../../data/README.md) for expected paths.
-
-- For HSSD scenes and GraspNet objects or grasps, obtain the required files from their upstream distributions under the applicable terms. [HSSD](https://huggingface.co/datasets/hssd/hssd-hab) · [GraspNet](https://graspnet.net/datasets.html)
-- For tasks using NVIDIA materials, the reference installation uses vMaterials 2.2.1. Install the library and use the matching HUMANO material assignments. TensorRT is a separate dependency for configurations that select it. [NVIDIA vMaterials](https://developer.nvidia.com/vmaterials) · [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt/download)
