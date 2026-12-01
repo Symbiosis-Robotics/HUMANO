@@ -29,10 +29,10 @@ Section 3.1 of the revised HUMANO manuscript credits iTHOR scenes distributed th
 | Site media | Asset identifiers in the render records |
 | --- | --- |
 | Hero videos | B-8 episode 5 (FloorPlan307), L-9 episode 7 (FloorPlan4), O-2 episode 49 (FloorPlan308), and C-2 episodes 41 and 17 (FloorPlan17 and FloorPlan8). The B-8 episode uses the Extwin-marked box model `box/box_007`. |
-| Overview room stills in `resources/images/scenes/` | Kitchen · FloorPlan10, living room · FloorPlan218, bedroom · FloorPlan325. The overview renderer loads each room from the MolmoSpaces iTHOR background collection. |
-| Data Pipeline figure (`resources/images/pipeline/humano-data-pipeline.pdf`, with a PNG preview) | Figure 3 from the HUMANO manuscript, supplied by the authors. Includes PICO teleoperation, SONIC control, MuJoCo simulation, and Isaac Sim rendering. Scene and object sources are credited above. |
-| HUMANO-Plus A-1 Background in `resources/ood/A-1/` | FloorPlan19 (reference), FloorPlan13, FloorPlan21 and FloorPlan28 (held-out backgrounds). |
-| HUMANO-Plus A-1 Distractors in `resources/ood/A-1/distractors-thor.mp4` | `Soap_Bar_1`, `Bowl_1`, `Potato_1`, `Mug_1`, and `Pepper_Shaker_1` from Ai2’s MolmoSpaces THOR object collection. |
+| Overview room stills in `assets/images/scenes/` | Kitchen · FloorPlan10, living room · FloorPlan218, bedroom · FloorPlan325. The overview renderer loads each room from the MolmoSpaces iTHOR background collection. |
+| Data Pipeline figure (`assets/images/pipeline/humano-data-pipeline.pdf`, with a PNG preview) | Figure 3 from the HUMANO manuscript, supplied by the authors. Includes PICO teleoperation, SONIC control, MuJoCo simulation, and Isaac Sim rendering. Scene and object sources are credited above. |
+| HUMANO-Plus A-1 Background in `assets/ood/A-1/` | FloorPlan19 (reference), FloorPlan13, FloorPlan21 and FloorPlan28 (held-out backgrounds). |
+| HUMANO-Plus A-1 Distractors in `assets/ood/A-1/distractors-thor.mp4` | `Soap_Bar_1`, `Bowl_1`, `Potato_1`, `Mug_1`, and `Pepper_Shaker_1` from Ai2’s MolmoSpaces THOR object collection. |
 
 **Distractor asset credit.** Allen Institute for AI (Ai2), AI2-THOR and MolmoSpaces. The five THOR meshes were oriented and positioned on the tabletop and rendered into the A-1 replay by HUMANO. The THOR subset is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [MolmoSpaces dataset and license](https://huggingface.co/datasets/allenai/molmospaces#license).
 

@@ -5,6 +5,6 @@ const local = path => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig({
   base: './',
-  server: { fs: { allow: [local('.'), local('../resources')] } },
+  server: { fs: { allow: [local('.'), local('../assets')] } },
   build: { rollupOptions: { input: { home: local('index.html'), tasks: local('tasks.html') } } }
 });

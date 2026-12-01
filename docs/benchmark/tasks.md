@@ -1,6 +1,6 @@
 # Task Catalog
 
-HUMANO defines 100 benchmark task entries across eight suites, using 70 distinct environment IDs. The [machine-readable catalog](../../resources/task_catalog_100.csv) lists the same task numbers and environment IDs. Download the archive for the suite and task you want to train or evaluate. See [task archives](../../data/README.md#download-and-extract-a-task).
+HUMANO defines 100 benchmark task entries across eight suites, using 70 distinct environment IDs. The [machine-readable catalog](../../assets/task_catalog_100.csv) lists the same task numbers and environment IDs.
 
 | Suite | Tasks |
 | --- | ---: |
@@ -24,14 +24,10 @@ HUMANO defines 100 benchmark task entries across eight suites, using 70 distinct
   `movement=true` and requires walking to the interaction position; use Movement
   data for this suite.
 - Object contains 10 environments with 27 object branches, counted as 10 entries.
-- B-1 does not require one-handed execution; B-2 explicitly requires both hands.
-  In L-15, the apple must remain inside the basket after placement on the floor.
-
-### C-9 naming
-
-C-9 retains the registered ID `G1WholebodyConditionClearChairAndPushDollyTeleop-v0` for compatibility. Its task is to **push the chair toward the table with a dolly as an obstacle**. The `block` and `clear` branches change the dolly's initial position; moving the dolly is not required. Success checks chair displacement, tilt, lift, and sustained stability.
 
 ## Basic (10)
+
+B-1 does not require one-handed execution; B-2 requires both hands.
 
 | Number | Environment ID | Task |
 | --- | --- | --- |
@@ -88,6 +84,8 @@ C-9 retains the registered ID `G1WholebodyConditionClearChairAndPushDollyTeleop-
 
 ## Long (20)
 
+In L-15, the apple must remain inside the basket after placement on the floor.
+
 | Number | Environment ID | Task |
 | --- | --- | --- |
 | L-1 | `G1WholebodyLongTableAppleToDrawerTeleop-v0` | Put the apple from the table into the drawer |
@@ -140,6 +138,10 @@ C-9 retains the registered ID `G1WholebodyConditionClearChairAndPushDollyTeleop-
 | C-8 | `G1WholebodyConditionBreadToPlateOrTrayTeleop-v0` | Choose the plate or tray according to whether the plate is empty |
 | C-9 | `G1WholebodyConditionClearChairAndPushDollyTeleop-v0` | Push the chair with a dolly as an obstacle |
 | C-10 | `G1WholebodyConditionBookToOccupiedShelfLayerTeleop-v0` | Place the book according to the occupied bookshelf layer |
+
+### C-9 naming
+
+C-9 retains the registered ID `G1WholebodyConditionClearChairAndPushDollyTeleop-v0` for compatibility. Its task is to **push the chair toward the table with a dolly as an obstacle**. The `block` and `clear` branches change the dolly's initial position; moving the dolly is not required. Success checks chair displacement, tilt, lift, and sustained stability.
 
 ## Object (10)
 

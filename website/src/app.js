@@ -1,7 +1,7 @@
 import content from './content.json';
-import registry from '../../resources/data/task_metadata.json';
-import taskDemos from '../../resources/data/task_demos.json';
-import results from '../../resources/data/benchmark_results.json';
+import registry from '../../assets/data/task_metadata.json';
+import taskDemos from '../../assets/data/task_demos.json';
+import results from '../../assets/data/benchmark_results.json';
 
 const D = {
   ...content,
@@ -79,7 +79,7 @@ function media(cfg, text, {light=false,autoplay=false}={}){
 }
 function setupNav(){const button=$('#mobile-menu');if(button)button.addEventListener('click',()=>{const nav=$('.main-nav');const opened=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(opened));button.setAttribute('aria-label',opened?'Close navigation':'Open navigation')})}
 function hero(){const box=$('#hero-mosaic');if(!box)return;box.innerHTML=D.hero.map(t=>`<div class="hero-tile ${t.video?'':'is-empty'}">${media({video:t.video,poster:t.poster},t.video?t.title+' demonstration':'DEMONSTRATION PENDING',{autoplay:true})}<div class="hero-tile-bottom"><div><small>${esc(t.suite)}</small><br><b>${esc(t.title)}</b></div><span class="task-id">${esc(t.id)}</span></div></div>`).join('')}
-function illustration(group,name,extension){return 'resources/illustrations/'+group+'/'+name.toLowerCase().replaceAll(' ','-')+'.'+extension}
+function illustration(group,name,extension){return 'assets/illustrations/'+group+'/'+name.toLowerCase().replaceAll(' ','-')+'.'+extension}
 function suites(){const box=$('#suite-grid');if(!box)return;box.innerHTML=D.suites.map(s=>`<a class="suite-card" href="tasks.html?suite=${encodeURIComponent(s.name)}"><span class="suite-no">${esc(s.no)} / CAPABILITY SUITE</span><img class="suite-art" src="${illustration('task-suites',s.name,'png')}" alt="" loading="lazy"><div><strong>${esc(s.name)}</strong><p>${esc(s.summary)}</p><span class="suite-count">${s.count} TASKS ↗</span></div></a>`).join('')}
 let currentOOD=0;
 function oodPanel(i){const f=D.ood[i];currentOOD=i;const buttons=$('#ood-tabs');if(!buttons)return;buttons.querySelectorAll('button').forEach((el,j)=>{el.classList.toggle('is-active',j===i);el.setAttribute('aria-selected',String(j===i))});$('#ood-number').textContent=String(i+1).padStart(2,'0')+' / 07';$('#ood-factor-title').textContent=f.name;$('#ood-illustration').src=illustration('ood-settings',f.name,'png');$('#ood-camera-note').textContent=f.note;

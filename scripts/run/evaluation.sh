@@ -66,7 +66,6 @@ case "$SONIC_MODE" in
         --episode-start 0 \
         --port 22085 \
         --sonic-mode native \
-        --seed 42 \
         --deterministic \
         --fast
     ;;

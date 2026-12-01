@@ -1,36 +1,15 @@
 # HUMANO Documentation
 
-HUMANO supports dataset processing and policy evaluation for the G1 humanoid. MuJoCo provides physics, Isaac Sim renders scenes and cameras, and SONIC/WBC controls the robot. Train policies in their own environments and evaluate them through HUMANO's policy interface.
+Install HUMANO, prepare its assets and dataset, then connect and evaluate a policy.
 
-## Quick Start
-
-Follow the [three-step walkthrough](quickstart.md) to evaluate your own policy:
-
-1. **Set up the environment:** [install HUMANO](install.md), SONIC, and scene assets.
-2. **Prepare your model and data:** use the [model and dataset guide](models.md)
-   to match fields, implement an adapter, and start your inference service.
-3. **Run evaluation:** complete a single-task run, then use the
-   [evaluation guide](benchmark/evaluation.md) for suite runs and reporting.
-
-Datasets, scene assets, and model weights are separate from the code repository. Use matching resource versions; example paths are local paths, not download links.
-
-## Guides
-
-| Goal | Guide |
+| Guide | Contents |
 | --- | --- |
-| Install dependencies | [Installation](install.md) |
-| Complete the three-step setup and first run | [Quick Start](quickstart.md) |
-| Download and extract a training and evaluation task | [Task archives](../data/README.md#download-and-extract-a-task) |
-| Browse tasks and suites | [Task catalog](benchmark/tasks.md) |
-| Use datasets or connect a policy | [Models and datasets](models.md) |
-| Set task instructions | [Language fields](data/language-fields.md) |
-| Understand scene splits | [Scene splits](data/scene_split.md) |
-| Evaluate a policy | [Evaluation](benchmark/evaluation.md) |
+| [Installation](install.md) | Environment, SONIC models and optional runtime configuration |
+| [Simulation Assets](data/resources.md) | Robot, scene, object and material downloads |
+| [Dataset Download](../data/README.md) | Full dataset, individual suites and single tasks |
+| [Data Format and Splits](data/format.md) | Fields, instructions, scene bindings and policy mapping |
+| [Policy Integration and Evaluation](benchmark/evaluation.md) | Built-in/custom policies, single task, suites, full dataset and scoring |
+| [Task Catalog](benchmark/tasks.md) | All 100 task entries and environment IDs |
+| [Third-party Notices](third-party-notices.md) | Attribution and resource licenses |
 
-For a custom policy, start with the [adapter template](../baselines/examples/policy_adapter.py) and [examples](../baselines/examples/README.md). See [Models and datasets](models.md) for observation and action formats, session reset, and troubleshooting.
-
-## Reproducibility and licenses
-
-Record the code commit, dataset version, checkpoint, and evaluation settings. Compare policies on the same tasks, initial states, seeds and budgets. Report per-task successes and episode counts.
-
-See the [code license](../license.md). Datasets, scene assets, and third-party models retain their own license and citation requirements.
+For a first integration check, run the [single-task smoke test](benchmark/evaluation.md#single-task-evaluation). Published scores are in the [project README](../README.md#leaderboard).

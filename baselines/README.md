@@ -29,5 +29,5 @@ standard library; installing HUMANO's simulation dependencies is unnecessary.
 HUMANO evaluates through the shared SONIC-token Agent using
 `--external-server --policy remote`. Model-specific preprocessing and output
 conversion live in the model adapter, not a new evaluation Agent.
-See [the integration guide](../docs/models.md) for both launch commands, field
-and action ordering, and a local LeRobot batch example.
+See [the integration guide](../docs/benchmark/evaluation.md#observation-and-action-interface) for both launch commands, field
+and action ordering.

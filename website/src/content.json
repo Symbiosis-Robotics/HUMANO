@@ -1,6 +1,6 @@
 {
   "resourceLinks": {
-    "paper": "",
+    "paper": "https://arxiv.org/pdf/2611.41337",
     "code": "https://github.com/Symbiosis-Robotics/HUMANO",
     "huggingface": "https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO",
     "modelscope": "https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO",
@@ -70,43 +70,43 @@
       "id": "B-8",
       "title": "Box Lifting",
       "suite": "Basic",
-      "video": "resources/videos/tasks/B-8/episode-000005-right.mp4",
+      "video": "assets/videos/tasks/B-8/episode-000005-right.mp4",
       "poster": ""
     },
     {
       "id": "L-9",
       "title": "Basket and Apple",
       "suite": "Long-Horizon",
-      "video": "resources/videos/tasks/L-9/episode-000007-left.mp4",
+      "video": "assets/videos/tasks/L-9/episode-000007-left.mp4",
       "poster": ""
     },
     {
       "id": "O-2",
       "title": "Bimanual Object Grasping",
       "suite": "Object",
-      "video": "resources/videos/tasks/O-2/episode-000049-ego-trim.mp4",
+      "video": "assets/videos/tasks/O-2/episode-000049-ego-trim.mp4",
       "poster": ""
     },
     {
       "id": "C-2",
       "title": "Conditional Drawer",
       "suite": "Conditional",
-      "video": "resources/videos/tasks/C-2/closed-open-ego-trim2.mp4",
+      "video": "assets/videos/tasks/C-2/closed-open-ego-trim2.mp4",
       "poster": ""
     }
   ],
   "taskMedia": {
     "B-8": {
-      "video": "resources/videos/tasks/B-8/episode-000005-right.mp4"
+      "video": "assets/videos/tasks/B-8/episode-000005-right.mp4"
     },
     "L-9": {
-      "video": "resources/videos/tasks/L-9/episode-000007-left.mp4"
+      "video": "assets/videos/tasks/L-9/episode-000007-left.mp4"
     },
     "O-2": {
-      "video": "resources/videos/tasks/O-2/episode-000049-ego-trim.mp4"
+      "video": "assets/videos/tasks/O-2/episode-000049-ego-trim.mp4"
     },
     "C-2": {
-      "video": "resources/videos/tasks/C-2/closed-open-ego-trim2.mp4"
+      "video": "assets/videos/tasks/C-2/closed-open-ego-trim2.mp4"
     }
   },
   "ood": [
@@ -118,8 +118,8 @@
       "fixed": "Task objective, relevant objects, and robot initialization.",
       "evaluates": "Robustness to visual and physical clutter.",
       "media": {
-        "id": "resources/ood/A-1/background-id-full.mp4",
-        "ood": "resources/ood/A-1/distractors-thor.mp4",
+        "id": "assets/ood/A-1/background-id-full.mp4",
+        "ood": "assets/ood/A-1/distractors-thor.mp4",
         "type": "video"
       },
       "task": "A-1 · Apple into basket",
@@ -133,21 +133,21 @@
       "fixed": "Scene geometry, object states, and task objective.",
       "evaluates": "Robustness to illumination variation.",
       "media": {
-        "id": "resources/ood/A-1/camera_original.mp4",
+        "id": "assets/ood/A-1/camera_original.mp4",
         "type": "video"
       },
       "options": [
         {
           "label": "Variant 1",
-          "ood": "resources/ood/A-1/lighting_single_light.mp4"
+          "ood": "assets/ood/A-1/lighting_single_light.mp4"
         },
         {
           "label": "Variant 2",
-          "ood": "resources/ood/A-1/lighting_rgb_cyan.mp4"
+          "ood": "assets/ood/A-1/lighting_rgb_cyan.mp4"
         },
         {
           "label": "Variant 3",
-          "ood": "resources/ood/A-1/lighting_size_huge.mp4"
+          "ood": "assets/ood/A-1/lighting_size_huge.mp4"
         }
       ],
       "task": "A-1 · Apple into basket",
@@ -161,21 +161,21 @@
       "fixed": "Task semantics, relevant objects, and success criterion; room layout need not match.",
       "evaluates": "Transfer to unfamiliar room geometry and appearance.",
       "media": {
-        "id": "resources/ood/A-1/background-id-full.mp4",
+        "id": "assets/ood/A-1/background-id-full.mp4",
         "type": "video"
       },
       "options": [
         {
           "label": "Scene 1",
-          "ood": "resources/ood/A-1/background-ood-full.mp4"
+          "ood": "assets/ood/A-1/background-ood-full.mp4"
         },
         {
           "label": "Scene 2",
-          "ood": "resources/ood/A-1/background-ood-fp21.mp4"
+          "ood": "assets/ood/A-1/background-ood-fp21.mp4"
         },
         {
           "label": "Scene 3",
-          "ood": "resources/ood/A-1/background-ood-fp28.mp4"
+          "ood": "assets/ood/A-1/background-ood-fp28.mp4"
         }
       ],
       "task": "A-1 · Apple into basket",
@@ -189,21 +189,21 @@
       "fixed": "Physical layout, robot state, camera intrinsics.",
       "evaluates": "Robustness to changes in egocentric observations.",
       "media": {
-        "id": "resources/ood/A-1/camera_original.mp4",
+        "id": "assets/ood/A-1/camera_original.mp4",
         "type": "video"
       },
       "options": [
         {
           "label": "Variant 1",
-          "ood": "resources/ood/A-1/camera_yaw_plus10.mp4"
+          "ood": "assets/ood/A-1/camera_yaw_plus10.mp4"
         },
         {
           "label": "Variant 2",
-          "ood": "resources/ood/A-1/camera_translation_x_plus5cm.mp4"
+          "ood": "assets/ood/A-1/camera_translation_x_plus5cm.mp4"
         },
         {
           "label": "Variant 3",
-          "ood": "resources/ood/A-1/camera_yaw_plus10_translation_x_plus5cm.mp4"
+          "ood": "assets/ood/A-1/camera_yaw_plus10_translation_x_plus5cm.mp4"
         }
       ],
       "task": "A-1 · Apple into basket",
@@ -244,21 +244,21 @@
       "fixed": "Underlying simulator state and non-RGB observations.",
       "evaluates": "Robustness to visual sensing degradation.",
       "media": {
-        "id": "resources/ood/A-1/background-id-full.mp4",
+        "id": "assets/ood/A-1/background-id-full.mp4",
         "type": "video"
       },
       "options": [
         {
           "label": "Variant 1",
-          "ood": "resources/ood/A-1/full-blur-1.mp4"
+          "ood": "assets/ood/A-1/full-blur-1.mp4"
         },
         {
           "label": "Variant 2",
-          "ood": "resources/ood/A-1/full-blur-5.mp4"
+          "ood": "assets/ood/A-1/full-blur-5.mp4"
         },
         {
           "label": "Variant 3",
-          "ood": "resources/ood/A-1/full-blur-10.mp4"
+          "ood": "assets/ood/A-1/full-blur-10.mp4"
         }
       ],
       "task": "A-1 · Apple into basket",
@@ -277,13 +277,13 @@
       "options": [
         {
           "label": "Exocentric",
-          "id": "resources/ood/A-1/robot_initial_id_top.png",
-          "ood": "resources/ood/A-1/robot_initial_ood_top.png"
+          "id": "assets/ood/A-1/robot_initial_id_top.png",
+          "ood": "assets/ood/A-1/robot_initial_ood_top.png"
         },
         {
           "label": "Egocentric",
-          "id": "resources/ood/A-1/robot_initial_id_ego.png",
-          "ood": "resources/ood/A-1/robot_initial_ood_ego.png"
+          "id": "assets/ood/A-1/robot_initial_id_ego.png",
+          "ood": "assets/ood/A-1/robot_initial_ood_ego.png"
         }
       ],
       "task": "A-1 · Apple into basket",

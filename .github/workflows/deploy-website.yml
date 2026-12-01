@@ -6,12 +6,12 @@ on:
     branches: [main]
     paths:
       - 'website/**'
-      - 'resources/branding/**'
-      - 'resources/images/**'
-      - 'resources/illustrations/**'
-      - 'resources/ood/**'
-      - 'resources/videos/**'
-      - 'resources/data/**'
+      - 'assets/branding/**'
+      - 'assets/images/**'
+      - 'assets/illustrations/**'
+      - 'assets/ood/**'
+      - 'assets/videos/**'
+      - 'assets/data/**'
       - '.github/workflows/deploy-website.yml'
 
 permissions:
