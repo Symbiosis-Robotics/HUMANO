@@ -149,21 +149,49 @@ Change `SUITE` to another suite (for example, `spatial`); use `CONDITION=id` or 
 <details>
 <summary>View examples from 8 suites</summary>
 
-| Basic | Advanced |
-| :---: | :---: |
-| [![Basic: Demonstration](assets/videos/readme-suites/basic-1.jpg)](assets/videos/tasks/B-8/episode-000005-right.mp4) | [![Advanced: Demonstration](assets/videos/readme-suites/advanced-1.jpg)](assets/videos/tasks/A-1/episode-000000-front.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Basic</th>
+  <th align="center" width="50%">Advanced</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/036f9e5f-7ec7-498a-90c4-c24fe07adec7" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/6cdb3c02-10d1-4bf2-a4a6-c20b9536a8d3" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
-| Spatial | Object |
-| :---: | :---: |
-| **High table**<br>[![Spatial: Box lifting — high table](assets/videos/readme-suites/spatial-1.jpg)](assets/videos/tasks/S-4/v1-episode-000026-oblique-from2s.mp4)<br>**Low table**<br>[![Spatial: Box lifting — low table](assets/videos/readme-suites/spatial-2.jpg)](assets/videos/tasks/S-4/v1-episode-000013-oblique-from2s.mp4) | **Plate**<br>[![Object: Plate](assets/videos/readme-suites/object-1.jpg)](assets/videos/tasks/O-2/episode-000016-ego-from2s.mp4)<br>**Tray**<br>[![Object: Tray](assets/videos/readme-suites/object-2.jpg)](assets/videos/tasks/O-2/episode-000049-ego-from2s.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Spatial</th>
+  <th align="center" width="50%">Object</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><strong>High table</strong><br><video src="https://github.com/user-attachments/assets/5283e1b5-5f18-429e-8136-f4c1785714a3" controls preload="none" width="100%"></video><br><strong>Low table</strong><br><video src="https://github.com/user-attachments/assets/bb74400d-7e68-4819-bc0d-a07cc02f4fc4" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><strong>Plate</strong><br><video src="https://github.com/user-attachments/assets/25cb3114-97f9-4e0f-9f28-2caeabf0763c" controls preload="none" width="100%"></video><br><strong>Tray</strong><br><video src="https://github.com/user-attachments/assets/d52f5959-ba54-48d2-9135-5829bf96b55e" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
-| Movement | Long-Horizon |
-| :---: | :---: |
-| [![Movement: Demonstration](assets/videos/readme-suites/movement-1.jpg)](assets/videos/tasks/M-3/v1-episode-000016-oblique-from2s.mp4) | [![Long-Horizon: Demonstration](assets/videos/readme-suites/long-1.jpg)](assets/videos/tasks/L-9/episode-000007-left.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Movement</th>
+  <th align="center" width="50%">Long-Horizon</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/ba10acd1-b3e4-44a8-b9f3-fa277c081768" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/17a68820-350b-43d2-90d1-af6056ccb1b3" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
-| Goal | Conditional |
-| :---: | :---: |
-| **Cabinet**<br>[![Goal: Cabinet](assets/videos/readme-suites/goal-1.jpg)](assets/videos/tasks/G-6/episode-000047-ego-from2s.mp4)<br>**Shelf**<br>[![Goal: Shelf](assets/videos/readme-suites/goal-2.jpg)](assets/videos/tasks/G-6/episode-000016-ego-from2s.mp4) | **Closed drawer**<br>[![Conditional: Closed drawer](assets/videos/readme-suites/condition-1.jpg)](assets/videos/tasks/C-2/episode-000041-ego-from2s.mp4)<br>**Open drawer**<br>[![Conditional: Open drawer](assets/videos/readme-suites/condition-2.jpg)](assets/videos/tasks/C-2/episode-000017-ego-from2s.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Goal</th>
+  <th align="center" width="50%">Conditional</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><strong>Cabinet</strong><br><video src="https://github.com/user-attachments/assets/c46de942-dd61-46ba-b85e-b31adb60f4a1" controls preload="none" width="100%"></video><br><strong>Shelf</strong><br><video src="https://github.com/user-attachments/assets/f8dfb1f8-3441-4640-bfb2-93448f2dd354" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><strong>Closed drawer</strong><br><video src="https://github.com/user-attachments/assets/26246d19-0b68-44cf-b78a-398a78ee12e8" controls preload="none" width="100%"></video><br><strong>Open drawer</strong><br><video src="https://github.com/user-attachments/assets/d95af755-4aad-4e62-a15e-cb0c83dc5b51" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
 </details>
 
@@ -215,9 +243,7 @@ Examples use the same apple-to-basket task. **ID is on the left; OOD is on the r
 
 **Robot Initial State**
 
-[ID initial state](assets/ood/A-1/robot_initial_id_top.png) · [OOD initial state](assets/ood/A-1/robot_initial_ood_top.png)
-
-[Sources and full comparisons](assets/videos/readme-ood/README.md).
+![Robot initial state: ID left, OOD right; top view above, first-person view below](assets/videos/readme-ood/robot-initial.png)
 
 </details>
 
@@ -275,36 +301,64 @@ Coming Soon.
 <details>
 <summary>Apple Picking</summary>
 
-| Simulation | Real Robot |
-| :---: | :---: |
-| [![Apple Picking: Simulation](assets/videos/sim2real/AppleLift-Sim.jpg)](assets/videos/sim2real/AppleLift-Sim.mp4) | [![Apple Picking: Real Robot](assets/videos/sim2real/AppleLift-Real.jpg)](assets/videos/sim2real/AppleLift-Real.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Simulation</th>
+  <th align="center" width="50%">Real Robot</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/35c66e50-741c-4c4b-bcbe-e503329ebc6e" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/e4cf9f8a-8422-4a8d-96df-efdfc81776c7" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
 </details>
 
 <details>
 <summary>Chair Pushing</summary>
 
-| Simulation | Real Robot |
-| :---: | :---: |
-| [![Sim](assets/videos/sim2real/ChairPush-Sim.jpg)](assets/videos/sim2real/ChairPush-Sim.mp4) | [![Real](assets/videos/sim2real/ChairPush-Real.jpg)](assets/videos/sim2real/ChairPush-Real.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Simulation</th>
+  <th align="center" width="50%">Real Robot</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/06216aa4-683e-4b79-9e3a-b8386ce12cf2" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/aeacb13d-cb0d-446f-aab1-c823df0465f2" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
 </details>
 
 <details>
 <summary>Banana Placement</summary>
 
-| Simulation | Real Robot |
-| :---: | :---: |
-| [![Banana Placement: Simulation](assets/videos/sim2real/BananaToTray-Sim.jpg)](assets/videos/sim2real/BananaToTray-Sim.mp4) | [![Banana Placement: Real Robot](assets/videos/sim2real/BananaToTray-Real.jpg)](assets/videos/sim2real/BananaToTray-Real.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Simulation</th>
+  <th align="center" width="50%">Real Robot</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/93d04732-6589-4a5e-a70f-42ef9f8ea440" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/58e43b21-6869-49cd-b477-8e778cac1aa5" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
 </details>
 
 <details>
 <summary>Basket Moving</summary>
 
-| Simulation | Real Robot |
-| :---: | :---: |
-| [![Basket Moving: Simulation](assets/videos/sim2real/BasketTransfer-Sim.jpg)](assets/videos/sim2real/BasketTransfer-Sim.mp4) | [![Basket Moving: Real Robot](assets/videos/sim2real/BasketTransfer-Real.jpg)](assets/videos/sim2real/BasketTransfer-Real.mp4) |
+<table>
+<tr>
+  <th align="center" width="50%">Simulation</th>
+  <th align="center" width="50%">Real Robot</th>
+</tr>
+<tr>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/8f6d80cc-e29d-4b69-85fd-850f0b9c5fdc" controls preload="none" width="100%"></video></td>
+  <td align="center" width="50%"><video src="https://github.com/user-attachments/assets/717a7a2c-1908-44e2-aef3-597e033a4f4c" controls preload="none" width="100%"></video></td>
+</tr>
+</table>
 
 </details>
 
