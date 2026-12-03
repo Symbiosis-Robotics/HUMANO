@@ -364,11 +364,14 @@ Coming Soon.
 
 ## Community
 
-Join the **HUMANO benchmark 测试群** on WeChat to discuss the benchmark and share feedback.
+Join the **HUMANO benchmark 测试群 2** on WeChat to discuss the benchmark and share feedback.
 
-<p align="center">
-  <img src="assets/images/wechat-group.jpg" width="360" alt="WeChat QR code for the HUMANO benchmark 测试群">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/images/wechat-group.jpg" width="220" alt="WeChat QR code for HUMANO benchmark 测试群 1"></td>
+    <td align="center"><img src="assets/images/wechat-group-2.png" width="220" alt="WeChat QR code for HUMANO benchmark 测试群 2"></td>
+  </tr>
+</table>
 
 ## Citation
 
