@@ -250,6 +250,23 @@ SONIC uses the native CPU backend by default. Select GPU decoding with launcher 
 
 ### Parallel evaluation
 
+`--gpu-ids` is an **ordered process-to-GPU mapping**, not a list of distinct GPUs. Each entry creates one evaluation process group (a policy service and simulator); the value assigns that group to a physical GPU. Repeated IDs run multiple independent groups on the same card. The process-group count is the number of entries, not the number of distinct GPU IDs.
+
+| `GPU_IDS` / `--gpu-ids` | Evaluation process groups | Physical GPUs | Assignment |
+| --- | --- | --- | --- |
+| `0,1` | 2 | 2 | One group on each GPU |
+| `0,0` | 2 | 1 | Both groups on GPU 0 |
+| `0,0,1,1` | 4 | 2 | Two groups on each GPU |
+| `0,0,0,0` | 4 | 1 | Four groups on GPU 0 |
+| `0,1,2,3` | 4 | 4 | One group on each GPU |
+| `0,1,2,3,4,5,6,7` | 8 | 8 | One group on each GPU |
+
+Each group runs its own policy and simulator, with policy inference, Isaac rendering and Kit assigned to the same GPU. Sharing a card increases memory usage because each group loads its own model and simulation instance.
+
+The launcher splits episode indices within **every task** in the selected suite. With 25 episodes and two groups, one group runs episodes 0–12 and the other runs 13–24 for each task. It does not assign different tasks or suites to different GPUs. `--num-episodes 25` means 25 episodes per task across all groups, not 25 per group.
+
+The list length sets the parallel job count when `--parallel-jobs` is omitted. If both options are given, `--parallel-jobs` must match the list length. With at least two groups, the managed launcher waits for completion and stops its services before the next suite starts. Use `--gpu-id` for a single-group tmux launch, which has a different lifecycle.
+
 The launcher supports independent local policy services with `--parallel-jobs N`. For example, split 25 episodes across two GPUs:
 
 ```bash

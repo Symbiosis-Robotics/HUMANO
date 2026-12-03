@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[Quick Start](#quick-start) · [Benchmark](#benchmark) · [Leaderboard](#leaderboard) · [Sim-to-Real](#sim-to-real)
+[Quick Start](#quick-start) · [Benchmark](#benchmark) · [Leaderboard](#leaderboard) · [Sim-to-Real](#sim-to-real) · [WeChat](#community)
 
 </div>
 
@@ -361,6 +361,14 @@ Coming Soon.
 </table>
 
 </details>
+
+## Community
+
+Join the **HUMANO benchmark 测试群** on WeChat to discuss the benchmark and share feedback.
+
+<p align="center">
+  <img src="assets/images/wechat-group.jpg" width="360" alt="WeChat QR code for the HUMANO benchmark 测试群">
+</p>
 
 ## Citation
 
