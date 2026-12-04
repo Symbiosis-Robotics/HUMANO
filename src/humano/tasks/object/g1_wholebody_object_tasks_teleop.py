@@ -17,6 +17,9 @@ from humano.tasks.advanced.g1_wholebody_goal_placement_teleop import (
 from humano.tasks.basic.g1_wholebody_ground_apple_pick_teleop import (
     G1WholebodyGroundApplePickTaskTeleop,
 )
+from humano.tasks.basic.g1_wholebody_ground_box_pick_teleop import (
+    G1WholebodyGroundBoxPickTaskTeleop,
+)
 from humano.tasks.basic.g1_wholebody_table_apple_pick_teleop import (
     G1WholebodyTableApplePickTaskTeleop,
 )
@@ -244,14 +247,20 @@ class G1WholebodyGroundSmallObjectPickTaskTeleop(
 
 
 class _StorageBoxPickMixin:
+    box_bottom_lift_m = G1WholebodyGroundBoxPickTaskTeleop.box_bottom_lift_m
     storage_box_hold_s = 0.5
     storage_box_clearance_m = 0.02
+
+    def __init__(self, *args, **kwargs):
+        self._init_box_bottom_height = None
+        super().__init__(*args, **kwargs)
 
     @property
     def requires_success_at_token_end(self) -> bool:
         return self.selected_initial_condition == "storage_box"
 
     def reset(self, seed=None, options=None) -> None:
+        self._init_box_bottom_height = None
         self._storage_box_hold_started_at = None
         self._storage_box_next_diagnostic_at = 0.0
         super().reset(seed, options)
@@ -284,6 +293,16 @@ class _StorageBoxPickMixin:
 
     def check_success(self, info, *, mujoco_env, **kwargs) -> bool:
         lifted = super().check_success(info, mujoco_env=mujoco_env, **kwargs)
+        if self.selected_initial_condition == "box":
+            points = actor_points_in_body(mujoco_env, self.target, "world")  # (N, 3), m, world
+            if points is None:
+                raise RuntimeError("Box collision pose is unavailable during lift evaluation")
+            lowest_height = float(points[:, 2].min())
+            if self._init_box_bottom_height is None:
+                self._init_box_bottom_height = lowest_height
+            return bool(
+                lifted and lowest_height - self._init_box_bottom_height >= self.box_bottom_lift_m
+            )
         if not self.requires_success_at_token_end:
             return lifted
         points = actor_points_in_body(mujoco_env, self.target, "world")
@@ -292,7 +311,8 @@ class _StorageBoxPickMixin:
         now = float(mujoco_env.mjData.time)
         if now >= self._storage_box_next_diagnostic_at:
             held = (
-                0.0 if self._storage_box_hold_started_at is None
+                0.0
+                if self._storage_box_hold_started_at is None
                 else now - self._storage_box_hold_started_at
             )
             print(
