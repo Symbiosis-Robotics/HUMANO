@@ -4,6 +4,42 @@ Complete [installation](../install.md), download the [assets](../data/resources.
 
 [Protocols](#evaluation-protocols) · [Prepare a policy](#prepare-a-policy) · [Choose suite and condition](#choose-suite-and-condition) · [Single task](#single-task-evaluation) · [Suite](#run-a-complete-suite) · [Full dataset](#evaluate-the-full-dataset) · [Policy interface](#observation-and-action-interface) · [Scores](#success-rate) · [Troubleshooting](#troubleshooting)
 
+
+## Resume interrupted evaluation
+
+Use the same output directory and evaluation command with `--resume`, or set
+`RESUME=1` for `scripts/run/launch_evaluation.py` and its shell wrappers:
+
+```bash
+RESUME=1 RUN_DIR=/path/to/fixed/checkpoint \
+  bash scripts/run/evaluate_suite.sh basic \
+  --eval-dir runs/evals/basic_checkpoint_seed42 \
+  --num-episodes 25 --seed 42
+```
+
+A complete matching task is skipped. A task with a valid contiguous prefix resumes
+at the next episode: 11 completed episodes out of 25 means running episodes 11–24.
+Completed episodes include successes and failures. The interrupted episode is
+restarted from its initial state; simulation state within an episode is not restored.
+Existing valid metrics are appended to, and final statistics include both old and
+new episodes. Suite summaries are rebuilt from task results, never used alone to
+skip a suite.
+
+Missing, malformed, duplicate, non-contiguous or inconsistent result records, or a
+changed run configuration, cause only the affected task to restart. Runs now save
+`eval_resume.json`; older results without this configuration record are rerun.
+Configuration checks include the episode range, data path, policy, seed, control
+and evaluation options, and launcher policy configuration. Use a fixed checkpoint
+path/step and unchanged dataset contents: files overwritten at the same path and
+model changes behind an external policy server are not detected. Auto-selected
+network ports do not invalidate results. `--no-resume` overrides `RESUME=1`.
+
+This applies to single-task and sequential suite evaluation (`--parallel-jobs 1`).
+The parallel launcher still requires a fresh output root; resume an existing shard
+through its single-task/suite command and original episode range/output directory.
+Keep the original seed for reproducible per-episode reset and policy requests.
+
+
 ## Evaluation protocols
 
 | Protocol | Checkpoints | Evaluation |

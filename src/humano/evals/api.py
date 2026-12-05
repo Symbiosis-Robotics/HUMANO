@@ -44,6 +44,7 @@ class EvalConfig:
     exocentric_video_key: str = "exocentric"
     async_video: bool = True
     seed: int | None = None
+    resume: bool = False
     wbc_controller: str | None = None
 
 

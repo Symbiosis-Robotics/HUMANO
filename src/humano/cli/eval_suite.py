@@ -17,6 +17,12 @@ import typer
 
 from humano.evals.api import DEFAULT_NUM_EPISODES, EvalConfig, resolve_wbc_controller
 from humano.evals.metrics import summarize_episode_metrics, summarize_evaluation_health
+from humano.evals.resume import (
+    _read_task_metrics,
+    _read_task_stats,
+    read_resume_results,
+    resume_settings,
+)
 from humano.evals.time_budget import episode_step_limit, load_task_time_budget
 
 
@@ -124,6 +130,7 @@ def _task_command(config: EvalConfig, run_options: Mapping[str, Any]) -> list[st
             command.extend([flag, str(value)])
     command.extend(
         [
+            "--resume" if run_options.get("resume", config.resume) else "--no-resume",
             "--headless" if config.headless else "--no-headless",
             "--save-video" if config.save_video else "--no-save-video",
             (
@@ -141,95 +148,16 @@ def _task_command(config: EvalConfig, run_options: Mapping[str, Any]) -> list[st
     if config.wbc_controller is not None:
         command.extend(["--wbc-controller", config.wbc_controller])
     for option_name in ("env_step_dt", "sonic_control_dt", "seed"):
-        value = run_options.get(option_name)
+        value = run_options.get(option_name, config.seed if option_name == "seed" else None)
         if value is not None:
             command.extend([f"--{option_name.replace('_', '-')}", str(value)])
     return command
 
 
-def _read_task_stats(stats_path: Path) -> dict[str, bool]:
-    if not stats_path.is_file():
-        raise RuntimeError(f"Task eval did not write stats: {stats_path}")
-    stats: dict[str, bool] = {}
-    for line in stats_path.read_text().splitlines():
-        key, separator, value = line.partition(":")
-        if not separator or not key.startswith("episode_"):
-            continue
-        normalized = value.strip().lower()
-        if normalized not in {"true", "false"}:
-            raise ValueError(f"Invalid episode result in {stats_path}: {line}")
-        stats[key] = normalized == "true"
-    if not stats:
-        raise RuntimeError(f"Task eval produced no episode results: {stats_path}")
-    return stats
-
-
-def _read_task_metrics(metrics_path: Path) -> dict[str, dict[str, Any]]:
-    if not metrics_path.is_file():
-        raise RuntimeError(f"Task eval did not write metrics: {metrics_path}")
-    records: dict[str, dict[str, Any]] = {}
-    for line_number, line in enumerate(metrics_path.read_text().splitlines(), start=1):
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"Invalid metric JSON at {metrics_path}:{line_number}") from exc
-        if not isinstance(record, dict) or not isinstance(record.get("episode"), str):
-            raise ValueError(f"Metric record needs an episode id at {metrics_path}:{line_number}")
-        if "fall_detected" not in record and "fell" in record:
-            record = {**record, "fall_detected": record["fell"]}
-        required = {
-            "success",
-            "fall_detected",
-            "timed_out",
-            "termination_reason",
-            "completion_time_s",
-            "dimensionless_jerk",
-        }
-        numeric_values = (
-            record.get("completion_time_s"),
-            record.get("dimensionless_jerk"),
-        )
-        if (
-            not required.issubset(record)
-            or not isinstance(record["success"], bool)
-            or not isinstance(record["fall_detected"], bool)
-            or not isinstance(record["timed_out"], bool)
-            or not isinstance(record["termination_reason"], str)
-            or record["termination_reason"]
-            not in {
-                "success",
-                "timeout",
-                "fall_down",
-                "wall_collision",
-                "policy_exhausted",
-                "ended_without_success",
-            }
-            or any(
-                value is not None
-                and (
-                    isinstance(value, bool)
-                    or not isinstance(value, (int, float))
-                    or not math.isfinite(value)
-                    or value < 0.0
-                )
-                for value in numeric_values
-            )
-        ):
-            raise ValueError(f"Invalid metric record at {metrics_path}:{line_number}")
-        episode = record["episode"]
-        if episode in records:
-            raise ValueError(f"Duplicate metric record for {episode} in {metrics_path}")
-        records = {
-            **records,
-            episode: {key: value for key, value in record.items() if key != "episode"},
-        }
-    if not records:
-        raise RuntimeError(f"Task eval produced no metric records: {metrics_path}")
-    return records
-
-
 def _resumable_task_results(
     config: EvalConfig,
+    *,
+    allow_partial: bool = False,
 ) -> tuple[dict[str, bool], dict[str, dict[str, Any]]] | None:
     try:
         stats = _read_task_stats(Path(config.eval_dir) / "eval_stats.txt")
@@ -240,7 +168,16 @@ def _resumable_task_results(
         f"episode_{index}"
         for index in range(config.episode_start, config.episode_start + config.num_episodes)
     }
-    if set(stats) != expected or set(episode_metrics) != expected:
+    if allow_partial:
+        expected = {
+            f"episode_{index}"
+            for index in range(config.episode_start, config.episode_start + len(stats))
+        }
+    if (
+        len(stats) > config.num_episodes
+        or set(stats) != expected
+        or set(episode_metrics) != expected
+    ):
         return None
     time_budget = (
         load_task_time_budget(
@@ -281,9 +218,7 @@ def _run_task_process(
     task_eval_dir = Path(config.eval_dir)
     task_eval_dir.mkdir(parents=True, exist_ok=True)
     stats_path = task_eval_dir / "eval_stats.txt"
-    stats_path.unlink(missing_ok=True)
     metrics_path = task_eval_dir / "eval_metrics.jsonl"
-    metrics_path.unlink(missing_ok=True)
     log_path = task_eval_dir / "eval_latest.log"
     child_env = os.environ.copy()
     child_env["HUMANO_LOG_FILE"] = str(log_path)
@@ -308,7 +243,7 @@ def evaluate_suite(
     task_data_dirs = {
         task_name: _task_data_dir(data_root, suite_name, task_name) for task_name in task_names
     }
-    options = {**dict(run_options or {}), **suite_task_kwargs}
+    options = {"resume": config.resume, **dict(run_options or {}), **suite_task_kwargs}
     eval_dir = Path(config.eval_dir)
     eval_dir.mkdir(parents=True, exist_ok=True)
     task_summaries: list[dict[str, Any]] = []
@@ -326,9 +261,17 @@ def evaluate_suite(
             else config.time_budget_file,
         )
         try:
-            resumable = _resumable_task_results(task_config) if options.get("resume") else None
-            if resumable is None:
-                stats, episode_metrics, log_path = _run_task_process(task_config, options)
+            resumable = None
+            if (
+                options.get("resume")
+                and read_resume_results(task_config, resume_settings(task_config, options))
+                is not None
+            ):
+                resumable = _resumable_task_results(task_config, allow_partial=True)
+            if resumable is None or len(resumable[0]) < task_config.num_episodes:
+                stats, episode_metrics, log_path = _run_task_process(
+                    task_config, {**options, "resume": resumable is not None}
+                )
             else:
                 stats, episode_metrics = resumable
                 log_path = str(Path(task_config.eval_dir) / "eval_latest.log")

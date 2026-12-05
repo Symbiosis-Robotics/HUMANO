@@ -57,6 +57,7 @@ from humano.evals.ood_physics import (
     EVAL_ROBOT_INITIAL_PARAMS,
     EVAL_TASK_ROBOT_INITIAL_STATE,
 )
+from humano.evals.resume import read_resume_results, resume_settings
 from humano.evals.time_budget import episode_step_limit, load_task_time_budget
 from humano.evals.tui import (
     WorkerProgress,
@@ -1752,6 +1753,21 @@ def evaluate_task(
     if agent_factory is not None and config.num_workers != 1:
         raise ValueError("custom agent_factory is only supported with num_workers=1")
 
+    settings = resume_settings(
+        config,
+        dict(
+            env_step_dt=env_step_dt,
+            sonic_control_dt=sonic_control_dt,
+            fast=fast,
+            hand_type=hand_type,
+            movement=movement,
+            seed=seed,
+            sonic_config=sonic_config,
+        ),
+    )
+    previous = read_resume_results(config, settings) if config.resume else None
+    previous_stats, previous_metrics = previous if previous is not None else ({}, {})
+
     if sonic_config is None:
         _hs = get_hand_spec(hand_type)
         sonic_config = _make_sonic_config(hand_spec=_hs)
@@ -1785,7 +1801,10 @@ def evaluate_task(
     eval_dir_path = Path(config.eval_dir)
     eval_dir_path.mkdir(parents=True, exist_ok=True)
     metrics_path = eval_dir_path / "eval_metrics.jsonl"
-    metrics_path.write_text("")
+    if previous is None:
+        metrics_path.write_text("")
+        (eval_dir_path / "eval_stats.txt").write_text("")
+    (eval_dir_path / "eval_resume.json").write_text(json.dumps(settings, indent=2) + "\n")
     log_path = os.environ.get("HUMANO_LOG_FILE") or str(eval_dir_path / "eval_latest.log")
     worker_log_paths = {
         wid: str(eval_dir_path / f"eval_worker_{wid}.log") for wid in range(num_workers)
@@ -1797,7 +1816,7 @@ def evaluate_task(
     _PRINT_LOGGER = LOGGER
 
     terminal_stream = None
-    if num_workers == 1 and show_progress:
+    if num_workers == 1 and show_progress and len(previous_stats) < num_episodes:
         terminal_stream = os.fdopen(os.dup(2), "w", buffering=1)
     console = make_console(terminal_stream)
     worker_states = {wid: WorkerProgress() for wid in range(num_workers)}
@@ -1825,8 +1844,8 @@ def evaluate_task(
         eval_dir=eval_dir,
         max_episode_steps=max_episode_steps,
         time_budget=time_budget,
-        num_episodes=num_episodes,
-        episode_start=episode_start,
+        num_episodes=num_episodes - len(previous_stats),
+        episode_start=episode_start + len(previous_stats),
         data_dir=data_dir,
         success_criteria=success_criteria,
         save_video=save_video,
@@ -1846,7 +1865,9 @@ def evaluate_task(
 
     console.print(f"Writing eval logs to [bold]{log_path}[/bold]")
 
-    if num_workers == 1:
+    if len(previous_stats) == num_episodes:
+        stats, episode_metrics = {}, {}
+    elif num_workers == 1:
         stats: dict[str, bool]
         episode_metrics: dict[str, dict[str, Any]]
         if show_progress:
@@ -2020,6 +2041,9 @@ def evaluate_task(
             )
             raise typer.Exit(code=1)
 
+    stats = {**previous_stats, **stats}
+    episode_metrics = {**previous_metrics, **episode_metrics}
+
     # The live/progress console may have been bound to a temporary stream used
     # during worker stdio redirection. Rebind before summary prints so teardown
     # cannot leave Rich writing to a closed file object.
@@ -2126,11 +2150,13 @@ def main(
     wbc_controller: Annotated[str | None, typer.Option("--wbc-controller")] = None,
     movement: Annotated[bool, typer.Option("--movement/--no-movement")] = False,
     seed: Annotated[int | None, typer.Option()] = None,
+    resume: Annotated[bool, typer.Option("--resume/--no-resume")] = False,
 ):
     evaluate_task(
         EvalConfig(
             env_id=env_id,
             policy=policy,
+            resume=resume,
             wbc_controller=wbc_controller,
             split=split,
             host=host,

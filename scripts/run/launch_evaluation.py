@@ -570,6 +570,9 @@ def _build_eval_cmd(args: argparse.Namespace, port: int) -> str:
     cmd.append("--async-video" if getattr(args, "async_video", True) else "--no-async-video")
     cmd.append("--fast" if getattr(args, "fast", False) else "--no-fast")
 
+    if getattr(args, "resume", False):
+        cmd.append("--resume")
+
     # Optional flags (only appended when non-None / non-default)
     _append_flag(cmd, "--max-episode-steps", args.max_episode_steps)
     _append_flag(cmd, "--exocentric-camera", getattr(args, "exocentric_camera", None))
@@ -591,6 +594,28 @@ def _lane_env(args: argparse.Namespace, *, evaluator: bool = False) -> str:
             kit_map = os.environ.get("HUMANO_ISAAC_GPU_MAP")
             if kit_map:
                 values.append(f"HUMANO_ISAAC_GPU_MAP={_quote(kit_map)}")
+    if evaluator:
+        policy_config = {
+            key: getattr(args, key, None)
+            for key in (
+                "ckpt_step",
+                "server_module",
+                "action_exec_horizon",
+                "rtc",
+                "embodiment_tag",
+                "mock_policy",
+                "deterministic",
+                "device",
+                "external_server",
+                "tokenizer_path",
+            )
+        }
+        policy_config["run_dir"] = (
+            str(Path(args.run_dir).expanduser().resolve()) if args.run_dir else None
+        )
+        values.append(
+            f"HUMANO_EVAL_POLICY_CONFIG={_quote(json.dumps(policy_config, sort_keys=True))}"
+        )
     return " ".join(values)
 
 
@@ -836,6 +861,12 @@ def main() -> None:
     parser.add_argument("--hand-type", choices=("dex3", "inspire", "brainco"), default="dex3")
     parser.add_argument("--data-format", default="lerobot")
     parser.add_argument("--eval-dir", default="runs/evals")
+    parser.add_argument(
+        "--resume",
+        action=argparse.BooleanOptionalAction,
+        default=os.environ.get("RESUME", "0") == "1",
+        help="Reuse matching completed episodes in --eval-dir (also RESUME=1).",
+    )
     parser.add_argument("--num-episodes", type=int, default=DEFAULT_NUM_EPISODES)
     parser.add_argument("--episode-start", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=1)
