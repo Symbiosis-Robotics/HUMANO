@@ -54,7 +54,9 @@ python3 -m http.server 4173
 - `organizationShort`：可选，表格中显示的简写；详情中仍显示完整名称。
 - `date`：结果日期，使用 `YYYY-MM-DD`。
 - `details`：建议记录真实评测设置、版本、checkpoint、试验次数、随机种子（如有）及其他需要说明的差异；不要猜测未知信息。
-- 可选资源：`paper`（评测报告）、`modelUrl`（模型主页）、`modelPaper`（模型论文）、`code`、`checkpoint`。填写已验证的完整 `https://` 链接，无链接则省略。模型主页、模型论文及代码也会出现在 Model 列下方。
+- 可选资源：`paper`（评测报告）、`modelUrl`（模型主页）、`modelPaper`（模型论文）、`code`、`checkpoint`。填写已验证的完整 `https://` 链接，无链接则省略。模型主页及代码也会出现在 Model 列下方；模型论文仅显示在点击模型后打开的详情卡片信息区。
+
+同一模型跨协议、ID/OOD 共用的论文和机构 logo，统一在 `modelOrigins[模型名称]` 中填写 `modelPaper`、`name`、`source`、`logo`、`logoSource`。结果行或提交信息中的 `modelPaper` 可覆盖该模型的默认论文。logo 使用 `public/assets/model-logos/` 下的本地图片；保持 24px 圆环、18px 图片，π 的图片保持 12px。
 
 如果只有一个结果，也可以把这些字段直接写在结果行内，不使用 `submissionId`；结果行同名字段会覆盖共享提交信息。新增模型不要复用原始论文 baseline 的提交 ID `technical-report-2026-11-30`，除非确实来自该报告。
 
@@ -134,6 +136,7 @@ Distractor, Lighting, Background, Camera, Language, Sensor, Robot Init.
 | 场景 | 结果数组 | `updatesFeed.type` |
 | --- | --- | --- |
 | 新模型 | 在对应榜单追加新行 | `NEW MODEL` |
+| Benchmark 评测更新 | 更新对应榜单成绩 | `BENCHMARK UPDATE` |
 | 同一模型重新评测 | 修改对应已有行；更新或引用新的提交信息 | `RESULTS UPDATE` |
 | 发布 Joint 协议 | 向 `benchmark.joint.id.rows` / `.ood.rows` 填入审核通过的行 | `PROTOCOL RELEASE` |
 | 批量首次发布基线 | 向对应榜单追加多行 | `BASELINE RELEASE` |
@@ -219,3 +222,8 @@ In this checkout the shared data and benchmark scripts/styles live under `public
 ### 当前图标状态
 
 15 个字母占位已替换为 Overview 的 SVG 图标，直接引用 `public/assets/illustrations/task-suites/` 和 `ood-settings/`。`metricIcons` 已更新。第 5 节中的 SVG 占位说明描述的是原始整合包，不再代表当前素材。
+
+
+## 2026-12-04 submissions
+
+New results use `reportedAverage` for the submitted 100-task average and `averageBasis: "100 tasks"`. ID rows additionally store `suiteAverage` for the separately reported 8-suite average; this value appears in a separate sortable column, while the default ranking uses the 100-task average. ID uses `avg-task-bold.svg` and `avg-suite-bold.svg`; OOD uses the brown `avg-ood-bold.svg`. Baseline ID averages use the same two fields; OOD `reportedAverage` is the 100-task average. Baseline corrections do not require a new Updates entry. OOD scores follow the existing columns, not the order of an incoming table. Model and contributor metadata for these updates were provided by the maintainer; checkpoint, seeds and rollout counts were not supplied and are not inferred from the original baseline report.

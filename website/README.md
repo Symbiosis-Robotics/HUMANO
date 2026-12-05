@@ -21,6 +21,14 @@ For the public `Symbiosis-Robotics/HUMANO` repository, select **Settings → Pag
    - Joint ID：`benchmark.joint.id.rows`
    - Joint OOD：`benchmark.joint.ood.rows`
 3. 在 `updatesFeed` 添加更新记录，保留发布时的成绩快照。
-4. 运行 `node scripts/validate-data.cjs`，再运行 `npm run build` 并预览。首页 Top 3 与完整榜单自动读取同一份数据，不需要手改 HTML。
+4. 运行 `node scripts/validate-data.cjs`，再运行 `npm run build` 并预览。首页 Per-Suite Top 3、Joint Top 2 与完整榜单自动读取同一份数据，不需要手改 HTML。
 
 8 个 ID 和 7 个 OOD 图标直接复用 Overview 的 SVG 图标，`metricIcons` 指向 `public/assets/illustrations/` 下的对应素材。后续更换素材时同步维护对应路径。
+
+## Homepage News and model logos
+
+Homepage News merges `updatesFeed` (shared leaderboard updates) and `projectNews` (project-only news), newest first. Edit both in `public/benchmark-data.js`; do not duplicate the same announcement in both arrays. News appears after the hero and scrolls when it exceeds the panel height. `projectNews` entries support date, type, title, description, organization and source URL.
+
+`modelOrigins` supplies model origins and optional logos, separate from the evaluation contributor. Add official logo files under `public/assets/model-logos/` and set each entry's `logo` path. Model logos are included; see `public/assets/model-logos/README.md` for provenance. Missing logos display only the model name. Existing Overview metric icons and ID/OOD Avg colors are retained.
+
+Homepage rankings show model logos from the same data as the leaderboard; evaluation contributors are shown on the dedicated leaderboard. Optional `displaySymbol` and `displaySubscript` in `modelOrigins` control mathematical name formatting without changing model identifiers.

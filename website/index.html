@@ -15,11 +15,13 @@
 <link rel="stylesheet" href="./home-benchmark.css">
 <script defer src="./benchmark-data.js"></script>
 <script defer src="./home-benchmark.js"></script>
+<link rel="stylesheet" href="./home-news.css">
+<script defer src="./home-news.js"></script>
 </head>
 <body data-page="home" id="top">
 <header class="site-header"><div class="nav-shell">
 <a class="wordmark" href="#top" aria-label="HUMANO home"><img src="assets/branding/icon-webpage.png" alt="" width="34" height="34"><span>HUMANO<span class="wordmark-dot">.</span></span></a>
-<nav class="main-nav" aria-label="Primary navigation"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#pipeline">Pipeline</a><a href="#humano-plus">HUMANO-Plus</a><a href="benchmark.html">Benchmark</a></nav>
+<nav class="main-nav" aria-label="Primary navigation"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#pipeline">Pipeline</a><a href="#humano-plus">HUMANO-Plus</a><a href="benchmark.html">Leaderboard</a></nav>
 <a class="nav-cta" href="tasks.html">Explore tasks <span aria-hidden="true">↗</span></a>
 <button class="mobile-menu" type="button" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
@@ -35,6 +37,13 @@
 </div>
 <div class="hero-showcase"><div class="showcase-header"><span>SELECTED WHOLE-BODY DEMONSTRATIONS</span><span class="live-line"><span></span> VIDEO ATLAS</span></div><div class="hero-mosaic" id="hero-mosaic"></div></div>
 </section>
+<section id="news" class="section-shell home-news" aria-labelledby="home-news-title">
+  <div class="hn-panel">
+    <div class="hn-heading"><p class="hn-kicker">PROJECT UPDATES</p><h2 id="home-news-title">News<span class="wordmark-dot">.</span></h2><a href="./benchmark.html#updates">Leaderboard updates ↗</a><p id="home-news-hint" hidden>Scroll for earlier news ↓</p></div>
+    <div id="home-news-feed" class="hn-feed" role="region" aria-label="Project and leaderboard news"><p>See the <a href="./benchmark.html#updates">leaderboard updates</a> for published results.</p></div>
+  </div>
+</section>
+
 <section class="overview section-shell" id="overview" aria-labelledby="overview-title">
 <div class="section-top"><p class="eyebrow">01 / BENCHMARK OVERVIEW</p><div class="section-heading-grid"><h2 id="overview-title">From isolated skills to<br><em>generalist capability.</em></h2><p>HUMANO organizes whole-body competence into interpretable tasks and controlled evaluation conditions, enabling systematic comparisons across generalist humanoid policies.</p></div></div>
 <!-- TODO(HUMANO) [DECISION]: Review the overview headline. -->
@@ -158,10 +167,21 @@
       <div class="hb-results" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
     </article>
   </div>
-  <div class="hb-foot"><span id="hb-joint-status">Joint protocol: see the full leaderboard.</span><span>Full suite and shift breakdowns, model profiles and recent updates are available on the <a href="./benchmark.html">leaderboard</a>.</span></div>
+  <div class="hb-context"><span>Joint Protocol</span><span>100-task average success rate (%)</span></div>
+  <div class="hb-grid">
+    <article class="hb-board hb-id" aria-labelledby="hb-joint-id-title">
+      <div class="hb-board-head"><div><h3 id="hb-joint-id-title">HUMANO <small>ID</small></h3><p>8 task suites · In-distribution evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=id#leaderboard" aria-label="View full Joint HUMANO ID ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+      <div class="hb-results" data-hb-protocol="joint" data-hb-split="id"><p>See the full leaderboard for published results.</p></div>
+    </article>
+    <article class="hb-board hb-ood" aria-labelledby="hb-joint-ood-title">
+      <div class="hb-board-head"><div><h3 id="hb-joint-ood-title">HUMANO-Plus <small>OOD</small></h3><p>7 distribution shifts · Generalization evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=ood#leaderboard" aria-label="View full Joint HUMANO-Plus OOD ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+      <div class="hb-results" data-hb-protocol="joint" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
+    </article>
+  </div>
+  <div class="hb-foot"><span>Full suite and shift breakdowns, model profiles and recent updates are available on the <a href="./benchmark.html">leaderboard</a>.</span></div>
 </section>
 
 </main>
-<footer class="site-footer" id="footer"><div class="section-shell"><div class="footer-top"><a href="#top" class="wordmark wordmark-footer"><img src="assets/branding/logo.svg" width="144" height="43" alt="HUMANO"></a><div class="footer-links"><a href="#overview">Overview</a><a href="tasks.html">Tasks</a><a href="#humano-plus">HUMANO-Plus</a><a href="benchmark.html">Benchmark</a><a href="documentation.html">Documentation</a></div></div><div class="footer-grid"><div><span class="kicker-small">ACKNOWLEDGEMENTS</span><p>HUMANO uses iTHOR scenes from <a href="https://github.com/allenai/ai2thor" target="_blank" rel="noopener noreferrer">AI2-THOR</a>, distributed through <a href="https://github.com/allenai/molmospaces" target="_blank" rel="noopener noreferrer">MolmoSpaces</a>. We thank the creators of these scenes and the contributors to <a href="https://synthesis.extwin.com" target="_blank" rel="noopener noreferrer">Extwin Synthesis</a>, MolmoSpaces, and <a href="https://objaverse.allenai.org/" target="_blank" rel="noopener noreferrer">Objaverse</a> for the object assets used in the benchmark. <a href="THIRD_PARTY_NOTICES.md">Asset credits and licenses</a>.</p></div><div><span class="kicker-small">CITATION</span><p class="footer-cite">Read the <a href="https://arxiv.org/pdf/2611.41337" target="_blank" rel="noopener noreferrer">HUMANO technical report</a> on arXiv.</p></div></div><div class="footer-bottom"><span>© 2026 HUMANO Research Project</span><a href="#top">Back to top ↑</a></div></div></footer>
+<footer class="site-footer" id="footer"><div class="section-shell"><div class="footer-top"><a href="#top" class="wordmark wordmark-footer"><img src="assets/branding/logo.svg" width="144" height="43" alt="HUMANO"></a><div class="footer-links"><a href="#overview">Overview</a><a href="tasks.html">Tasks</a><a href="#humano-plus">HUMANO-Plus</a><a href="benchmark.html">Leaderboard</a><a href="documentation.html">Documentation</a></div></div><div class="footer-grid"><div><span class="kicker-small">ACKNOWLEDGEMENTS</span><p>HUMANO uses iTHOR scenes from <a href="https://github.com/allenai/ai2thor" target="_blank" rel="noopener noreferrer">AI2-THOR</a>, distributed through <a href="https://github.com/allenai/molmospaces" target="_blank" rel="noopener noreferrer">MolmoSpaces</a>. We thank the creators of these scenes and the contributors to <a href="https://synthesis.extwin.com" target="_blank" rel="noopener noreferrer">Extwin Synthesis</a>, MolmoSpaces, and <a href="https://objaverse.allenai.org/" target="_blank" rel="noopener noreferrer">Objaverse</a> for the object assets used in the benchmark. <a href="THIRD_PARTY_NOTICES.md">Asset credits and licenses</a>.</p></div><div><span class="kicker-small">CITATION</span><p class="footer-cite">Read the <a href="https://arxiv.org/pdf/2611.41337" target="_blank" rel="noopener noreferrer">HUMANO technical report</a> on arXiv.</p></div></div><div class="footer-bottom"><span>© 2026 HUMANO Research Project</span><a href="#top">Back to top ↑</a></div></div></footer>
 </body>
 </html>

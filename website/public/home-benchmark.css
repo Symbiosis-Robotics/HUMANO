@@ -8,6 +8,7 @@
 .home-benchmark-preview .hb-primary:hover{filter:brightness(.9)}
 .home-benchmark-preview .hb-context{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted,#777b77);margin:0 0 9px}
 .home-benchmark-preview .hb-context span:first-child{font-weight:650;color:var(--ink,#292929)}
+.home-benchmark-preview .hb-grid + .hb-context{margin-top:26px}
 .home-benchmark-preview .hb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .home-benchmark-preview .hb-board{--hb-color:var(--hb-id);background:var(--paper,#fff);border:1px solid var(--hb-line);border-top:3px solid var(--hb-color);border-radius:9px;padding:19px 20px 13px;min-width:0}
 .home-benchmark-preview .hb-ood{--hb-color:var(--hb-ood)}
@@ -22,6 +23,11 @@
 .home-benchmark-preview .hb-rank[data-rank="1"]{background:#f7eed9;color:#765416;border-color:#c8aa65}
 .home-benchmark-preview .hb-rank[data-rank="2"]{background:#eef1f3;color:#515d67;border-color:#aeb8c2}
 .home-benchmark-preview .hb-rank[data-rank="3"]{background:#f5e9e1;color:#754a35;border-color:#c7a18c}
+.home-benchmark-preview .hb-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.home-benchmark-preview .hb-logo{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;border:1px solid #e7e9e6;border-radius:50%;background:#fff;padding:2px;overflow:hidden}
+.home-benchmark-preview .hb-logo[hidden]{display:none}
+.home-benchmark-preview .hb-logo img{display:block;width:18px;height:18px;object-fit:contain}
+.home-benchmark-preview .hb-logo img[src$="/physical-intelligence.png"]{width:12px;height:12px}
 .home-benchmark-preview .hb-model{font-weight:600;overflow-wrap:anywhere}
 .home-benchmark-preview .hb-score{font-variant-numeric:tabular-nums;font-weight:650;color:var(--hb-color)}
 .home-benchmark-preview .hb-count,.home-benchmark-preview .hb-results>p{font-size:11px;color:var(--muted,#777b77);margin:9px 0 0}
@@ -30,3 +36,5 @@
 .home-benchmark-preview a:focus-visible{outline:2px solid var(--hb-id);outline-offset:3px}
 .home-benchmark-preview .hb-foot a{color:var(--hb-id);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.home-benchmark-preview{padding-top:48px;padding-bottom:55px}.home-benchmark-preview .hb-heading{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:22px}.home-benchmark-preview .hb-grid{grid-template-columns:1fr}.home-benchmark-preview .hb-foot{flex-direction:column;gap:5px}.home-benchmark-preview .hb-board{padding:16px}.home-benchmark-preview .hb-board-head{flex-wrap:wrap}.home-benchmark-preview .hb-context{flex-wrap:wrap}}
+
+.home-benchmark-preview .hb-model sub{font-size:75%;line-height:0;vertical-align:sub}

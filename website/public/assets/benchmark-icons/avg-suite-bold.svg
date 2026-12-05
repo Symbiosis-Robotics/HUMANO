@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Suite average">
+<rect x="18" y="10" width="12" height="11" rx="2" fill="#BBC2BD"/>
+<rect x="18" y="26" width="12" height="11" rx="2" fill="#BBC2BD"/>
+<rect x="36" y="10" width="12" height="11" rx="2" fill="#9CA69E"/>
+<rect x="36" y="26" width="12" height="11" rx="2" fill="#9CA69E"/>
+<rect x="54" y="10" width="12" height="11" rx="2" fill="#7C887F"/>
+<rect x="54" y="26" width="12" height="11" rx="2" fill="#7C887F"/>
+<rect x="72" y="10" width="12" height="11" rx="2" fill="#555957"/>
+<rect x="72" y="26" width="12" height="11" rx="2" fill="#555957"/>
+<path d="M24 41V49H78V41 M42 41V49 M60 41V49" stroke="#8B968D" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M50 49V61" stroke="#8B968D" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="36" y="62" width="28" height="28" rx="5" fill="#555957"/>
+<path d="M44 76H56 M50 70V82" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

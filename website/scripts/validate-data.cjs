@@ -35,9 +35,11 @@ for (const [protocol, splits] of Object.entries(boards)) {
       if (!Array.isArray(row.scores) || row.scores.length !== board.columns.length) err(key,`expected ${board.columns.length} scores`);
       else if (row.scores.some(s => s !== null && !validScore(s))) err(key,'scores must be numbers 0–100 or null');
       if (row.reportedAverage !== null && !validScore(row.reportedAverage)) err(key,'reportedAverage must be a number 0–100 or null');
+      if (row.suiteAverage !== undefined && !validScore(row.suiteAverage)) err(key,'suiteAverage must be a number 0–100');
       if (row.submissionId && !Object.hasOwn(data.submissions || {},row.submissionId)) err(key,'unknown submissionId');
       const meta = { ...(data.submissions?.[row.submissionId] || {}), ...row };
       if (!nonempty(meta.organization)) warn(key,'missing contributor');
+      if (!nonempty(data.modelOrigins?.[row.model]?.name)) warn(key,'missing model origin (optional, shown only when supplied)');
       if (meta.date && !validDate(meta.date)) err(key,'invalid date');
     }
   }
@@ -48,7 +50,7 @@ else for (const [i, update] of data.updatesFeed.entries()) {
   if (!update || typeof update !== 'object') { err(label,'invalid update'); continue; }
   if (!validDate(update.date)) err(label,'invalid publication date');
   if (!nonempty(update.title) && !nonempty(update.displayTitle) && !nonempty(update.model)) err(label,'missing display title');
-  if (!['NEW MODEL','RESULTS UPDATE','PROTOCOL RELEASE','BASELINE RELEASE'].includes(String(update.type).toUpperCase())) warn(label,'nonstandard update type');
+  if (!['NEW MODEL','RESULTS UPDATE','BENCHMARK UPDATE','PROTOCOL RELEASE','BASELINE RELEASE'].includes(String(update.type).toUpperCase())) warn(label,'nonstandard update type');
   if (update.protocol && !Object.hasOwn(boards, update.protocol)) err(label,'unknown protocol');
   const splits = update.splits || [];
   if (!Array.isArray(splits) || splits.some(s => !['id','ood'].includes(s)) || new Set(splits).size !== splits.length) { err(label,'invalid splits'); continue; }
@@ -63,6 +65,15 @@ else for (const [i, update] of data.updatesFeed.entries()) {
     if (!update.protocol || !splits.length) err(label,'model link requires protocol and splits');
     for (const s of splits) if (!boards[update.protocol]?.[s]?.rows?.some(r => r?.model === update.model)) warn(label,`historical target not found: ${update.model} / ${s} (will render text)`);
   }
+}
+if (data.projectNews !== undefined && !Array.isArray(data.projectNews)) err('projectNews','expected array');
+else for (const [i, item] of (data.projectNews || []).entries()) {
+  const label = `projectNews[${i}]`;
+  if (!item || typeof item !== 'object') { err(label,'invalid news item'); continue; }
+  if (!validDate(item.date)) err(label,'invalid publication date');
+  if (!nonempty(item.title)) err(label,'missing title');
+  if (!['PROJECT RELEASE','CODE UPDATE','DATASET UPDATE','DOCUMENTATION UPDATE'].includes(String(item.type).toUpperCase())) warn(label,'nonstandard project news type');
+  if (item.url !== undefined) { try { if (!['http:','https:'].includes(new URL(item.url).protocol)) throw Error(); } catch { err(label,'invalid source URL'); } }
 }
 for (const w of warnings) console.warn(`WARN ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);
