@@ -39,6 +39,16 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 - **[2026-11-30]** Our [technical report](https://arxiv.org/pdf/2611.41337) is available. We release the HUMANO dataset ([Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO)), policy integration, and evaluation code.
 
+## Benchmark Updates
+
+Track new results and revisions by submitting team, model, protocol, and evaluation split. See the [benchmark page](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for the interactive leaderboard.
+
+| Date | Team / Institution | Update | Protocol | Split | Source |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | Symbiosis Robotics Team | Initial six-baseline results | Per-Suite | ID + OOD | [Technical report, Tables 2–3](https://arxiv.org/pdf/2611.41337) |
+
+New submissions and corrected results will be recorded here with their source. See [maintaining benchmark results](docs/benchmark/updates.md) for the required metadata.
+
 ## Roadmap
 
 - [ ] StarVLA intergration.
@@ -266,7 +276,7 @@ HUMANO defines 2 evaluation protocols to benchmark policies under different trai
 
 ## Leaderboard
 
-We will continue to update the leaderboard.
+Compare results within the same protocol and split. [Open the interactive benchmark page](https://symbiosis-robotics.github.io/HUMANO/benchmark.html).
 
 ### Per-Suite Protocol
 
@@ -294,7 +304,13 @@ We will continue to update the leaderboard.
 
 ### Joint Protocol
 
-Coming Soon.
+#### HUMANO (ID)
+
+No published results yet.
+
+#### HUMANO-Plus (OOD)
+
+No published results yet.
 
 ## Sim-to-Real
 
