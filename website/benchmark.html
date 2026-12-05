@@ -73,10 +73,13 @@
     </div>
     <div class="benchmark-notes">
       <details>
-        <summary>Evaluation protocol &amp; scoring</summary>
+        <summary id="evaluation-scoring">Evaluation protocol &amp; scoring</summary>
         <div class="benchmark-note-content">
           <p><strong>Per-Suite:</strong> one policy per task suite. <strong>Joint:</strong> one policy trained on all suites. The protocols have separate ID and OOD rankings.</p>
-          <p><strong>Metrics:</strong> success rate (%). The original averages are preserved as reported in the technical report (Tables 2–3); the baseline protocol uses 25 rollouts per task per setting. Missing results are shown as — and are not ranked until all scores and the reported average are available.</p>
+          <p><strong>Evaluation metrics.</strong> All scores are reported as success rates (%). For each task and evaluation condition, success rate is the percentage of evaluation episodes completed successfully. The original baseline evaluations use 25 episodes per task per condition.</p>
+          <p><strong>HUMANO (ID).</strong> Each suite column reports the mean success rate across the tasks in that suite. <strong>task</strong> reports the mean success rate across all 100 tasks, giving each task equal weight. <strong>suite</strong> reports the mean of the eight suite scores, giving each suite equal weight regardless of its size.</p>
+          <p><strong>HUMANO-Plus (OOD).</strong> Each condition column reports the mean success rate across all 100 tasks under that OOD condition. <strong>ood</strong> is computed by first averaging each task’s success rates across the seven OOD conditions, then averaging the resulting scores across all 100 tasks. Every task and every OOD condition receives equal weight.</p>
+          <p>Missing results are shown as — and are not ranked until all scores and the overall score are available.</p>
           <p>Rank reflects the selected score column (higher is better); equal scores share a rank. Search does not change ranks. Bold values indicate the best complete result in each column. Click a model name for its aggregate capability profile and submission details. Contributor denotes the team providing the evaluation results, not necessarily the original model developer.</p>
         </div>
       </details>

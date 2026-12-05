@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Suite average">
-<rect x="18" y="10" width="12" height="11" rx="2" fill="#BBC2BD"/>
-<rect x="18" y="26" width="12" height="11" rx="2" fill="#BBC2BD"/>
-<rect x="36" y="10" width="12" height="11" rx="2" fill="#9CA69E"/>
-<rect x="36" y="26" width="12" height="11" rx="2" fill="#9CA69E"/>
-<rect x="54" y="10" width="12" height="11" rx="2" fill="#7C887F"/>
-<rect x="54" y="26" width="12" height="11" rx="2" fill="#7C887F"/>
-<rect x="72" y="10" width="12" height="11" rx="2" fill="#555957"/>
-<rect x="72" y="26" width="12" height="11" rx="2" fill="#555957"/>
-<path d="M24 41V49H78V41 M42 41V49 M60 41V49" stroke="#8B968D" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<path d="M50 49V61" stroke="#8B968D" stroke-width="5" fill="none" stroke-linecap="round"/>
-<rect x="36" y="62" width="28" height="28" rx="5" fill="#555957"/>
-<path d="M44 76H56 M50 70V82" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="suite">
+  <title>suite</title>
+  <path d="M6 13v4h20v-4M16 13v9" fill="none" stroke="#555957" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="22" width="12" height="8" rx="2.5" fill="#292929"/>
+  <path d="M13.5 26h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="2" y="2" width="8" height="11" rx="2" fill="#555957"/><path d="M4 5.5h4m-4 4h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="12" y="2" width="8" height="11" rx="2" fill="#555957"/><path d="M14 5.5h4m-4 4h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="22" y="2" width="8" height="11" rx="2" fill="#555957"/><path d="M24 5.5h4m-4 4h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

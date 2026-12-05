@@ -16,7 +16,7 @@
     const top = ranked.map(row=>({row,rank:1+ranked.filter(other=>other.reportedAverage>row.reportedAverage).length})).filter(item=>item.rank<=limit);
     target.replaceChildren();
     if (!top.length) {target.append(make('p','','No complete results published yet.'));continue;}
-    const list = make('ol'); list.setAttribute('aria-label',`Top ${limit} ranked places by 100-task average`);
+    const list = make('ol'); list.setAttribute('aria-label',`Top ${limit} ranked places by ${split === 'id' ? 'task' : 'ood'} score`);
     for(const {row,rank} of top){
       const li=make('li'), number=make('span','hb-rank',String(rank).padStart(2,'0')); number.dataset.rank=String(rank);number.setAttribute('aria-label',`Rank ${rank}`);
       const origin=data.modelOrigins?.[row.model] || {};
