@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[Quick Start](#quick-start) · [Benchmark](#benchmark) · [Leaderboard](#leaderboard) · [Sim-to-Real](#sim-to-real) · [WeChat](#community)
+[Benchmark Updates](#benchmark-updates) · [Quick Start](#quick-start) · [Benchmark](#benchmark) · [Leaderboard](#leaderboard) · [Sim-to-Real](#sim-to-real) · [WeChat](#community)
 
 </div>
 
@@ -37,21 +37,20 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## News
 
+- **[2026-12-06]** HUMANO is now integrated into [StarVLA](https://github.com/starVLA/starVLA), with GR00T N1.7 training, parallel suite evaluation, and public checkpoints for all 8 suites. See the [StarVLA guide](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO) to get started.
+
 - **[2026-11-30]** Our [technical report](https://arxiv.org/pdf/2611.41337) is available. We release the HUMANO dataset ([Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO)), policy integration, and evaluation code.
 
 ## Benchmark Updates
 
-Track new results and revisions by submitting team, model, protocol, and evaluation split. See the [benchmark page](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for the interactive leaderboard.
-
-| Date | Team / Institution | Update | Protocol | Split | Source |
-| --- | --- | --- | --- | --- | --- |
-| 2026-11-30 | Symbiosis Robotics Team | Initial six-baseline results | Per-Suite | ID + OOD | [Technical report, Tables 2–3](https://arxiv.org/pdf/2611.41337) |
-
-New submissions and corrected results will be recorded here with their source. See [maintaining benchmark results](docs/benchmark/updates.md) for the required metadata.
+- **[2026-12-04]** Added **λ₀** (Alibaba) to the Joint leaderboard, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
+- **[2026-12-04]** Added **CHAMP** (D-Robotics) to the Per-Suite leaderboard, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
+- **[2026-12-04]** Released the Joint protocol baseline results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
+- **[2026-11-30]** Released Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [webpage](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for the full update history and results.
 
 ## Roadmap
 
-- [ ] StarVLA intergration.
+- [x] [StarVLA integration](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO).
 - [ ] OOD Demonstrations.
 - [ ] Per-Suite Protocol baseline checkpoints.
 - [ ] Joint Protocol baseline results & checkpoints.
@@ -138,6 +137,12 @@ HUMANO_EVAL_INSTRUCTION_SOURCE=data .venv/bin/python scripts/run/launch_evaluati
 ```
 
 Change `SUITE` to another suite (for example, `spatial`); use `CONDITION=id` or `ood/<dimension>` (for example, `ood/lighting`). See the [policy integration and evaluation guide](docs/benchmark/evaluation.md) for other built-in models, single-task evaluation, complete suites, and full-dataset runs.
+
+### 4. Train and Evaluate with StarVLA
+
+HUMANO is supported in [StarVLA](https://github.com/starVLA/starVLA) through its CosmosGR00T framework, extended for GR00T N1.7. The [HUMANO recipe](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO) provides suite-level training, parallel ID/OOD evaluation across GPUs, and [converted checkpoints for all 8 suites](https://huggingface.co/Symbiosis-Robotics/HUMANO-models). The same suite checkpoint is used for its ID and OOD evaluations.
+
+Use a StarVLA checkout containing [the HUMANO integration commit](https://github.com/starVLA/starVLA/commit/68239d100ea00efa7cb35971ca12bee0d6193f68) and download the current checkpoint configurations. Follow the [installation, training, and evaluation guide](https://github.com/starVLA/starVLA/blob/starVLA_dev/examples/simBenchmarks/HUMANO/train_files/gr00t/README.md) to set up the StarVLA policy environment and the HUMANO simulation environment.
 
 ## Benchmark
 
@@ -276,41 +281,53 @@ HUMANO defines 2 evaluation protocols to benchmark policies under different trai
 
 ## Leaderboard
 
-Compare results within the same protocol and split. [Open the interactive benchmark page](https://symbiosis-robotics.github.io/HUMANO/benchmark.html).
+Check the [project leaderboard](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for detailed results.
 
 ### Per-Suite Protocol
 
+One policy is trained for each suite and evaluated on that suite's ID and OOD tasks.
+
 #### HUMANO (ID)
 
-| Method           |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |     Avg. |
-| ---------------- | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: | -------: |
-| Diffusion Policy |      2.8 |      0.4 |      4.6 |     12.4 |     11.6 |      3.6 |      0.6 |         0.4 |      4.6 |
-| Flow Matching    |      2.0 |      1.2 |      9.8 |     26.4 |     20.0 |      4.4 |      3.2 |         6.8 |      9.2 |
-| ACT              |      4.0 |      2.4 |      9.8 |     32.0 |     29.6 |      3.6 |      1.2 |         7.2 |     11.2 |
-| π0.5             |     20.4 | **37.6** |     27.0 | **41.6** | **38.4** |      8.8 |      3.8 |        13.6 |     23.9 |
-| GR00T N1.7       | **21.6** |     34.0 | **35.8** | **41.6** |     36.4 | **19.2** | **14.6** |    **24.8** | **28.5** |
-| Ψ0               |      8.8 |     17.6 |     12.6 |     31.6 | **38.4** |      4.8 |      1.0 |         6.4 |     15.2 |
+| Method           | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
+| ---------------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
+| CHAMP            |  **33.4** |   **35.1** | **66.0** |     22.4 | **35.8** | **50.4** | **51.6** |     18.0 | **16.8** |        20.0 |
+| GR00T N1.7       |      27.8 |       28.5 |     21.6 |     34.0 | **35.8** |     41.6 |     36.4 | **19.2** |     14.6 |    **24.8** |
+| π0.5             |      22.2 |       23.9 |     20.4 | **37.6** |     27.0 |     41.6 |     38.4 |      8.8 |      3.8 |        13.6 |
+| Ψ0               |      13.5 |       15.2 |      8.8 |     17.6 |     12.6 |     31.6 |     38.4 |      4.8 |      1.0 |         6.4 |
+| ACT              |      10.1 |       11.2 |      4.0 |      2.4 |      9.8 |     32.0 |     29.6 |      3.6 |      1.2 |         7.2 |
+| Flow Matching    |       8.7 |        9.2 |      2.0 |      1.2 |      9.8 |     26.4 |     20.0 |      4.4 |      3.2 |         6.8 |
+| Diffusion Policy |       4.2 |        4.6 |      2.8 |      0.4 |      4.6 |     12.4 |     11.6 |      3.6 |      0.6 |         0.4 |
 
 #### HUMANO-Plus (OOD)
 
-| Method           | Distractor | Lighting | Background |   Camera | Language |   Sensor | Robot Init. | Avg. |
-| ---------------- | ---------: | -------: | ---------: | -------: | -------: | -------: | ----------: | -------------: |
-| Diffusion Policy |        3.9 |      1.7 |        4.8 |      0.2 |      4.3 |      0.4 |         2.1 |            2.5 |
-| Flow Matching    |        5.9 |      3.6 |        9.5 |      2.4 |      9.3 |      1.6 |         7.7 |            5.7 |
-| ACT              |        5.5 |      2.5 |       10.0 |      0.8 |     11.3 |      0.6 |         7.6 |            5.4 |
-| π0.5             |       21.1 |     20.1 |       22.0 | **14.3** |     23.0 |      8.1 |        15.7 |           17.8 |
-| GR00T N1.7       |   **21.8** | **24.7** |   **28.5** |     11.0 | **26.9** | **10.3** |    **17.0** |       **20.0** |
-| Ψ0               |       10.4 |     12.3 |       12.8 |      6.8 |     13.2 |      2.5 |         9.1 |            9.6 |
+| Method           | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
+| ---------------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
+| CHAMP            | **19.4** |       20.7 |     23.7 |       27.9 |     10.2 | **26.0** | **9.8** |        17.1 |
+| GR00T N1.7       |     19.3 |   **27.8** | **26.3** |   **31.6** |      1.2 |     23.8 |     2.3 |    **22.2** |
+| π0.5             |     16.2 |       19.1 |     18.4 |       20.4 | **12.8** |     21.0 |     7.0 |        15.0 |
+| Ψ0               |      8.6 |        9.6 |     10.9 |       11.7 |      5.8 |     12.0 |     2.2 |         8.3 |
+| ACT              |      5.3 |        5.6 |      3.1 |        8.8 |      2.0 |      8.6 |     1.6 |         7.5 |
+| Flow Matching    |      5.0 |        5.1 |      2.1 |        9.0 |      0.7 |     10.2 |     0.6 |         7.2 |
+| Diffusion Policy |      2.2 |        3.4 |      1.4 |        4.3 |      0.1 |      3.9 |     0.3 |         2.1 |
 
 ### Joint Protocol
 
+One policy is trained jointly on all suites and evaluated on all ID and OOD tasks. Results are maintained independently from Per-Suite.
+
 #### HUMANO (ID)
 
-No published results yet.
+| Method     | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
+| ---------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
+| λ₀         |  **38.1** |   **41.3** | **71.2** | **53.2** | **35.0** | **50.4** | **71.2** | **12.0** | **15.2** |    **22.4** |
+| GR00T N1.7 |      19.5 |       21.8 |     55.6 |     21.2 |     18.8 |     27.6 |     32.8 |      3.2 |      2.0 |        13.2 |
 
 #### HUMANO-Plus (OOD)
 
-No published results yet.
+| Method     | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
+| ---------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
+| λ₀         | **22.6** |   **28.9** | **31.7** |   **33.1** | **21.2** |      9.0 |     3.6 |    **31.0** |
+| GR00T N1.7 |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 | **16.0** | **9.6** |        14.4 |
 
 ## Sim-to-Real
 
@@ -380,7 +397,7 @@ No published results yet.
 
 ## Community
 
-Join the **HUMANO benchmark 测试群 2** on WeChat to discuss the benchmark and share feedback.
+Join the **HUMANO benchmark 测试群** on WeChat to discuss the benchmark and share feedback.
 
 <table align="center">
   <tr>
