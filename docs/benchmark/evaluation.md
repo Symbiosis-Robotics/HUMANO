@@ -228,6 +228,14 @@ Single-task runs write `eval_metrics.jsonl` and `eval_stats.txt`. Suite runs add
 
 `configs/suites/<suite>.json` defines each task's budget as `max_steps_200hz`. The evaluator converts it to environment steps; timing begins when the policy takes control. ID and OOD use the same budget for each suite/task. Single-task runs infer the suite from the dataset path. `--max-episode-steps` overrides the budget in environment steps.
 
+## Video recording
+
+`--save-video` records environment observations through `VideoRecorder` at the
+configured render rate. It is not a record of the exact frames sent in each policy
+request, and the released evaluator does not provide a 5 fps request-frame video
+with request timestamps. When fast mode is active (native SONIC with MuJoCo +
+Isaac), environment and exocentric video recording are disabled.
+
 ## Observation and action interface
 
 The default interface supports G1 with 7-DoF hands and SONIC token actions. Other hands or action spaces require an adapter beyond changing array dimensions.
