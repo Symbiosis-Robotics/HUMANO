@@ -130,6 +130,23 @@ window.HUMANO_LEADERBOARD_DATA = {
           "averageBasis": "100 tasks",
           "submissionId": "champ-per-suite-2026-12-04",
           "suiteAverage": 35.1
+        },
+        {
+          "model": "λ₀",
+          "scores": [
+            22,
+            7.6,
+            18,
+            28.8,
+            46,
+            4.8,
+            4.4,
+            14
+          ],
+          "reportedAverage": 16.8,
+          "averageBasis": "100 tasks",
+          "submissionId": "lambda0-per-suite-2026-12-07",
+          "suiteAverage": 18.2
         }
       ]
     },
@@ -248,6 +265,21 @@ window.HUMANO_LEADERBOARD_DATA = {
           "reportedAverage": 19.4,
           "averageBasis": "100 tasks",
           "submissionId": "champ-per-suite-2026-12-04"
+        },
+        {
+          "model": "λ₀",
+          "scores": [
+            15.6,
+            9.6,
+            13.3,
+            12.8,
+            15,
+            13.2,
+            2.7
+          ],
+          "reportedAverage": 11.7,
+          "averageBasis": "100 tasks",
+          "submissionId": "lambda0-per-suite-2026-12-07"
         }
       ]
     }
@@ -299,6 +331,23 @@ window.HUMANO_LEADERBOARD_DATA = {
             "averageBasis": "100 tasks",
             "submissionId": "groot-n17-joint-2026-12-04",
             "suiteAverage": 21.8
+          },
+          {
+            "model": "X-VLA",
+            "scores": [
+              12.4,
+              6.8,
+              5.8,
+              1.2,
+              5.6,
+              1.2,
+              0,
+              2.8
+            ],
+            "reportedAverage": 4.2,
+            "suiteAverage": 4.5,
+            "averageBasis": "100 tasks",
+            "submissionId": "x-vla-joint-2026-12-07"
           }
         ]
       },
@@ -348,6 +397,36 @@ window.HUMANO_LEADERBOARD_DATA = {
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-07",
+      "type": "NEW MODEL",
+      "model": "X-VLA",
+      "organization": "Symbiosis Robotics",
+      "protocol": "joint",
+      "splits": [
+        "id"
+      ],
+      "averages": {
+        "id": 4.2
+      },
+      "description": "Joint ID evaluation across all eight suites."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "RESULTS UPDATE",
+      "model": "λ₀",
+      "organization": "Alibaba",
+      "protocol": "per-suite",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 16.8,
+        "ood": 11.7
+      },
+      "description": "Per-Suite evaluation. ID / OOD scores are 100-task averages."
+    },
     {
       "date": "2026-12-04",
       "type": "NEW MODEL",
@@ -436,6 +515,18 @@ window.HUMANO_LEADERBOARD_DATA = {
       "organizationShort": "D-Robotics",
       "date": "2026-12-04",
       "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
+    },
+    "lambda0-per-suite-2026-12-07": {
+      "organization": "Alibaba",
+      "organizationShort": "Alibaba",
+      "date": "2026-12-07",
+      "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
+    },
+    "x-vla-joint-2026-12-07": {
+      "organization": "Symbiosis Robotics Team",
+      "organizationShort": "Symbiosis Robotics",
+      "date": "2026-12-07",
+      "details": "Joint training across all eight suites. ID reports the 100-task and 8-suite averages."
     }
   },
   "metricIcons": {
@@ -558,6 +649,11 @@ window.HUMANO_LEADERBOARD_DATA = {
       "logoSource": "https://www.d-robotics.cc/favicon.png",
       "logo": "assets/model-logos/drobotics.png",
       "modelPaper": "https://arxiv.org/abs/2611.30449"
+    },
+    "X-VLA": {
+      "name": "Tsinghua University",
+      "source": "https://arxiv.org/abs/2510.10274",
+      "modelPaper": "https://arxiv.org/abs/2510.10274"
     }
   }
 };
