@@ -43,6 +43,7 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## Benchmark Updates
 
+- **[2026-12-09]** Symbiosis Robotics contributed Joint HUMANO-Plus (OOD) results for [**X-VLA**](https://arxiv.org/abs/2510.10274), with 3.8% OOD Avg.
 - **[2026-12-07]** Symbiosis Robotics contributed Joint ID results for [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University), with 4.2% Task Avg. and 4.5% Suite Avg.
 - **[2026-12-07]** Added **λ₀** (Alibaba) to the Per-Suite leaderboard, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
 - **[2026-12-04]** Added **λ₀** (Alibaba) to the Joint leaderboard, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
@@ -333,6 +334,7 @@ One policy is trained jointly on all suites and evaluated on all ID and OOD task
 | ---------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
 | λ₀         | **22.6** |   **28.9** | **31.7** |   **33.1** | **21.2** |      9.0 |     3.6 |    **31.0** |
 | GR00T N1.7 |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 | **16.0** | **9.6** |        14.4 |
+| X-VLA      |      3.8 |        3.5 |      2.8 |        3.7 |      4.2 |      4.4 |     4.2 |         3.6 |
 
 ## Sim-to-Real
 

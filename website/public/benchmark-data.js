@@ -391,12 +391,41 @@ window.HUMANO_LEADERBOARD_DATA = {
             "reportedAverage": 14.1,
             "averageBasis": "100 tasks",
             "submissionId": "groot-n17-joint-2026-12-04"
+          },
+          {
+            "model": "X-VLA",
+            "scores": [
+              3.5,
+              2.8,
+              3.7,
+              4.2,
+              4.4,
+              4.2,
+              3.6
+            ],
+            "reportedAverage": 3.8,
+            "averageBasis": "100 tasks",
+            "submissionId": "x-vla-joint-ood-2026-12-09"
           }
         ]
       }
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-09",
+      "type": "RESULTS UPDATE",
+      "model": "X-VLA",
+      "organization": "Symbiosis Robotics",
+      "protocol": "joint",
+      "splits": [
+        "ood"
+      ],
+      "averages": {
+        "ood": 3.8
+      },
+      "description": "Joint HUMANO-Plus evaluation using one policy across all eight suites."
+    },
     {
       "date": "2026-12-07",
       "type": "NEW MODEL",
@@ -521,6 +550,12 @@ window.HUMANO_LEADERBOARD_DATA = {
       "organizationShort": "Alibaba",
       "date": "2026-12-07",
       "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
+    },
+    "x-vla-joint-ood-2026-12-09": {
+      "organization": "Symbiosis Robotics Team",
+      "organizationShort": "Symbiosis Robotics",
+      "date": "2026-12-09",
+      "details": "Joint training across all eight suites (8suite1policy). The HUMANO-Plus OOD average is reported over 100 tasks."
     },
     "x-vla-joint-2026-12-07": {
       "organization": "Symbiosis Robotics Team",
