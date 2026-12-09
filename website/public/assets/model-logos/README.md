@@ -10,5 +10,6 @@ All row logos use one 24 × 24 px circular badge with a fine gray ring and an 18
 - Alibaba: https://static.alibabagroup.com/static/favicon.ico (official favicon, converted to PNG).
 - D-Robotics: https://www.d-robotics.cc/favicon.png
 - Toyota Research Institute: https://www.tri.global/sites/default/files/favicon-32x32.png (replaces the LeRobot mark for Flow Matching).
+- Tsinghua University: [official university seal](https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm), cropped to a square canvas for X-VLA.
 
 Marks identify model origins or implementation references, not benchmark contributors or endorsements. Copyright and trademark rights remain with their owners.

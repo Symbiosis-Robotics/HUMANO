@@ -688,6 +688,8 @@ window.HUMANO_LEADERBOARD_DATA = {
     "X-VLA": {
       "name": "Tsinghua University",
       "source": "https://arxiv.org/abs/2510.10274",
+      "logoSource": "https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm",
+      "logo": "assets/model-logos/tsinghua.png",
       "modelPaper": "https://arxiv.org/abs/2510.10274"
     }
   }
