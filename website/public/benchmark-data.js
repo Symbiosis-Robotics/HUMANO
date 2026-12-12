@@ -414,31 +414,18 @@ window.HUMANO_LEADERBOARD_DATA = {
   "updatesFeed": [
     {
       "date": "2026-12-09",
-      "type": "RESULTS UPDATE",
+      "type": "NEW MODEL",
       "model": "X-VLA",
-      "organization": "Symbiosis Robotics",
       "protocol": "joint",
       "splits": [
+        "id",
         "ood"
       ],
       "averages": {
+        "id": 4.2,
         "ood": 3.8
       },
-      "description": "Joint HUMANO-Plus evaluation using one policy across all eight suites."
-    },
-    {
-      "date": "2026-12-07",
-      "type": "NEW MODEL",
-      "model": "X-VLA",
-      "organization": "Symbiosis Robotics",
-      "protocol": "joint",
-      "splits": [
-        "id"
-      ],
-      "averages": {
-        "id": 4.2
-      },
-      "description": "Joint ID evaluation across all eight suites."
+      "description": "Joint evaluation across all eight suites. The ID suite average is 4.5%."
     },
     {
       "date": "2026-12-07",

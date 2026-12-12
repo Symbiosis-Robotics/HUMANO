@@ -69,11 +69,58 @@ For a browser download, use the saved ZIP path in the `unzip` command. Box Lifti
 | Use | Path under the HUMANO checkout |
 | --- | --- |
 | Training demonstrations | `data/train/<suite>/<task>/` |
+| Assembled HUMANO-Plus demonstrations | `data/train_plus/<condition>/<suite>/<task>/` |
 | ID evaluation | `data/eval/id/<suite>/<task>/` |
 | OOD evaluation | `data/eval/ood/<dimension>/<suite>/<task>/` |
 | Frozen evaluation bindings | `data/cache/bindings/eval/<suite>/<task>/binding_XX/` |
 
 Each extracted task directory is a LeRobot dataset containing Parquet sequences, camera videos, instructions, schema and statistics. Use these fields in your model’s own framework; see [Data Format and Splits](../docs/data/format.md). For evaluation, pass the ID or OOD task directory to `--data-dir`. Each episode supplies an initial state and a configuration that locates its bundled cache. Install the matching robot and scene resources for simulation. See [Evaluation](../docs/benchmark/evaluation.md) for commands.
+
+## Assemble HUMANO-Plus demonstrations
+
+HUMANO-Plus provides a delta ZIP for each training condition and task. Pair
+`plus/<condition>/<suite>/<task>.zip` with `data/<suite>/<task>.zip` from the same
+revision of the [Hugging Face dataset](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO)
+or the [ModelScope dataset](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO).
+Find available tasks in the dataset repository's `plus/manifest.csv`.
+Each delta lists reusable ID files in `reuse.txt` and supplies the replacements
+and assembled task metadata under `payload/`.
+
+| Condition | Replacements supplied by the Plus ZIP |
+| --- | --- |
+| `language` | Rewritten instructions, task indices that change, and updated metadata |
+| `sensor_noise` | The blurred head RGB videos and task metadata |
+| `camera` | Rerendered videos and camera metadata |
+| `lighting` | Rerendered videos and lighting metadata |
+| `background` | Rerendered videos and scene binding metadata |
+| `distractor` | Rerendered videos, simulator state Parquet, and object layout metadata |
+
+The example below assembles the Language variant of Basic BallKick. Run it from
+the HUMANO checkout. ModelScope users can download the same two archive paths
+into `downloads/` from the dataset's Files page.
+
+```bash
+suite=basic
+task=G1WholebodyBallKickTeleop
+condition=language
+id_archive="data/$suite/$task.zip"
+plus_archive="plus/$condition/$suite/$task.zip"
+
+hf download Symbiosis-Robotics/HUMANO "$id_archive" "$plus_archive" \
+  --repo-type dataset --local-dir downloads
+unzip -q "downloads/$id_archive" -d downloads/plus-example/id
+unzip -q "downloads/$plus_archive" -d downloads/plus-example/delta
+
+python3 scripts/assemble_plus_task.py \
+  --id-task "downloads/plus-example/id/train/$suite/$task" \
+  --delta downloads/plus-example/delta \
+  --output "data/train_plus/$condition/$suite/$task"
+```
+
+If you already have the matching ID task, use
+`--id-task "data/train/$suite/$task"` directly. The output is a new directory
+that you can load as a LeRobot v2.1 training task. Use the original
+`data/eval/` directories for benchmark evaluation.
 
 ## Simulation resources
 

@@ -7,10 +7,13 @@ Download instructions are in [Dataset Download](../../data/README.md). Keep meta
 | Split | Path under the checkout | Episodes per task |
 | --- | --- | ---: |
 | Demonstrations | `data/train/<suite>/<task>/` | 50 |
+| HUMANO-Plus demonstrations | `data/train_plus/<condition>/<suite>/<task>/` | 50 per condition |
 | ID evaluation | `data/eval/id/<suite>/<task>/` | 25 |
 | OOD evaluation | `data/eval/ood/<dimension>/<suite>/<task>/` | 25 per condition |
 
 The release contains 100 task entries across eight suites: 5,000 demonstrations and 20,000 evaluation episodes (2,500 ID and 17,500 OOD). OOD dimensions are `background`, `camera`, `distractor`, `language`, `lighting`, `robot_initial`, and `sensor_noise`.
+
+HUMANO-Plus training demonstrations are distributed as condition-specific delta ZIPs. See [Assemble HUMANO-Plus demonstrations](../../data/README.md#assemble-humano-plus-demonstrations) to build a training task with the matching ID archive.
 
 Demonstrations use LeRobot v2.1 at 50 FPS. Each evaluation episode contains one frozen initialization frame; subsequent observations come from the running simulation. Keep formal ID/OOD episodes reserved for testing.
 
