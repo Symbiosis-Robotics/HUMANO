@@ -385,6 +385,13 @@ class IsaacSimSimulator(Simulator):
             table_box = self.task.layout.actors.get("table")
             if isinstance(table_box, Primitive):
                 self._setup_table(f"{self.workspace_prim_path}/table_cuboid", table_box)
+
+            table2_box = self.task.layout.actors.get("table2")
+            table2_path = f"{self.workspace_prim_path}/table2_cuboid"
+            if isinstance(table2_box, Primitive):
+                self._setup_table(table2_path, table2_box)
+            elif self.world.stage.GetPrimAtPath(table2_path).IsValid():
+                self.world.stage.RemovePrim(table2_path)
             return
 
         assert isinstance(scene, HssdSuite), "not supported scene type yet"
@@ -2114,11 +2121,18 @@ class IsaacSimSimulator(Simulator):
 
         p, q, s = table_box.pose.position, table_box.pose.quaternion, table_box.size
         prim.GetAttribute("xformOp:translate").Set(Gf.Vec3d(*[float(x) for x in p]))
-        # q is wxyz [qw, qx, qy, qz]; Gf.Quatd(real, i, j, k) expects (w, x, y, z)
-        # The mesh command creates rotateXYZ, not a quaternion orient operation.
         xform = UsdGeom.Xformable(prim)
-        orient = xform.AddOrientOp(UsdGeom.XformOp.PrecisionDouble)
-        orient.Set(Gf.Quatd(float(q[0]), float(q[1]), float(q[2]), float(q[3])))
+        orient_attr = prim.GetAttribute("xformOp:orient")
+        if orient_attr:
+            orient = UsdGeom.XformOp(orient_attr)
+        else:
+            orient = xform.AddOrientOp(UsdGeom.XformOp.PrecisionDouble)
+        quaternion_type = {
+            UsdGeom.XformOp.PrecisionDouble: Gf.Quatd,
+            UsdGeom.XformOp.PrecisionFloat: Gf.Quatf,
+            UsdGeom.XformOp.PrecisionHalf: Gf.Quath,
+        }[orient.GetPrecision()]
+        orient.Set(quaternion_type(*map(float, q)))
         prim.GetAttribute("xformOp:scale").Set(Gf.Vec3d(*[float(x) for x in s]))
         xform.SetXformOpOrder([
             UsdGeom.XformOp(prim.GetAttribute("xformOp:translate")),
