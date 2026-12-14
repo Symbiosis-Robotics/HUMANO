@@ -51,7 +51,7 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 - **[2026-12-04]** Added **λ₀** (Alibaba) to the Joint leaderboard, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
 - **[2026-12-04]** Added **CHAMP** (D-Robotics) to the Per-Suite leaderboard, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
 - **[2026-12-04]** Released the Joint protocol baseline results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
-- **[2026-11-30]** Released Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [webpage](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for the full update history and results.
+- **[2026-11-30]** Released Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [benchmark](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for results and the [project news](https://symbiosis-robotics.github.io/HUMANO/#news) for the full update history.
 
 ## Roadmap
 
