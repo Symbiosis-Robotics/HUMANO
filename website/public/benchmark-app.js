@@ -139,7 +139,7 @@
   dialog.addEventListener('close', () => { if (detailTrigger?.isConnected) detailTrigger.focus(); });
 
   function renderUpdates() {
-    const entries = [...updatesFeed].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const entries = [...updatesFeed].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
     const feed = $('#benchmark-updates');
     const hint = $('#updates-scroll-hint');
     const validSplits = update => [...new Set((update.splits || []).filter(value => ['id','ood'].includes(value)))];
@@ -167,7 +167,7 @@
       const overflow = feed.scrollHeight > feed.clientHeight + 1;
       feed.tabIndex = overflow ? 0 : -1;
       hint.hidden = !overflow;
-      if (overflow) hint.textContent = feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 2 ? 'Scroll for newer updates ↑' : 'Scroll for earlier updates ↓';
+      if (overflow) hint.textContent = feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 2 ? 'Scroll for newer updates ↑' : 'Scroll for more updates ↓';
     }
     feed.addEventListener('scroll', syncHint, {passive:true});
     if ('ResizeObserver' in window) new ResizeObserver(syncHint).observe(feed);

@@ -129,7 +129,7 @@ Distractor, Lighting, Background, Camera, Language, Sensor, Robot Init.
 - `protocol` 只使用 `per-suite` 或 `joint`。`splits` 只列实际发布的 `id`、`ood`；只发布 ID 时填 `["id"]`，并省略 `averages.ood`。
 - `averages` 是发布时的历史成绩快照，应与该次发布的成绩一致。以后重测，不要回头覆盖旧记录的快照。没有已公开综合成绩时可省略该字段。
 - 可选 `description` 补充必要信息、`url` 添加发布来源链接。批量发布或协议发布可以不填 `model`，使用 `title` 或 `displayTitle` 概括内容。
-- 更新区默认从顶部显示最新记录，最大高度桌面 192px / 手机 184px。历史记录通过原生纵向滚动查看，无需修改 HTML 或添加分页。
+- Benchmark 页的 Recent Updates 按日期倒序显示最新 3 条。历史记录保留在共享的 `updatesFeed` 中，仍可在项目首页的 News 查看。
 
 ## 3. 更新已有模型与发布 Joint
 
@@ -203,7 +203,7 @@ node scripts/validate-data.cjs
 - [ ] 打开页面，分别切换 Per-Suite / Joint 和 ID / OOD，检查新增行与空榜单状态。
 - [ ] 默认按 Avg. 排名；切换分项、升降序、搜索和并列时，名次正确。
 - [ ] 检查模型详情、所有可用资源链接、能力雷达图；没有逐任务成绩。
-- [ ] Recent Updates 最新条目在顶部，成绩摘要正确；点击模型和各 split 能定位，旧记录可滚动查看。
+- [ ] Recent Updates 只显示最新 3 条，成绩摘要正确；点击模型和各 split 能定位。
 - [ ] 检查桌面和手机端，尤其横向滚动时 Rank / Model 固定列和图标可见性。
 - [ ] 查看 `git diff`，确认没有无关的成绩、资源、页面或共享样式变更；提交 PR/部署后再验证线上效果。
 
