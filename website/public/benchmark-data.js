@@ -316,6 +316,23 @@ window.HUMANO_LEADERBOARD_DATA = {
             "suiteAverage": 41.3
           },
           {
+            "model": "HEX",
+            "scores": [
+              70.8,
+              46.8,
+              38.8,
+              61.6,
+              48.0,
+              21.2,
+              17.8,
+              3.6
+            ],
+            "reportedAverage": 36.5,
+            "suiteAverage": 38.6,
+            "averageBasis": "100 tasks",
+            "submissionId": "hex-joint-2026-12-14"
+          },
+          {
             "model": "GR00T N1.7",
             "scores": [
               55.6,
@@ -378,6 +395,21 @@ window.HUMANO_LEADERBOARD_DATA = {
             "submissionId": "lambda0-joint-2026-12-04"
           },
           {
+            "model": "HEX",
+            "scores": [
+              23.6,
+              23.7,
+              29.0,
+              0.2,
+              25.4,
+              0.7,
+              28.3
+            ],
+            "reportedAverage": 18.7,
+            "averageBasis": "100 tasks",
+            "submissionId": "hex-joint-2026-12-14"
+          },
+          {
             "model": "GR00T N1.7",
             "scores": [
               15.5,
@@ -412,6 +444,21 @@ window.HUMANO_LEADERBOARD_DATA = {
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-14",
+      "type": "NEW MODEL",
+      "model": "HEX",
+      "protocol": "joint",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 36.5,
+        "ood": 18.7
+      },
+      "description": "Joint HUMANO and HUMANO-Plus results using one policy across all eight suites."
+    },
     {
       "date": "2026-12-09",
       "type": "NEW MODEL",
@@ -549,6 +596,10 @@ window.HUMANO_LEADERBOARD_DATA = {
       "organizationShort": "Symbiosis Robotics",
       "date": "2026-12-07",
       "details": "Joint training across all eight suites. ID reports the 100-task and 8-suite averages."
+    },
+    "hex-joint-2026-12-14": {
+      "date": "2026-12-14",
+      "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
     }
   },
   "metricIcons": {
@@ -678,6 +729,13 @@ window.HUMANO_LEADERBOARD_DATA = {
       "logoSource": "https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm",
       "logo": "assets/model-logos/tsinghua.png",
       "modelPaper": "https://arxiv.org/abs/2510.10274"
+    },
+    "HEX": {
+      "name": "X-Humanoid",
+      "source": "https://hex-humanoid.github.io/",
+      "logoSource": "https://www.x-humanoid.com/fav2.png",
+      "logo": "assets/model-logos/x-humanoid.png",
+      "modelPaper": "https://arxiv.org/abs/2604.07993"
     }
   }
 };
