@@ -448,6 +448,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "date": "2026-12-14",
       "type": "NEW MODEL",
       "model": "HEX",
+      "organization": "X-Humanoid",
       "protocol": "joint",
       "splits": [
         "id",
@@ -598,6 +599,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "details": "Joint training across all eight suites. ID reports the 100-task and 8-suite averages."
     },
     "hex-joint-2026-12-14": {
+      "organization": "X-Humanoid",
       "date": "2026-12-14",
       "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
     }
