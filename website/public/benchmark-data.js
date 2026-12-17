@@ -350,6 +350,23 @@ window.HUMANO_LEADERBOARD_DATA = {
             "suiteAverage": 21.8
           },
           {
+            "model": "ACT",
+            "scores": [
+              43.6,
+              16.4,
+              10.0,
+              24.8,
+              24.4,
+              2.0,
+              2.4,
+              6.4
+            ],
+            "reportedAverage": 14.2,
+            "suiteAverage": 16.3,
+            "averageBasis": "100 tasks",
+            "submissionId": "act-joint-2026-12-17"
+          },
+          {
             "model": "X-VLA",
             "scores": [
               12.4,
@@ -425,6 +442,21 @@ window.HUMANO_LEADERBOARD_DATA = {
             "submissionId": "groot-n17-joint-2026-12-04"
           },
           {
+            "model": "ACT",
+            "scores": [
+              6.5,
+              4.7,
+              9.0,
+              1.5,
+              14.2,
+              0.0,
+              10.8
+            ],
+            "reportedAverage": 6.7,
+            "averageBasis": "100 tasks",
+            "submissionId": "act-joint-2026-12-17"
+          },
+          {
             "model": "X-VLA",
             "scores": [
               3.5,
@@ -444,6 +476,22 @@ window.HUMANO_LEADERBOARD_DATA = {
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-17",
+      "type": "RESULTS UPDATE",
+      "model": "ACT",
+      "protocol": "joint",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 14.2,
+        "ood": 6.7
+      },
+      "description": "We added Joint results for ACT across all eight suites. The ID suite average is 16.3%.",
+      "organization": "Symbiosis Robotics"
+    },
     {
       "date": "2026-12-14",
       "type": "NEW MODEL",
@@ -601,6 +649,11 @@ window.HUMANO_LEADERBOARD_DATA = {
     "hex-joint-2026-12-14": {
       "organization": "X-Humanoid",
       "date": "2026-12-14",
+      "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
+    },
+    "act-joint-2026-12-17": {
+      "organization": "Symbiosis Robotics",
+      "date": "2026-12-17",
       "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
     }
   },
