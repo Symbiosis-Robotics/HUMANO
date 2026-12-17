@@ -458,7 +458,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 36.5,
         "ood": 18.7
       },
-      "description": "Joint HUMANO and HUMANO-Plus results using one policy across all eight suites."
+      "description": "X-Humanoid contributed Joint results for HEX on HUMANO and HUMANO-Plus."
     },
     {
       "date": "2026-12-09",
@@ -473,7 +473,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 4.2,
         "ood": 3.8
       },
-      "description": "Joint evaluation across all eight suites. The ID suite average is 4.5%."
+      "description": "We added Joint results for X-VLA across all eight suites. The ID suite average is 4.5%."
     },
     {
       "date": "2026-12-07",
@@ -489,7 +489,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 16.8,
         "ood": 11.7
       },
-      "description": "Per-Suite evaluation. ID / OOD scores are 100-task averages."
+      "description": "Alibaba contributed Per-Suite results for λ₀. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-12-04",
@@ -505,7 +505,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 38.1,
         "ood": 22.6
       },
-      "description": "Joint training across all eight suites. ID / OOD scores are 100-task averages."
+      "description": "Alibaba contributed Joint results for λ₀. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-12-04",
@@ -521,7 +521,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 33.4,
         "ood": 19.4
       },
-      "description": "Per-Suite evaluation. ID / OOD scores are 100-task averages."
+      "description": "D-Robotics contributed Per-Suite results for CHAMP. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-12-04",
@@ -537,14 +537,14 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 19.5,
         "ood": 14.1
       },
-      "description": "Joint training across all eight suites. ID / OOD scores are 100-task averages."
+      "description": "We added Joint results for GR00T N1.7 across all eight suites. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-11-30",
       "type": "BASELINE RELEASE",
       "organization": "Symbiosis Robotics Team",
       "title": "Six baselines · Per-Suite",
-      "description": "Initial ID and OOD results published in the technical report.",
+      "description": "We added Per-Suite ID and OOD results for six baselines from the technical report.",
       "url": "https://arxiv.org/pdf/2611.41337",
       "protocol": "per-suite",
       "splits": [

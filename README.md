@@ -45,13 +45,13 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## Benchmark Updates
 
-- **[2026-12-14]** Added [**HEX**](https://hex-humanoid.github.io/) (X-Humanoid) to the Joint leaderboard, with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
-- **[2026-12-09]** Added [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University) to the Joint leaderboard, with 4.2% ID Task Avg., 4.5% ID Suite Avg., and 3.8% OOD Avg.
-- **[2026-12-07]** Added **λ₀** (Alibaba) to the Per-Suite leaderboard, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
-- **[2026-12-04]** Added **λ₀** (Alibaba) to the Joint leaderboard, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
-- **[2026-12-04]** Added **CHAMP** (D-Robotics) to the Per-Suite leaderboard, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
-- **[2026-12-04]** Released the Joint protocol baseline results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
-- **[2026-11-30]** Released Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [benchmark](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for results and the [project news](https://symbiosis-robotics.github.io/HUMANO/#news) for the full update history.
+- **[2026-12-14]** X-Humanoid contributed Joint results for [**HEX**](https://hex-humanoid.github.io/), with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
+- **[2026-12-09]** We added Joint results for [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University), with 4.2% ID Task Avg., 4.5% ID Suite Avg., and 3.8% OOD Avg.
+- **[2026-12-07]** Alibaba contributed Per-Suite results for **λ₀**, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
+- **[2026-12-04]** Alibaba contributed Joint results for **λ₀**, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
+- **[2026-12-04]** D-Robotics contributed Per-Suite results for **CHAMP**, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
+- **[2026-12-04]** We added Joint results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
+- **[2026-11-30]** We added Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [benchmark](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for results and the [project news](https://symbiosis-robotics.github.io/HUMANO/#news) for the full update history.
 
 ## Roadmap
 
