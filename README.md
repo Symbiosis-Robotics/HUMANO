@@ -1,6 +1,8 @@
 <h1 align="center">HUMANO：A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation
 </h1>
 
+<p align="center"><strong>ICLR 2027</strong></p>
+
 <div align="center">
 
 [Benchmark Updates](#benchmark-updates) · [Quick Start](#quick-start) · [Benchmark](#benchmark) · [Leaderboard](#leaderboard) · [Sim-to-Real](#sim-to-real) · [WeChat](#community)
@@ -37,11 +39,13 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## News
 
-- **[2026-12-12]** Released 30,000 HUMANO-Plus training demonstrations across six OOD conditions. Assemble the task-level delta ZIPs with the matching HUMANO ID dataset. [Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/tree/main/plus) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO/files) · [Assembly guide](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/blob/main/plus/README.md)
+- **\[2026-12-17]** HUMANO has been accepted to **ICLR 2027**.
 
-- **[2026-12-06]** HUMANO is now integrated into [StarVLA](https://github.com/starVLA/starVLA), with GR00T N1.7 training, parallel suite evaluation, and public checkpoints for all 8 suites. See the [StarVLA guide](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO) to get started.
+- **\[2026-12-12]** Released 30,000 HUMANO-Plus training demonstrations across six OOD conditions. Assemble the task-level delta ZIPs with the matching HUMANO ID dataset. [Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/tree/main/plus) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO/files) · [Assembly guide](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/blob/main/plus/README.md)
 
-- **[2026-11-30]** Our [technical report](https://arxiv.org/pdf/2611.41337) is available. We release the HUMANO dataset ([Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO)), policy integration, and evaluation code.
+- **\[2026-12-06]** HUMANO is now integrated into [StarVLA](https://github.com/starVLA/starVLA), with GR00T N1.7 training, parallel suite evaluation, and public checkpoints for all 8 suites. See the [StarVLA guide](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO) to get started.
+
+- **\[2026-11-30]** Our [technical report](https://arxiv.org/pdf/2611.41337) is available. We release the HUMANO dataset ([Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO)), policy integration, and evaluation code.
 
 ## Benchmark Updates
 
@@ -49,10 +53,16 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 - **[2026-12-14]** X-Humanoid contributed Joint results for [**HEX**](https://hex-humanoid.github.io/), with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
 - **[2026-12-09]** We added Joint results for [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University), with 4.2% ID Task Avg., 4.5% ID Suite Avg., and 3.8% OOD Avg.
 - **[2026-12-07]** Alibaba contributed Per-Suite results for **λ₀**, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
+
+<details>
+<summary>Earlier updates</summary>
+
 - **[2026-12-04]** Alibaba contributed Joint results for **λ₀**, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
 - **[2026-12-04]** D-Robotics contributed Per-Suite results for **CHAMP**, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
 - **[2026-12-04]** We added Joint results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
 - **[2026-11-30]** We added Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [benchmark](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for results and the [project news](https://symbiosis-robotics.github.io/HUMANO/#news) for the full update history.
+
+</details>
 
 ## Roadmap
 
