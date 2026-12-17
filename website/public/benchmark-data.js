@@ -708,7 +708,16 @@ window.HUMANO_LEADERBOARD_DATA = {
       }
     }
   },
-  "projectNews": [],
+  "projectNews": [
+    {
+      "date": "2026-12-17",
+      "type": "PROJECT RELEASE",
+      "title": "HUMANO accepted to ICLR 2027",
+      "description": "Our paper, “HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation,” has been accepted to ICLR 2027.",
+      "organization": "HUMANO Research Project",
+      "url": "https://arxiv.org/abs/2611.41337"
+    }
+  ],
   "modelOrigins": {
     "GR00T N1.7": {
       "name": "NVIDIA",
