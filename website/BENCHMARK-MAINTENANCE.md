@@ -54,9 +54,9 @@ python3 -m http.server 4173
 - `organizationShort`：可选，表格中显示的简写；详情中仍显示完整名称。
 - `date`：结果日期，使用 `YYYY-MM-DD`。
 - `details`：建议记录真实评测设置、版本、checkpoint、试验次数、随机种子（如有）及其他需要说明的差异；不要猜测未知信息。
-- 可选资源：`paper`（评测报告）、`modelUrl`（模型主页）、`modelPaper`（模型论文）、`code`、`checkpoint`。填写已验证的完整 `https://` 链接，无链接则省略。模型主页及代码也会出现在 Model 列下方；模型论文仅显示在点击模型后打开的详情卡片信息区。
+- 可选资源：`paper`（评测报告）、`modelUrl`（模型主页）、`modelPaper`（模型论文）、`code`、`checkpoint`。填写已验证的完整 `https://` 链接，无链接则省略。模型主页及代码也会出现在 Model 列下方；模型论文显示在模型行的详情卡片信息区。
 
-同一模型跨协议、ID/OOD 共用的论文和机构 logo，统一在 `modelOrigins[模型名称]` 中填写 `modelPaper`、`name`、`source`、`logo`、`logoSource`。结果行或提交信息中的 `modelPaper` 可覆盖该模型的默认论文。logo 使用 `public/assets/model-logos/` 下的本地图片；保持 24px 圆环、18px 图片，π 的图片保持 12px。
+同一模型跨协议、ID/OOD 共用的论文和机构 logo，统一在 `modelOrigins[模型名称]` 中填写 `modelPaper`、`name`、`source`、`logo`、`logoSource`。结果行或提交信息中的 `modelPaper` 可覆盖该模型的默认论文。logo 使用 `public/assets/model-logos/` 下的本地图片；保持 24px 圆环、18px 图片，π 标志内置透明留白，按通用 18px 显示即可，图案等效 12px。
 
 如果只有一个结果，也可以把这些字段直接写在结果行内，不使用 `submissionId`；结果行同名字段会覆盖共享提交信息。新增模型不要复用原始论文 baseline 的提交 ID `technical-report-2026-11-30`，除非确实来自该报告。
 

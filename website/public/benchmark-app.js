@@ -13,16 +13,23 @@
   const link = (value, label) => safeUrl(value) ? `<a href="${esc(safeUrl(value))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>` : '';
   const reportUrl = document.querySelector('.benchmark-report').href;
   const defaultSort = 'average';
-  const params = new URLSearchParams(window.location.search);
-  let protocol = params.get('protocol') === 'joint' ? 'joint' : 'per-suite', split = params.get('split') === 'ood' ? 'ood' : 'id', sort = defaultSort, descending = true;
+  function boardFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      protocol: params.get('protocol') === 'joint' ? 'joint' : 'per-suite',
+      split: params.get('split') === 'ood' ? 'ood' : 'id'
+    };
+  }
+  let { protocol, split } = boardFromUrl();
+  let sort = defaultSort, descending = true;
   let displayedRows = [];
   let detailTrigger = null;
   const sourceFor = () => protocol === 'joint' ? benchmark.joint[split] : published[split === 'id' ? 'idResults' : 'oodResults'];
   const metricValue = (row, key) => key === 'average' ? row.reportedAverage : key === 'suiteAverage' ? row.suiteAverage : row.scores?.[Number(key)];
   const rankValue = row => metricValue(row, sort);
-  const averageName = () => split === 'id' ? 'task' : 'ood';
+  const averageName = () => split === 'id' ? 'Task' : 'OOD';
   const resetSort = () => { sort = defaultSort; descending = true; };
-  const activeName = columns => sort === 'average' ? averageName() : sort === 'suiteAverage' ? 'suite' : columns[Number(sort)];
+  const activeName = columns => sort === 'average' ? averageName() : sort === 'suiteAverage' ? 'Suite' : columns[Number(sort)];
   const isComplete = (row, columns) => score(row.reportedAverage) && Array.isArray(row.scores) && columns.every((_, i) => score(row.scores[i]));
   const team = row => row.organization || '';
   const shortTeam = row => row.organizationShort || team(row);
@@ -45,8 +52,35 @@
   const updateType = type => ({ 'BASELINE RELEASE':'Benchmark release', 'NEW MODEL':'New model', 'RESULTS UPDATE':'Results update','BENCHMARK UPDATE':'Benchmark update', 'PROTOCOL RELEASE':'Protocol release' }[String(type || '').toUpperCase()] || type || 'Update');
   const protocolName = value => value === 'joint' ? 'Joint' : 'Per-Suite';
 
+  function modelCell(row, index) {
+    const model = esc(row.model);
+    const links = rowLinks(row);
+    const mountainTitle = row.complete ? 'View on mountain' : 'Mountain placement unavailable';
+    return `<div class="model-line">
+      <span class="model-identity">${originMarkup(row)}<span class="model-display-name">${modelName(row)}</span></span>
+      <div class="model-actions">
+        <button type="button" data-show-mountain="${index}" title="${mountainTitle}" aria-label="Show ${model} on mountain"${row.complete ? '' : ' disabled'}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2.8 18.8 6.7-11 4.5 7.3 2.6-3.7 4.6 7.4H2.8Z" fill="#e2ebe7"/>
+            <path d="m7.2 11.6 2.3 1.4 2.3-1.4"/>
+            <circle class="mount-action-dot" cx="16.6" cy="11.4" r="2.3" stroke="#f6f8f6" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <button type="button" data-detail="${index}" title="Open method details" aria-haspopup="dialog" aria-label="View ${model} profile and submission details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" fill="#fbfcfb"/>
+            <rect x="6" y="8.5" width="5.5" height="7" rx="1.4" fill="#dce6dc" stroke="none"/>
+            <path d="M14 10h3.7M14 14h2.6"/>
+          </svg>
+        </button>
+      </div>
+    </div>${links ? `<div class="model-links">${links}</div>` : ''}`;
+  }
+
   function render({ preserveSortFocus = false } = {}) {
     document.body.dataset.split = split;
+    document.body.dataset.protocol = protocol;
+    $('#active-board-title').textContent = split === 'id' ? 'HUMANO (ID) Rankings' : 'HUMANO-Plus (OOD) Rankings';
     const source = sourceFor();
     const rows = source.rows.map((row, index) => ({ ...(submissions[row.submissionId] || {}), ...row, index, complete: isComplete(row, source.columns) }));
     const complete = rows.filter(row => row.complete);
@@ -69,8 +103,8 @@
     };
     const cell = (row, value, key) => `<td class="score-cell${sort === key ? ' sorted-col' : ''}${key === 'average' ? ' average-col' : ''}${row.complete && score(value) && value === best(key) ? ' best' : ''}"><span class="score-value"${key === 'average' && row.averageBasis ? ` title="${esc(row.averageBasis)} average"` : ''}>${format(value)}</span></td>`;
     const rankMarkup = rank => rank == null ? '<span class="rank-number unranked">—</span>' : `<span class="rank-number${rank === 1 ? ' rank-gold' : rank === 2 ? ' rank-silver' : rank === 3 ? ' rank-bronze' : ''}" aria-label="Rank ${rank}">${String(rank).padStart(2, '0')}</span>`;
-    const groupName = split === 'id' ? 'Task suites' : 'Distribution shifts';
-    table.innerHTML = `<colgroup><col class="rank-width"><col class="model-width"><col class="contributor-width"></colgroup><colgroup><col class="average-width">${split === 'id' ? '<col class="average-width">' : ''}</colgroup><colgroup>${source.columns.map(() => '<col>').join('')}</colgroup><thead><tr class="column-groups"><th scope="colgroup" colspan="3" class="identity-group">Model information</th><th scope="colgroup" colspan="${split === 'id' ? 2 : 1}" class="overall-group">Average</th><th scope="colgroup" colspan="${source.columns.length}" class="metrics-group">${groupName}</th></tr><tr><th scope="col" class="rank-cell">Rank</th><th scope="col" class="model-cell">Model</th><th scope="col" class="contributor-cell">Contributor</th>${heading(averageName(), 'average')}${split === 'id' ? heading('suite', 'suiteAverage') : ''}${source.columns.map((column, i) => heading(column, String(i))).join('')}</tr></thead><tbody>${displayedRows.map((row, index) => `<tr${row.complete ? '' : ' class="incomplete-row"'}><td class="rank-cell">${rankMarkup(ranks.get(row.index))}</td><th scope="row" class="model-cell"><button type="button" class="model-detail-button" data-detail="${index}" aria-label="View ${esc(row.model)} profile and submission details"><span class="model-identity">${originMarkup(row)}<span class="model-display-name">${modelName(row)}</span></span><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>${rowLinks(row) ? `<div class="model-links">${rowLinks(row)}</div>` : ''}</th><td class="contributor-cell" title="${esc(team(row))}">${esc(shortTeam(row) || '—')}</td>${cell(row, row.reportedAverage, 'average')}${split === 'id' ? cell(row, row.suiteAverage, 'suiteAverage') : ''}${source.columns.map((_, i) => cell(row, row.scores?.[i], String(i))).join('')}</tr>`).join('')}</tbody>`;
+    const groupName = split === 'id' ? 'Task Suites' : 'Distribution shifts';
+    table.innerHTML = `<colgroup><col class="rank-width"><col class="model-width"><col class="contributor-width"></colgroup><colgroup><col class="average-width">${split === 'id' ? '<col class="average-width">' : ''}</colgroup><colgroup>${source.columns.map(() => '<col>').join('')}</colgroup><thead><tr class="column-groups"><th scope="colgroup" colspan="3" class="identity-group">Model information</th><th scope="colgroup" colspan="${split === 'id' ? 2 : 1}" class="overall-group">Average</th><th scope="colgroup" colspan="${source.columns.length}" class="metrics-group">${groupName}</th></tr><tr><th scope="col" class="rank-cell">Rank</th><th scope="col" class="model-cell">Model</th><th scope="col" class="contributor-cell">Contributor</th>${heading(averageName(), 'average')}${split === 'id' ? heading('Suite', 'suiteAverage') : ''}${source.columns.map((column, i) => heading(column, String(i))).join('')}</tr></thead><tbody>${displayedRows.map((row, index) => `<tr${row.complete ? '' : ' class="incomplete-row"'}><td class="rank-cell">${rankMarkup(ranks.get(row.index))}</td><th scope="row" class="model-cell">${modelCell(row, index)}</th><td class="contributor-cell" title="${esc(team(row))}">${esc(shortTeam(row) || '—')}</td>${cell(row, row.reportedAverage, 'average')}${split === 'id' ? cell(row, row.suiteAverage, 'suiteAverage') : ''}${source.columns.map((_, i) => cell(row, row.scores?.[i], String(i))).join('')}</tr>`).join('')}</tbody>`;
     table.querySelectorAll('.metric-icon-slot img').forEach(img => { const fallback = () => { img.hidden = true; img.nextElementSibling.hidden = false; }; img.addEventListener('error', fallback, { once: true }); if (img.complete && !img.naturalWidth) fallback(); });
     table.querySelectorAll('.model-origin-logo').forEach(img => { const hide = () => { img.closest(".model-origin").hidden = true; }; img.addEventListener('error', hide, { once: true }); if (img.complete && !img.naturalWidth) hide(); });
     const empty = $('#benchmark-empty');
@@ -82,7 +116,7 @@
     $('#benchmark-count').textContent = `${query ? `${displayedRows.length} of ${rows.length}` : rows.length} ${rows.length === 1 ? 'model' : 'models'} · Success rate (%)`;
     $('#benchmark-sort-label').textContent = rows.length ? `Rank by ${name} ${descending ? '↓' : '↑'}` : '';
     const select = $('#benchmark-rank-by');
-    select.innerHTML = `<option value="average">${averageName()}</option>${split === 'id' ? '<option value="suiteAverage">suite</option>' : ''}${source.columns.map((column, i) => `<option value="${i}">${esc(column)}</option>`).join('')}`;
+    select.innerHTML = `<option value="average">${averageName()}</option>${split === 'id' ? '<option value="suiteAverage">Suite</option>' : ''}${source.columns.map((column, i) => `<option value="${i}">${esc(column)}</option>`).join('')}`;
     select.value = sort; select.disabled = !rows.length;
     const direction = $('#benchmark-sort-direction'); direction.textContent = descending ? '↓' : '↑'; direction.disabled = !rows.length; direction.title = descending ? 'Descending display order' : 'Ascending display order'; direction.setAttribute('aria-label', descending ? 'Show ascending order' : 'Show descending order');
     $('#benchmark-reset-sort').hidden = !rows.length || (sort === defaultSort && descending);
@@ -95,17 +129,69 @@
     if (preserveSortFocus) table.querySelector(`[data-sort="${sort}"]`)?.focus({ preventScroll: true });
   }
 
-  function changeProtocol(value) { protocol = value; resetSort(); render(); $('.result-scroll').scrollLeft = 0; }
-  document.querySelectorAll('[data-protocol]').forEach(button => button.addEventListener('click', () => changeProtocol(button.dataset.protocol)));
-  document.querySelectorAll('[data-results-tab]').forEach(button => button.addEventListener('click', () => { split = button.dataset.resultsTab; resetSort(); render(); $('.result-scroll').scrollLeft = 0; }));
+  function selectBoard(next, { fromHistory = false, reset = false } = {}) {
+    const changed = next.protocol !== protocol || next.split !== split;
+    if (!changed && !reset) return;
+    ({ protocol, split } = next);
+    resetSort();
+    render();
+    $('.result-scroll').scrollLeft = 0;
+    if (!changed) return;
+    if (!fromHistory) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('protocol', protocol);
+      url.searchParams.set('split', split);
+      history.pushState(null, '', url);
+    }
+    document.dispatchEvent(new CustomEvent('humano:board-change', { detail: { protocol, split } }));
+  }
+
+  document.querySelectorAll('[data-protocol]').forEach(button => button.addEventListener('click', () =>
+    selectBoard({ protocol: button.dataset.protocol, split })
+  ));
+  document.querySelectorAll('[data-results-tab]').forEach(button => button.addEventListener('click', () =>
+    selectBoard({ protocol, split: button.dataset.resultsTab })
+  ));
+  window.addEventListener('popstate', () => selectBoard(boardFromUrl(), { fromHistory: true }));
   search.addEventListener('input', () => render());
   $('#benchmark-rank-by').addEventListener('change', event => { sort = event.target.value; descending = true; render(); });
   $('#benchmark-sort-direction').addEventListener('click', () => { descending = !descending; render(); });
   $('#benchmark-reset-sort').addEventListener('click', () => { resetSort(); render({ preserveSortFocus: true }); });
-  $('#benchmark-empty').addEventListener('click', event => { if (event.target.id === 'clear-benchmark-search') { search.value = ''; render(); search.focus(); } if (event.target.id === 'view-per-suite') { search.value = ''; changeProtocol('per-suite'); document.querySelector('[data-protocol="per-suite"]').focus(); } });
+  $('#benchmark-empty').addEventListener('click', event => { if (event.target.id === 'clear-benchmark-search') { search.value = ''; render(); search.focus(); } if (event.target.id === 'view-per-suite') { search.value = ''; selectBoard({ protocol: 'per-suite', split }); document.querySelector('[data-protocol="per-suite"]').focus(); } });
+  function highlightRow(index, { center = false } = {}) {
+    const button = table.querySelector(`[data-detail="${index}"]`);
+    if (!button) return;
+    table.querySelector('.update-target')?.classList.remove('update-target');
+    button.closest('tr').classList.add('update-target');
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: center ? 'center' : 'nearest', inline: 'nearest' });
+  }
+
+  document.addEventListener('humano:show-result', ({ detail }) => {
+    if (detail.protocol !== protocol || detail.split !== split) return;
+    const source = sourceFor();
+    const sourceIndex = source.rows.findIndex(row =>
+      row.model === detail.model && row.version === detail.version && row.submissionId === detail.submissionId
+    );
+    if (sourceIndex < 0) return;
+    const visibleIndex = () => displayedRows.findIndex(row => row.index === sourceIndex);
+    if (visibleIndex() < 0 && search.value) {
+      search.value = '';
+      render();
+      $('#benchmark-count').textContent += ' · Search cleared to show the selected result';
+    }
+    highlightRow(visibleIndex(), { center: true });
+  });
+
   table.addEventListener('click', event => {
     const button = event.target.closest('[data-sort]');
     if (button) { const keyboard = event.detail === 0; descending = sort === button.dataset.sort ? !descending : true; sort = button.dataset.sort; render({ preserveSortFocus: keyboard }); return; }
+    const onMountain = event.target.closest('[data-show-mountain]');
+    if (onMountain) {
+      const row = sourceFor().rows[displayedRows[Number(onMountain.dataset.showMountain)].index];
+      document.dispatchEvent(new CustomEvent('humano:show-mountain', { detail: { ...row, protocol, split } }));
+      return;
+    }
     const model = event.target.closest('[data-detail]');
     if (model) openDetails(displayedRows[Number(model.dataset.detail)], model);
   });
@@ -123,7 +209,7 @@
     const ticks = [25, 50, 75, 100].map(v => `<text class="profile-tick" x="${cx + 4}" y="${cy - radius * v / 100 + 3}">${v}</text>`).join('');
     const polygon = n >= 3 && values.every(score) ? `<polygon class="profile-polygon" points="${values.map((v,i) => coords(i, v/100)).join(' ')}"/>` : '';
     const dots = values.map((v,i) => score(v) ? `<circle class="profile-dot" cx="${point(i, v/100)[0]}" cy="${point(i, v/100)[1]}" r="3"><title>${esc(columns[i])}: ${format(v)}%</title></circle>` : '').join('');
-    return `<section class="model-profile" aria-label="${split === 'id' ? 'Capability' : 'Generalization'} profile"><div class="profile-heading"><div><h3>${split === 'id' ? 'Capability profile' : 'Generalization profile'}</h3><p>${split === 'id' ? 'Suite-level' : 'Distribution-shift-level'} success rate (%)</p></div><div class="profile-average"><strong>${format(row.reportedAverage)}${score(row.reportedAverage) ? '%' : ''}</strong><span>${averageName()}</span>${split === 'id' && score(row.suiteAverage) ? `<small class="suite-average">suite: ${format(row.suiteAverage)}%</small>` : ''}</div></div>${n >= 3 ? `<svg class="profile-chart" viewBox="0 0 360 252" role="img" aria-label="Aggregate success rates on a fixed zero to 100 percent scale">${grid}${axes}${ticks}${polygon}${dots}</svg>` : ''}<div class="profile-values">${columns.map((name,i) => `<div><span>${esc(name)}</span><b>${format(values[i])}${score(values[i]) ? '%' : ''}</b></div>`).join('')}</div>${values.every(score) ? '' : '<p class="profile-note">Incomplete results: missing scores are not plotted as zero.</p>'}</section>`;
+    return `<section class="model-profile" aria-label="${split === 'id' ? 'Capability' : 'Generalization'} profile"><div class="profile-heading"><div><h3>${split === 'id' ? 'Capability profile' : 'Generalization profile'}</h3><p>${split === 'id' ? 'Suite-level' : 'Distribution-shift-level'} success rate (%)</p></div><div class="profile-average"><strong>${format(row.reportedAverage)}${score(row.reportedAverage) ? '%' : ''}</strong><span>${averageName()}</span>${split === 'id' && score(row.suiteAverage) ? `<small class="suite-average">Suite: ${format(row.suiteAverage)}%</small>` : ''}</div></div>${n >= 3 ? `<svg class="profile-chart" viewBox="0 0 360 252" role="img" aria-label="Aggregate success rates on a fixed zero to 100 percent scale">${grid}${axes}${ticks}${polygon}${dots}</svg>` : ''}<div class="profile-values">${columns.map((name,i) => `<div><span>${esc(name)}</span><b>${format(values[i])}${score(values[i]) ? '%' : ''}</b></div>`).join('')}</div>${values.every(score) ? '' : '<p class="profile-note">Incomplete results: missing scores are not plotted as zero.</p>'}</section>`;
   }
   function openDetails(row, trigger) {
     if (!row) return;
@@ -176,11 +262,11 @@
     feed.onclick = event => {
       const button = event.target.closest('[data-update-model]'); if (!button) return;
       const update = entries[Number(button.dataset.updateModel)];
-      protocol = update.protocol; split = button.dataset.updateSplit; search.value = ''; resetSort(); render();
+      search.value = '';
+      selectBoard({ protocol: update.protocol, split: button.dataset.updateSplit }, { reset: true });
       const index = displayedRows.findIndex(row => row.model === update.model);
-      const modelButton = index >= 0 ? table.querySelector(`[data-detail="${index}"]`) : null;
       $('#leaderboard').scrollIntoView({block:'start'});
-      if (modelButton) { modelButton.closest('tr').classList.add('update-target'); modelButton.focus({preventScroll:true}); modelButton.scrollIntoView({block:'nearest',inline:'nearest'}); }
+      if (index >= 0) highlightRow(index);
     };
   }
   const menu = $('#mobile-menu');

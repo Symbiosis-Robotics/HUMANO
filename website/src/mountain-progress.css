@@ -1,0 +1,57 @@
+.mount-progress {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --progress-fog: #e2edf2;
+  --progress-light: #ffe2a0;
+}
+[data-view='ood'] .mount-progress {
+  --progress-fog: #99b1c9;
+  --progress-light: #b9eaff;
+}
+.mount-progress::before,
+.mount-progress::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  transition: opacity 1s ease;
+}
+.mount-progress::before {
+  bottom: 0;
+  height: var(--score-fog-height, 0%);
+  opacity: var(--score-fog-opacity, 0);
+  background:
+    radial-gradient(ellipse 63% 75% at 15% 78%, var(--progress-fog), transparent),
+    radial-gradient(ellipse 61% 85% at 85% 95%, var(--progress-fog), transparent),
+    linear-gradient(0deg, var(--progress-fog), transparent);
+  transition-property: height, opacity;
+}
+.mount-progress::after {
+  inset-block: 0;
+  opacity: var(--score-summit-light, 0);
+  background: radial-gradient(
+    ellipse 24% 23% at 50.2% 14.4%,
+    var(--progress-light),
+    transparent
+  );
+}
+.mount-leader {
+  position: absolute;
+  z-index: 2;
+  inset: 10px auto auto 10px;
+  border-radius: 5px;
+  background: #152c43db;
+  color: #fff;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mount-progress::before,
+  .mount-progress::after {
+    transition: none;
+  }
+}

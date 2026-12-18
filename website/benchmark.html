@@ -14,8 +14,9 @@
 
 
 
-<script defer src="benchmark-data.js?v=20261217-act"></script>
-<script defer src="benchmark-app.js?v=20261214"></script>
+<script defer src="benchmark-data.js?v=20261218-mountain"></script>
+<script defer src="benchmark-app.js?v=20261218-mountain"></script>
+<script type="module" src="./src/mountain.js"></script>
 </head>
 <body data-page="benchmark" data-split="id" id="top">
 <header class="site-header"><div class="nav-shell">
@@ -49,27 +50,57 @@
       <button type="button" class="protocol-tab" data-protocol="joint" aria-pressed="false">Joint</button>
     </div>
     <p class="protocol-description" id="protocol-description">One policy trained per suite and evaluated on the corresponding suite.</p>
-    <div class="leaderboard-shell">
-      <div class="leaderboard-head">
-        <div class="tabs split-tabs" role="group" aria-label="Evaluation distribution">
-          <button type="button" class="tab active" data-results-tab="id" aria-pressed="true"><span class="split-mark" aria-hidden="true"></span><span class="split-name">HUMANO <small>ID</small></span></button>
-          <button type="button" class="tab" data-results-tab="ood" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span><span class="split-name">HUMANO-Plus <small>OOD</small></span></button>
+    <div class="leaderboard-panel">
+      <div class="mount-toolbar">
+        <div role="group" aria-label="Evaluation distribution">
+          <button type="button" data-results-tab="id" aria-controls="mountain leaderboard-table" aria-pressed="true">HUMANO <small>ID Avg</small></button>
+          <button type="button" data-results-tab="ood" aria-controls="mountain leaderboard-table" aria-pressed="false">HUMANO-Plus <small>OOD Avg</small></button>
         </div>
-        <label class="benchmark-search-wrap">
-          <span class="benchmark-sr-only">Search models or teams</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-          <input id="benchmark-search" type="search" placeholder="Search models or teams" autocomplete="off">
-        </label>
+        <span class="mount-caption"></span>
+        <button type="button" class="mount-motion" aria-label="Weather effects" aria-pressed="false" title="Weather effects">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5h8a2 2 0 1 0-2-2M1.5 8h11a2 2 0 1 1-2 2M3 11h3a1.5 1.5 0 1 1-1.5 1.5"/></svg>
+        </button>
       </div>
-      <div class="ranking-status">
-        <span id="benchmark-count" aria-live="polite"></span>
-        <div class="ranking-sort-status"><label for="benchmark-rank-by">Rank by</label><select id="benchmark-rank-by" aria-label="Ranking metric"></select><button id="benchmark-sort-direction" type="button" aria-label="Change sort direction">↓</button><button id="benchmark-reset-sort" type="button" hidden>Reset</button><span id="benchmark-sort-label" class="benchmark-sr-only" aria-live="polite"></span></div>
+      <section id="mountain" data-view="id" aria-label="Mountain overview">
+        <div class="mount-map">
+          <div class="mount-weather"></div>
+          <div class="mount-progress" aria-hidden="true"></div>
+          <output class="mount-leader" aria-live="off" hidden></output>
+          <div class="mount-atmosphere" aria-hidden="true">
+            <div class="mount-day-cloud"></div>
+            <svg class="mount-lightning" viewBox="0 0 106 88" fill="none">
+              <path d="M65 4l-3 11 3 4-8 9 3 7-12 10 3 4-10 11 2 5-11 13" stroke-width="1.55"/>
+              <path d="M58 28l9 4-1 5 9 7 3 9M47 47l-9 4-4 8-9 5M63 16l-9 3-7 10" stroke-width=".75" opacity=".76"/>
+            </svg>
+            <div class="mount-weather-snow"></div>
+          </div>
+          <svg class="mount-routes" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sun-route" d="M128 940 C166 897 228 879 279 849 S404 788 403 746 C402 718 320 709 318 676 S385 617 449 572 S544 522 519 478 C503 451 451 428 454 395 S495 343 506 307 C516 275 475 253 487 220 S505 172 502 144"/>
+            <path class="storm-route" d="M760 940 Q713 918 686 883 T655 824 Q647 812 676 797 L712 775 Q718 764 680 745 L590 699 Q572 687 594 663 L631 624 Q640 610 618 592 L548 540 Q536 528 555 508 L596 465 Q610 454 589 433 L522 376 Q508 360 523 339 L553 303 Q563 290 538 273 T501 221 Q490 193 502 144"/>
+          </svg>
+          <div class="mount-flag" aria-hidden="true"><span><img src="assets/branding/icon-webpage.png" width="15" height="15" alt="">HUMANO</span><b>100%</b></div>
+          <div class="mount-card" role="region" aria-label="Method scores" hidden></div>
+        </div>
+      </section>
+      <div class="leaderboard-shell">
+        <div class="leaderboard-head">
+          <h3 id="active-board-title">HUMANO (ID) Rankings</h3>
+          <label class="benchmark-search-wrap">
+            <span class="benchmark-sr-only">Search models or teams</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="benchmark-search" type="search" placeholder="Search models or teams" autocomplete="off">
+          </label>
+        </div>
+        <div class="ranking-status">
+          <span id="benchmark-count" aria-live="polite"></span>
+          <div class="ranking-sort-status"><label for="benchmark-rank-by">Rank by</label><select id="benchmark-rank-by" aria-label="Ranking metric"></select><button id="benchmark-sort-direction" type="button" aria-label="Change sort direction">↓</button><button id="benchmark-reset-sort" type="button" hidden>Reset</button><span id="benchmark-sort-label" class="benchmark-sr-only" aria-live="polite"></span></div>
+        </div>
+        <div class="result-scroll" tabindex="0" role="region" aria-label="Scrollable leaderboard table">
+          <table id="leaderboard-table" aria-label="Model evaluation results in percent"></table>
+        </div>
+        <div class="benchmark-empty" id="benchmark-empty" hidden></div>
+        <div class="ranking-footnote" id="ranking-footnote"></div>
       </div>
-      <div class="result-scroll" tabindex="0" role="region" aria-label="Scrollable leaderboard table">
-        <table id="leaderboard-table" aria-label="Model evaluation results in percent"></table>
-      </div>
-      <div class="benchmark-empty" id="benchmark-empty" hidden></div>
-      <div class="ranking-footnote" id="ranking-footnote"></div>
     </div>
     <div class="benchmark-notes">
       <details>
@@ -77,10 +108,10 @@
         <div class="benchmark-note-content">
           <p><strong>Per-Suite:</strong> one policy per task suite. <strong>Joint:</strong> one policy trained on all suites. The protocols have separate ID and OOD rankings.</p>
           <p><strong>Evaluation metrics.</strong> All scores are reported as success rates (%). For each task and evaluation condition, success rate is the percentage of evaluation episodes completed successfully. The original baseline evaluations use 25 episodes per task per condition.</p>
-          <p><strong>HUMANO (ID).</strong> Each suite column reports the mean success rate across the tasks in that suite. <strong>task</strong> reports the mean success rate across all 100 tasks, giving each task equal weight. <strong>suite</strong> reports the mean of the eight suite scores, giving each suite equal weight regardless of its size.</p>
-          <p><strong>HUMANO-Plus (OOD).</strong> Each condition column reports the mean success rate across all 100 tasks under that OOD condition. <strong>ood</strong> is computed by first averaging each task’s success rates across the seven OOD conditions, then averaging the resulting scores across all 100 tasks. Every task and every OOD condition receives equal weight.</p>
+          <p><strong>HUMANO (ID).</strong> Each suite column reports the mean success rate across the tasks in that suite. <strong>Task</strong> reports the mean success rate across all 100 tasks, giving each task equal weight. <strong>Suite</strong> reports the mean of the eight suite scores, giving each suite equal weight regardless of its size.</p>
+          <p><strong>HUMANO-Plus (OOD).</strong> Each condition column reports the mean success rate across all 100 tasks under that OOD condition. <strong>OOD</strong> is computed by first averaging each task’s success rates across the seven OOD conditions, then averaging the resulting scores across all 100 tasks. Every task and every OOD condition receives equal weight.</p>
           <p>Missing results are shown as — and are not ranked until all scores and the overall score are available.</p>
-          <p>Rank reflects the selected score column (higher is better); equal scores share a rank. Search does not change ranks. Bold values indicate the best complete result in each column. Click a model name for its aggregate capability profile and submission details. Contributor denotes the team providing the evaluation results, not necessarily the original model developer.</p>
+          <p>Rank reflects the selected score column (higher is better); equal scores share a rank. Search does not change ranks. Bold values indicate the best complete result in each column. Select the card icon beside a model for its profile and submission details. Contributor denotes the team providing the evaluation results, not necessarily the original model developer.</p>
         </div>
       </details>
     </div>

@@ -27,7 +27,6 @@
 .home-benchmark-preview .hb-logo{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;border:1px solid #e7e9e6;border-radius:50%;background:#fff;padding:2px;overflow:hidden}
 .home-benchmark-preview .hb-logo[hidden]{display:none}
 .home-benchmark-preview .hb-logo img{display:block;width:18px;height:18px;object-fit:contain}
-.home-benchmark-preview .hb-logo img[src$="/physical-intelligence.png"]{width:12px;height:12px}
 .home-benchmark-preview .hb-model{font-weight:600;overflow-wrap:anywhere}
 .home-benchmark-preview .hb-score{font-variant-numeric:tabular-nums;font-weight:650;color:var(--hb-color)}
 .home-benchmark-preview .hb-count,.home-benchmark-preview .hb-results>p{font-size:11px;color:var(--muted,#777b77);margin:9px 0 0}

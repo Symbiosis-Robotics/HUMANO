@@ -1,0 +1,229 @@
+.mount-toolbar .mount-motion {
+  margin-left: auto;
+  border: 1px solid var(--lb-line);
+  padding: 8px;
+}
+.mount-caption + .mount-motion {
+  margin-left: 0;
+}
+.mount-motion svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+.mount-toolbar .mount-motion[aria-pressed='true'] {
+  background: #eaf3f6;
+  border-color: #b5d4df;
+  color: #206479;
+}
+.mount-motion:disabled {
+  opacity: 0.5;
+}
+.mount-atmosphere {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.weather-enabled .mount-atmosphere {
+  display: block;
+}
+.mount-day-cloud,
+.mount-lightning {
+  display: none;
+  position: absolute;
+}
+.mount-atmosphere::before,
+.mount-atmosphere::after,
+.mount-weather-snow::before,
+.mount-weather-snow::after {
+  position: absolute;
+}
+.weather-enabled .mount-atmosphere::before {
+  content: '';
+  inset: -8% -18% 55%;
+  opacity: 0.72;
+  mask-image: linear-gradient(#000 66%, transparent);
+  animation: cloud-drift 8s ease-in-out infinite alternate;
+}
+.weather-enabled[data-view='id'] .mount-atmosphere {
+  --day-cloud: url('/assets/mountain/day-cloud.webp');
+}
+.weather-enabled[data-view='id'] .mount-atmosphere::before {
+  inset: -4% -18% 58%;
+  background: var(--day-cloud) no-repeat 24% 43% / clamp(220px, 45%, 560px) auto;
+  opacity: 0.79;
+  animation: cloud-drift 8s linear infinite alternate;
+}
+.weather-enabled[data-view='id'] .mount-day-cloud {
+  display: block;
+  inset: 0 -18% 62%;
+  background: var(--day-cloud) no-repeat 76% 22% / clamp(155px, 30%, 390px) auto;
+  opacity: 0.53;
+  animation: far-cloud-drift 14s ease-in-out infinite alternate;
+}
+.weather-enabled[data-view='id'] .mount-atmosphere::after {
+  content: '';
+  inset: 0;
+  background: radial-gradient(ellipse 42% 47% at 38% 7%, #ffdb997b, transparent);
+  animation: daylight 4.6s ease-in-out infinite alternate;
+}
+.weather-enabled[data-view='ood'] .mount-atmosphere::before {
+  background:
+    radial-gradient(ellipse 32% 42% at 18% 45%, #6d829bd6, transparent 100%),
+    radial-gradient(ellipse 30% 30% at 47% 66%, #b6c7d8bd, transparent 100%),
+    radial-gradient(ellipse 34% 34% at 79% 82%, #8099b0d6, transparent 100%);
+}
+.weather-enabled[data-view='ood'] .mount-atmosphere::after {
+  content: '';
+  inset: 0;
+  background: radial-gradient(ellipse at 17% 16%, #d9eeff74, transparent 23%);
+  opacity: 0;
+  animation: distant-light 14s ease-out infinite;
+}
+.weather-enabled[data-view='ood'] .mount-lightning {
+  display: block;
+  top: 12.3%;
+  left: 6%;
+  width: clamp(80px, 9.4%, 105px);
+  height: auto;
+  color: #edf7ff;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #a9d8ff);
+  opacity: 0;
+  animation: lightning-stroke 14s ease-out infinite;
+}
+.weather-enabled[data-view='ood'] .mount-weather-snow {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#0008, #000 24%, #000 77%, #0006);
+}
+.weather-enabled[data-view='ood'] .mount-weather-snow::before {
+  content: '';
+  inset: -82px -132px;
+  background-image:
+    radial-gradient(ellipse 1.2px 1px at 12px 19px, #ecf9ffd9 55%, transparent),
+    radial-gradient(ellipse 1.5px 0.9px at 61px 29px, #e1f5ffcf 50%, transparent),
+    radial-gradient(ellipse 1.2px 1px at 93px 67px, #f4fcffdb 55%, transparent);
+  background-size: 132px 82px;
+  opacity: 0.86;
+  animation: snow-far 4.2s linear infinite;
+}
+.weather-enabled[data-view='ood'] .mount-weather-snow::after {
+  content: '';
+  inset: -102px -213px;
+  background-image:
+    radial-gradient(ellipse 2.8px 1.15px at 31px 21px, #f6fcff 50%, transparent),
+    radial-gradient(ellipse 2.2px 1.2px at 103px 70px, #ecfaff 50%, transparent),
+    radial-gradient(ellipse 2.6px 1px at 170px 46px, #f6fcffeb 50%, transparent);
+  background-size: 213px 102px;
+  opacity: 0.92;
+  animation: snow-near 2.8s linear infinite;
+}
+.weather-enabled .mount-flag span {
+  transform-origin: left center;
+  animation: flag-breeze var(--flag-duration, 3s) ease-in-out infinite alternate;
+}
+#mountain[data-view='id'] .mount-flag {
+  --flag-duration: 1.85s;
+  --flag-lift: -6deg;
+  --flag-dip: 6deg;
+  --flag-width: 0.95;
+}
+#mountain[data-view='ood'] .mount-flag {
+  --flag-duration: 1.12s;
+  --flag-lift: -8deg;
+  --flag-dip: 7deg;
+  --flag-width: 0.94;
+}
+.weather-enabled:not(.weather-playing) .mount-day-cloud,
+.weather-enabled:not(.weather-playing) .mount-lightning,
+.weather-enabled:not(.weather-playing) .mount-atmosphere::before,
+.weather-enabled:not(.weather-playing) .mount-atmosphere::after,
+.weather-enabled:not(.weather-playing) .mount-weather-snow::before,
+.weather-enabled:not(.weather-playing) .mount-weather-snow::after,
+.weather-enabled:not(.weather-playing) .mount-flag span {
+  animation-play-state: paused;
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(9%);
+  }
+}
+@keyframes far-cloud-drift {
+  from {
+    transform: translateX(5%);
+  }
+  to {
+    transform: translateX(-8%);
+  }
+}
+@keyframes daylight {
+  from {
+    opacity: 0.23;
+  }
+  to {
+    opacity: 0.68;
+  }
+}
+@keyframes snow-far {
+  to {
+    transform: translate(132px, 82px);
+  }
+}
+@keyframes snow-near {
+  to {
+    transform: translate(213px, 102px);
+  }
+}
+@keyframes distant-light {
+  0%, 16%, 23%, 100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.46;
+  }
+}
+@keyframes lightning-stroke {
+  0%, 16.5%, 22%, 100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+}
+@keyframes flag-breeze {
+  from {
+    transform: skewY(var(--flag-lift, -3.5deg));
+  }
+  to {
+    transform: skewY(var(--flag-dip, 4deg)) scaleX(var(--flag-width, 0.97));
+  }
+}
+@media (max-width: 700px) {
+  .weather-enabled[data-view='ood'] .mount-lightning {
+    left: 14%;
+  }
+}
+@media (max-width: 480px) {
+  .mount-toolbar .mount-motion {
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mount-atmosphere {
+    display: none !important;
+  }
+  .mount-flag span {
+    animation: none !important;
+  }
+}
