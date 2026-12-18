@@ -54,7 +54,7 @@ export function rankings(data, protocol, face) {
   return sorted.map((r) => ({ ...r, rank: 1 + sorted.findIndex((o) => o.score === r.score) }));
 }
 
-export const altitude = (score, h) => h * 0.94 - (h * 0.796 * score) / 100;
+export const altitude = (score, h) => h * 0.96 - (h * 0.816 * score) / 100;
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 export const labelLimit = (w) => (w >= 1080 ? 10 : w >= 880 ? 8 : w >= 600 ? 5 : 3);
 

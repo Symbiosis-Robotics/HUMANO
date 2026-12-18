@@ -46,7 +46,7 @@ test('invalid and incomplete results excluded', (t) => {
 test('linear altitude, including both endpoints', () => {
   assert.deepEqual(
     [0, 25, 100].map((s) => altitude(s, 1000)),
-    [940, 741, 144],
+    [960, 756, 144],
   );
 });
 for (const w of [354, 712, 968, 1132])

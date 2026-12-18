@@ -1,11 +1,11 @@
 #mountain {
-  --route: #ff8b30;
+  --mount-highlight: #ff8b30;
   --dot: #c9510b;
   --wire: #693616;
   overflow: hidden;
 }
 #mountain[data-view='ood'] {
-  --route: #89e6ff;
+  --mount-highlight: #89e6ff;
   --dot: #066c9a;
   --wire: #dcf4ff;
 }
@@ -66,11 +66,10 @@
   width: 100%;
   aspect-ratio: 2.25;
   min-height: 440px;
-  background: #728598 url('/assets/mountain/sun.webp') center/cover;
+  background: #728598 url('/assets/mountain/sun.webp?v=20261218-foot') center/cover;
 }
 .mount-map:before,
 .mount-weather,
-.mount-routes,
 .mount-layer {
   position: absolute;
   inset: 0;
@@ -78,7 +77,7 @@
   height: 100%;
 }
 .mount-weather {
-  background: #465a70 url('/assets/mountain/storm.webp') center/cover;
+  background: #465a70 url('/assets/mountain/storm.webp?v=20261218-foot') center/cover;
   opacity: 0;
   transition: opacity 1s;
 }
@@ -88,29 +87,7 @@
   background: linear-gradient(90deg, #132c487a, transparent 85px);
   pointer-events: none;
 }
-.mount-routes path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 6 6;
-  filter: drop-shadow(0 1px 2px #12233599);
-  transition: opacity 1s;
-}
-.sun-route {
-  stroke: #ff8529;
-  filter: drop-shadow(0 1px 2px #572609) drop-shadow(0 0 2px #ffad624d);
-}
-.mount-routes .storm-route {
-  stroke: #89e6ff;
-  filter: drop-shadow(0 0 1px #08283c) drop-shadow(0 1px 1px #0b2540) drop-shadow(0 0 2px #98d9ee40);
-  opacity: 0;
-}
-[data-view='ood'] .sun-route {
-  opacity: 0;
-}
-[data-view='ood'] :is(.mount-weather, .storm-route) {
+[data-view='ood'] .mount-weather {
   opacity: 1;
 }
 .mount-flag {
@@ -173,13 +150,13 @@
   filter: drop-shadow(0 1px 2px #13253b91);
 }
 .mount-halo {
-  fill: var(--route);
+  fill: var(--mount-highlight);
   fill-opacity: 0.48;
   stroke: white;
 }
 .mount-pin:hover,
 .mount-pin:focus-visible {
-  stroke: var(--route);
+  stroke: var(--mount-highlight);
   stroke-width: 2;
   outline: none;
   filter: drop-shadow(0 0 2px #13253b);
@@ -246,7 +223,7 @@
 .mount-label[data-place='1'] {
   background: #172c40;
   color: white;
-  border-color: var(--route);
+  border-color: var(--mount-highlight);
 }
 .mount-label[data-place='1'] img {
   border-radius: 3px;
@@ -254,7 +231,7 @@
 }
 .mount-label:hover,
 #mountain .mount-label:focus-visible {
-  outline: 2px solid var(--route);
+  outline: 2px solid var(--mount-highlight);
   outline-offset: 1px;
 }
 .mount-card,
