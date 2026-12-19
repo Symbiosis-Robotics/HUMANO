@@ -39,6 +39,8 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## News
 
+- **\[2026-12-18]** Released Per-Suite checkpoints for all six built-in baselines across all eight suites. [Hugging Face model files](https://huggingface.co/Symbiosis-Robotics/HUMANO-models/tree/main)
+
 - **\[2026-12-17]** HUMANO has been accepted to **ICLR 2027**.
 
 - **\[2026-12-12]** Released 30,000 HUMANO-Plus training demonstrations across six OOD conditions. Assemble the task-level delta ZIPs with the matching HUMANO ID dataset. [Hugging Face](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/tree/main/plus) · [ModelScope](https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO/files) · [Assembly guide](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/blob/main/plus/README.md)
@@ -68,7 +70,7 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 - [x] [StarVLA integration](https://github.com/starVLA/starVLA/tree/starVLA_dev/examples/simBenchmarks/HUMANO).
 - [x] [HUMANO-Plus training demonstrations for six OOD conditions](https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO/tree/main/plus).
-- [ ] Per-Suite Protocol baseline checkpoints.
+- [x] [Per-Suite Protocol baseline checkpoints](https://huggingface.co/Symbiosis-Robotics/HUMANO-models/tree/main).
 - [ ] Joint Protocol baseline results & checkpoints.
 
 ## Quick Start
