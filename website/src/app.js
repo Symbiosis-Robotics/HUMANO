@@ -44,7 +44,8 @@ function makeResources(node) {
   if (!node) return;
   const links = [
     ['Paper', 'paper'],
-    ['Code', 'code', 'github']
+    ['Code', 'code', 'github'],
+    ['Checkpoints', 'models', 'huggingface']
   ];
   node.innerHTML = links.map(([label, key, brand]) => {
     const url = D.resourceLinks[key];

@@ -19,15 +19,20 @@
   <a href="docs/README.md">
     <img src="https://img.shields.io/badge/Documentation-Guide-brightgreen.svg" alt="Documentation">
   </a>
+  <a href="license.md">
+    <img src="https://img.shields.io/badge/License-MIT-2f80ed.svg" alt="MIT License">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://www.modelscope.cn/datasets/SymbiosisRobotics/HUMANO">
     <img src="https://img.shields.io/badge/ModelScope-Data-ffcc4d.svg" alt="ModelScope Data">
   </a>
   <a href="https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO">
     <img src="https://img.shields.io/badge/Hugging%20Face-Data-ffcc4d.svg" alt="Hugging Face Data">
   </a>
-  </a>
-  <a href="license.md">
-    <img src="https://img.shields.io/badge/License-MIT-2f80ed.svg" alt="MIT License">
+  <a href="https://huggingface.co/Symbiosis-Robotics/HUMANO-models">
+    <img src="https://img.shields.io/badge/Hugging%20Face-Checkpoints-ffcc4d.svg" alt="Hugging Face Checkpoints">
   </a>
 </p>
 

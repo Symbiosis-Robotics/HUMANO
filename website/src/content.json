@@ -1,5 +1,6 @@
 {
   "resourceLinks": {
+    "models": "https://huggingface.co/Symbiosis-Robotics/HUMANO-models",
     "paper": "https://arxiv.org/pdf/2611.41337",
     "code": "https://github.com/Symbiosis-Robotics/HUMANO",
     "huggingface": "https://huggingface.co/datasets/Symbiosis-Robotics/HUMANO",
