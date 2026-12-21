@@ -432,7 +432,6 @@ Join the **HUMANO benchmark 测试群** on WeChat to discuss the benchmark and s
 
 <table align="center">
   <tr>
-    <td align="center"><img src="assets/images/wechat-group.jpg" width="220" alt="WeChat QR code for HUMANO benchmark 测试群 1"></td>
     <td align="center"><img src="assets/images/wechat-group-2.png" width="220" alt="WeChat QR code for HUMANO benchmark 测试群 2"></td>
   </tr>
 </table>
