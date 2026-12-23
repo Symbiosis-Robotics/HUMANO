@@ -56,6 +56,7 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## Benchmark Updates
 
+- **[2026-12-23]** We added Joint results for **Flow Matching**, with 24.6% ID Task Avg., 27.3% ID Suite Avg., and 12.4% OOD Avg.
 - **[2026-12-17]** We added Joint results for [**ACT**](https://tonyzhaozh.github.io/aloha/), with 14.2% ID Task Avg., 16.3% ID Suite Avg., and 6.7% OOD Avg.
 - **[2026-12-14]** X-Humanoid contributed Joint results for [**HEX**](https://hex-humanoid.github.io/), with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
 - **[2026-12-09]** We added Joint results for [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University), with 4.2% ID Task Avg., 4.5% ID Suite Avg., and 3.8% OOD Avg.
@@ -342,23 +343,25 @@ One policy is trained jointly on all suites and evaluated on all ID and OOD task
 
 #### HUMANO (ID)
 
-| Method     | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
-| ---------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
-| λ₀         |  **38.1** |   **41.3** | **71.2** | **53.2** |     35.0 |     50.4 | **71.2** |     12.0 |     15.2 |    **22.4** |
-| HEX        |      36.5 |       38.6 |     70.8 |     46.8 | **38.8** | **61.6** |     48.0 | **21.2** | **17.8** |         3.6 |
-| GR00T N1.7 |      19.5 |       21.8 |     55.6 |     21.2 |     18.8 |     27.6 |     32.8 |      3.2 |      2.0 |        13.2 |
-| ACT        |      14.2 |       16.3 |     43.6 |     16.4 |     10.0 |     24.8 |     24.4 |      2.0 |      2.4 |         6.4 |
-| X-VLA      |       4.2 |        4.5 |     12.4 |      6.8 |      5.8 |      1.2 |      5.6 |      1.2 |      0.0 |         2.8 |
+| Method        | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
+| ------------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
+| λ₀            |  **38.1** |   **41.3** | **71.2** | **53.2** |     35.0 |     50.4 | **71.2** |     12.0 |     15.2 |    **22.4** |
+| HEX           |      36.5 |       38.6 |     70.8 |     46.8 | **38.8** | **61.6** |     48.0 | **21.2** | **17.8** |         3.6 |
+| Flow Matching |      24.6 |       27.3 |     59.2 |     35.2 |     23.8 |     38.8 |     37.2 |      6.8 |      3.8 |        13.2 |
+| GR00T N1.7    |      19.5 |       21.8 |     55.6 |     21.2 |     18.8 |     27.6 |     32.8 |      3.2 |      2.0 |        13.2 |
+| ACT           |      14.2 |       16.3 |     43.6 |     16.4 |     10.0 |     24.8 |     24.4 |      2.0 |      2.4 |         6.4 |
+| X-VLA         |       4.2 |        4.5 |     12.4 |      6.8 |      5.8 |      1.2 |      5.6 |      1.2 |      0.0 |         2.8 |
 
 #### HUMANO-Plus (OOD)
 
-| Method     | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
-| ---------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
-| λ₀         | **22.6** |   **28.9** | **31.7** |   **33.1** | **21.2** |      9.0 |     3.6 |    **31.0** |
-| HEX        |     18.7 |       23.6 |     23.7 |       29.0 |      0.2 | **25.4** |     0.7 |        28.3 |
-| GR00T N1.7 |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 |     16.0 | **9.6** |        14.4 |
-| ACT        |      6.7 |        6.5 |      4.7 |        9.0 |      1.5 |     14.2 |     0.0 |        10.8 |
-| X-VLA      |      3.8 |        3.5 |      2.8 |        3.7 |      4.2 |      4.4 |     4.2 |         3.6 |
+| Method        | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
+| ------------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
+| λ₀            | **22.6** |   **28.9** | **31.7** |   **33.1** | **21.2** |      9.0 |     3.6 |    **31.0** |
+| HEX           |     18.7 |       23.6 |     23.7 |       29.0 |      0.2 | **25.4** |     0.7 |        28.3 |
+| GR00T N1.7    |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 |     16.0 | **9.6** |        14.4 |
+| Flow Matching |     12.4 |       11.0 |     13.0 |       18.9 |      1.1 |     18.5 |     1.9 |        22.7 |
+| ACT           |      6.7 |        6.5 |      4.7 |        9.0 |      1.5 |     14.2 |     0.0 |        10.8 |
+| X-VLA         |      3.8 |        3.5 |      2.8 |        3.7 |      4.2 |      4.4 |     4.2 |         3.6 |
 
 ## Sim-to-Real
 

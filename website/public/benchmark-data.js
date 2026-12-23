@@ -333,6 +333,23 @@ window.HUMANO_LEADERBOARD_DATA = {
             "submissionId": "hex-joint-2026-12-14"
           },
           {
+            "model": "Flow Matching",
+            "scores": [
+              59.2,
+              35.2,
+              23.8,
+              38.8,
+              37.2,
+              6.8,
+              3.8,
+              13.2
+            ],
+            "reportedAverage": 24.6,
+            "averageBasis": "100 tasks",
+            "submissionId": "flow-matching-joint-2026-12-23",
+            "suiteAverage": 27.3
+          },
+          {
             "model": "GR00T N1.7",
             "scores": [
               55.6,
@@ -442,6 +459,21 @@ window.HUMANO_LEADERBOARD_DATA = {
             "submissionId": "groot-n17-joint-2026-12-04"
           },
           {
+            "model": "Flow Matching",
+            "scores": [
+              11.0,
+              13.0,
+              18.9,
+              1.1,
+              18.5,
+              1.9,
+              22.7
+            ],
+            "reportedAverage": 12.4,
+            "averageBasis": "100 tasks",
+            "submissionId": "flow-matching-joint-2026-12-23"
+          },
+          {
             "model": "ACT",
             "scores": [
               6.5,
@@ -476,6 +508,22 @@ window.HUMANO_LEADERBOARD_DATA = {
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-23",
+      "type": "RESULTS UPDATE",
+      "model": "Flow Matching",
+      "protocol": "joint",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 24.6,
+        "ood": 12.4
+      },
+      "description": "We added Joint results for Flow Matching across all eight suites. The ID suite average is 27.3%.",
+      "organization": "Symbiosis Robotics"
+    },
     {
       "date": "2026-12-17",
       "type": "RESULTS UPDATE",
@@ -654,6 +702,11 @@ window.HUMANO_LEADERBOARD_DATA = {
     "act-joint-2026-12-17": {
       "organization": "Symbiosis Robotics",
       "date": "2026-12-17",
+      "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
+    },
+    "flow-matching-joint-2026-12-23": {
+      "organization": "Symbiosis Robotics",
+      "date": "2026-12-23",
       "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
     }
   },
