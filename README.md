@@ -56,6 +56,7 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## Benchmark Updates
 
+- **[2026-12-24]** Tsinghua University contributed Per-Suite results for [**WB-WAM**](https://wb-wam.github.io/), with 52.8% ID Task Avg., 52.8% ID Suite Avg., and 36.6% OOD Avg.
 - **[2026-12-23]** We added Joint results for **Flow Matching**, with 24.6% ID Task Avg., 27.3% ID Suite Avg., and 12.4% OOD Avg.
 - **[2026-12-17]** We added Joint results for [**ACT**](https://tonyzhaozh.github.io/aloha/), with 14.2% ID Task Avg., 16.3% ID Suite Avg., and 6.7% OOD Avg.
 - **[2026-12-14]** X-Humanoid contributed Joint results for [**HEX**](https://hex-humanoid.github.io/), with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
@@ -315,9 +316,10 @@ One policy is trained for each suite and evaluated on that suite's ID and OOD ta
 
 | Method           | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
 | ---------------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
-| CHAMP            |  **33.4** |   **35.1** | **66.0** |     22.4 | **35.8** | **50.4** | **51.6** |     18.0 | **16.8** |        20.0 |
-| GR00T N1.7       |      27.8 |       28.5 |     21.6 |     34.0 | **35.8** |     41.6 |     36.4 | **19.2** |     14.6 |    **24.8** |
-| π0.5             |      22.2 |       23.9 |     20.4 | **37.6** |     27.0 |     41.6 |     38.4 |      8.8 |      3.8 |        13.6 |
+| WB-WAM           |  **52.8** |   **52.8** |     60.0 | **38.4** | **56.0** | **59.2** | **66.0** | **43.2** | **49.4** |    **50.0** |
+| CHAMP            |      33.4 |       35.1 | **66.0** |     22.4 |     35.8 |     50.4 |     51.6 |     18.0 |     16.8 |        20.0 |
+| GR00T N1.7       |      27.8 |       28.5 |     21.6 |     34.0 |     35.8 |     41.6 |     36.4 |     19.2 |     14.6 |        24.8 |
+| π0.5             |      22.2 |       23.9 |     20.4 |     37.6 |     27.0 |     41.6 |     38.4 |      8.8 |      3.8 |        13.6 |
 | λ₀               |      16.8 |       18.2 |     22.0 |      7.6 |     18.0 |     28.8 |     46.0 |      4.8 |      4.4 |        14.0 |
 | Ψ0               |      13.5 |       15.2 |      8.8 |     17.6 |     12.6 |     31.6 |     38.4 |      4.8 |      1.0 |         6.4 |
 | ACT              |      10.1 |       11.2 |      4.0 |      2.4 |      9.8 |     32.0 |     29.6 |      3.6 |      1.2 |         7.2 |
@@ -328,10 +330,11 @@ One policy is trained for each suite and evaluated on that suite's ID and OOD ta
 
 | Method           | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
 | ---------------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
-| CHAMP            | **19.4** |       20.7 |     23.7 |       27.9 |     10.2 | **26.0** |     9.8 |        17.1 |
-| GR00T N1.7       |     19.3 |   **27.8** | **26.3** |   **31.6** |      1.2 |     23.8 |     2.3 |    **22.2** |
+| WB-WAM           | **36.6** |   **45.9** | **41.4** |   **49.4** |     12.4 | **48.5** |**16.8** |    **41.9** |
+| CHAMP            |     19.4 |       20.7 |     23.7 |       27.9 |     10.2 |     26.0 |     9.8 |        17.1 |
+| GR00T N1.7       |     19.3 |       27.8 |     26.3 |       31.6 |      1.2 |     23.8 |     2.3 |        22.2 |
 | π0.5             |     16.2 |       19.1 |     18.4 |       20.4 | **12.8** |     21.0 |     7.0 |        15.0 |
-| λ₀               |     11.7 |       15.6 |      9.6 |       13.3 | **12.8** |     15.0 |**13.2** |         2.7 |
+| λ₀               |     11.7 |       15.6 |      9.6 |       13.3 | **12.8** |     15.0 |    13.2 |         2.7 |
 | Ψ0               |      8.6 |        9.6 |     10.9 |       11.7 |      5.8 |     12.0 |     2.2 |         8.3 |
 | ACT              |      5.3 |        5.6 |      3.1 |        8.8 |      2.0 |      8.6 |     1.6 |         7.5 |
 | Flow Matching    |      5.0 |        5.1 |      2.1 |        9.0 |      0.7 |     10.2 |     0.6 |         7.2 |

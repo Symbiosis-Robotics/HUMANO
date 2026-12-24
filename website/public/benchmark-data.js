@@ -147,6 +147,23 @@ window.HUMANO_LEADERBOARD_DATA = {
           "averageBasis": "100 tasks",
           "submissionId": "lambda0-per-suite-2026-12-07",
           "suiteAverage": 18.2
+        },
+        {
+          "model": "WB-WAM",
+          "scores": [
+            60.0,
+            38.4,
+            56.0,
+            59.2,
+            66.0,
+            43.2,
+            49.4,
+            50.0
+          ],
+          "reportedAverage": 52.8,
+          "averageBasis": "100 tasks",
+          "submissionId": "wb-wam-per-suite-2026-12-24",
+          "suiteAverage": 52.8
         }
       ]
     },
@@ -280,6 +297,21 @@ window.HUMANO_LEADERBOARD_DATA = {
           "reportedAverage": 11.7,
           "averageBasis": "100 tasks",
           "submissionId": "lambda0-per-suite-2026-12-07"
+        },
+        {
+          "model": "WB-WAM",
+          "scores": [
+            45.9,
+            41.4,
+            49.4,
+            12.4,
+            48.5,
+            16.8,
+            41.9
+          ],
+          "reportedAverage": 36.6,
+          "averageBasis": "100 tasks",
+          "submissionId": "wb-wam-per-suite-2026-12-24"
         }
       ]
     }
@@ -509,6 +541,22 @@ window.HUMANO_LEADERBOARD_DATA = {
   },
   "updatesFeed": [
     {
+      "date": "2026-12-24",
+      "type": "NEW MODEL",
+      "model": "WB-WAM",
+      "protocol": "per-suite",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 52.8,
+        "ood": 36.6
+      },
+      "description": "Tsinghua University contributed Per-Suite results for WB-WAM on HUMANO and HUMANO-Plus.",
+      "organization": "Tsinghua University"
+    },
+    {
       "date": "2026-12-23",
       "type": "RESULTS UPDATE",
       "model": "Flow Matching",
@@ -708,6 +756,11 @@ window.HUMANO_LEADERBOARD_DATA = {
       "organization": "Symbiosis Robotics",
       "date": "2026-12-23",
       "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
+    },
+    "wb-wam-per-suite-2026-12-24": {
+      "organization": "Tsinghua University",
+      "date": "2026-12-24",
+      "details": "One policy per suite. ID reports both the 100-task and 8-suite averages. HUMANO-Plus averages the seven OOD settings across 100 tasks."
     }
   },
   "metricIcons": {
@@ -853,6 +906,14 @@ window.HUMANO_LEADERBOARD_DATA = {
       "logoSource": "https://www.x-humanoid.com/fav2.png",
       "logo": "assets/model-logos/x-humanoid.png",
       "modelPaper": "https://arxiv.org/abs/2604.07993"
+    },
+    "WB-WAM": {
+      "name": "Tsinghua University",
+      "fullName": "Tsinghua University, Xiong’an Institute of Artificial Intelligence, The University of Melbourne",
+      "source": "https://wb-wam.github.io/",
+      "logo": "assets/model-logos/tsinghua.png",
+      "logoSource": "https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm",
+      "modelPaper": "https://arxiv.org/abs/2609.34199"
     }
   }
 };
