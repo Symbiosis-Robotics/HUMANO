@@ -35,6 +35,7 @@ body[data-page="benchmark"] .benchmark-update p { font-size:12px;line-height:1.5
 body[data-page="benchmark"] .results-section { padding-top:0;padding-bottom:56px; }
 .protocol-tabs { display:flex;align-items:end;gap:26px;border-bottom:1px solid #cbd0cc; }
 .protocol-tab { display:inline-flex;align-items:center;padding:9px 2px 12px;color:var(--lb-muted);font-size:17px;line-height:1.3;font-weight:620;letter-spacing:-.025em;border:0;border-bottom:3px solid transparent;background:transparent;margin-bottom:-1px; }
+.protocol-tab img { height:36px;width:auto;margin-right:6px; }
 .protocol-tab:hover { color:var(--lb-ink); }
 .protocol-tab.active { color:var(--lb-ink);border-bottom-color:var(--lb-accent);font-weight:720; }
 .protocol-description { color:var(--lb-muted);font-size:13px;margin:10px 0 16px;line-height:1.5; }

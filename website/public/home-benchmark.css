@@ -7,7 +7,8 @@
 .home-benchmark-preview .hb-primary{flex:none;display:inline-flex;align-items:center;gap:16px;background:var(--hb-id);color:white;font-size:14px;font-weight:600;padding:12px 17px;border-radius:6px;white-space:nowrap}
 .home-benchmark-preview .hb-primary:hover{filter:brightness(.9)}
 .home-benchmark-preview .hb-context{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted,#777b77);margin:0 0 9px}
-.home-benchmark-preview .hb-context span:first-child{font-weight:650;color:var(--ink,#292929)}
+.home-benchmark-preview .hb-context span:first-child{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--ink,#292929)}
+.home-benchmark-preview .hb-context img{height:30px;width:auto}
 .home-benchmark-preview .hb-grid + .hb-context{margin-top:26px}
 .home-benchmark-preview .hb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .home-benchmark-preview .hb-board{--hb-color:var(--hb-id);background:var(--paper,#fff);border:1px solid var(--hb-line);border-top:3px solid var(--hb-color);border-radius:9px;padding:19px 20px 13px;min-width:0}
