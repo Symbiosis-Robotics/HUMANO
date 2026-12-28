@@ -18,6 +18,9 @@ const boards = {
   'per-suite': { id: data.published?.idResults, ood: data.published?.oodResults },
   joint: data.benchmark?.joint || {}
 };
+for (const [model, info] of Object.entries(data.modelOrigins || {})) {
+  if (info?.modelType != null && !['VLA', 'WAM', 'Visuomotor'].includes(info.modelType)) err(model, 'modelType must be VLA, WAM or Visuomotor');
+}
 let count = 0;
 for (const [protocol, splits] of Object.entries(boards)) {
   for (const split of ['id','ood']) {

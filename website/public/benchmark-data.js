@@ -938,6 +938,7 @@ window.HUMANO_LEADERBOARD_DATA = {
   ],
   "modelOrigins": {
     "GR00T N1.7": {
+      "modelType": "VLA",
       "name": "NVIDIA",
       "source": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world",
       "logoSource": "User-provided reference, 2026-12-05",
@@ -945,6 +946,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2503.14734"
     },
     "π0.5": {
+      "modelType": "VLA",
       "name": "Physical Intelligence",
       "source": "https://www.pi.website/blog/pi05",
       "logoSource": "User-provided reference, 2026-12-05",
@@ -954,6 +956,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "displaySubscript": "0.5"
     },
     "Ψ0": {
+      "modelType": "VLA",
       "name": "USC",
       "fullName": "University of Southern California (USC); NVIDIA; WorldEngine",
       "source": "https://psi-lab.ai/Psi0/",
@@ -965,6 +968,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "displaySubscript": "0"
     },
     "ACT": {
+      "modelType": "Visuomotor",
       "name": "Stanford University",
       "fullName": "Stanford University; University of California, Berkeley; Meta",
       "source": "https://tonyzhaozh.github.io/aloha/",
@@ -974,6 +978,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2304.13705"
     },
     "Diffusion Policy": {
+      "modelType": "Visuomotor",
       "name": "Columbia University",
       "fullName": "Columbia University; Toyota Research Institute; MIT",
       "source": "https://diffusion-policy.cs.columbia.edu/",
@@ -983,6 +988,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2303.04137"
     },
     "Flow Matching": {
+      "modelType": "VLA",
       "name": "Toyota Research Institute",
       "source": "https://www.tri.global/",
       "logoSource": "https://www.tri.global/sites/default/files/favicon-32x32.png",
@@ -990,6 +996,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2507.05331"
     },
     "λ₀": {
+      "modelType": "VLA",
       "name": "Alibaba",
       "source": "https://www.alibabagroup.com/",
       "logoSource": "https://static.alibabagroup.com/static/favicon.ico",
@@ -999,6 +1006,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "displaySubscript": "0"
     },
     "CHAMP": {
+      "modelType": "VLA",
       "name": "D-Robotics",
       "source": "https://www.d-robotics.cc/",
       "logoSource": "https://www.d-robotics.cc/favicon.png",
@@ -1006,6 +1014,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2611.30449"
     },
     "X-VLA": {
+      "modelType": "VLA",
       "name": "Tsinghua University",
       "source": "https://arxiv.org/abs/2510.10274",
       "logoSource": "https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm",
@@ -1013,6 +1022,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2510.10274"
     },
     "HEX": {
+      "modelType": "VLA",
       "name": "X-Humanoid",
       "source": "https://hex-humanoid.github.io/",
       "logoSource": "https://www.x-humanoid.com/fav2.png",
@@ -1020,6 +1030,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2604.07993"
     },
     "WB-WAM": {
+      "modelType": "WAM",
       "name": "Tsinghua University",
       "fullName": "Tsinghua University, Xiong’an Institute of Artificial Intelligence, The University of Melbourne",
       "source": "https://wb-wam.github.io/",
@@ -1028,6 +1039,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "modelPaper": "https://arxiv.org/abs/2609.34199"
     },
     "OpenHumaniom": {
+      "modelType": "WAM",
       "name": "Fudan University",
       "logoSource": "User-provided Fudan-Blue.svg",
       "logo": "assets/model-logos/fudan.svg",

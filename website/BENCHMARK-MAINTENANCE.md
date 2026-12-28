@@ -57,6 +57,10 @@ python3 -m http.server 4173
 - `details`：建议记录真实评测设置、版本、checkpoint、试验次数、随机种子（如有）及其他需要说明的差异；不要猜测未知信息。
 - 可选资源：`paper`（评测报告）、`modelUrl`（模型主页）、`modelPaper`（模型论文）、`code`、`checkpoint`。填写已验证的完整 `https://` 链接，无链接则省略。模型主页及代码也会出现在 Model 列下方；模型论文显示在模型行的详情卡片信息区。
 
+Type 列读取 `modelOrigins[模型名称].modelType`。按 HUMANO 实际评测的策略填写。联合预测未来场景与动作的世界动作模型填 `WAM`，从视觉、语言和机器人状态预测动作的视觉语言动作模型填 `VLA`。本榜单中仅使用视觉与机器人状态预测动作的策略（如 ACT、Diffusion Policy）填 `Visuomotor`。其他方法或缺少依据时省略该字段，榜单显示 `—`。模型类型与训练协议、ID/OOD 及贡献方分别维护。
+
+OpenHumaniom 使用视觉语言模型提供条件，在同一生成器中联合预测未来视频与动作。按 RoboCasa 365 的分类，榜单标为 `WAM`。[OpenHumaniom 技术博客](https://logosintelligence.ai/research/openhumaniom/) · [RoboCasa 365 分类](https://github.com/robocasa-benchmark/leaderboard#non-agentic-submissions)
+
 同一模型跨协议、ID/OOD 共用的论文和机构 logo，统一在 `modelOrigins[模型名称]` 中填写 `modelPaper`、`name`、`source`、`logo`、`logoSource`。结果行或提交信息中的 `modelPaper` 可覆盖该模型的默认论文。logo 使用 `public/assets/model-logos/` 下的本地图片；保持 24px 圆环、18px 图片，π 标志内置透明留白，按通用 18px 显示即可，图案等效 12px。
 
 如果只有一个结果，也可以把这些字段直接写在结果行内，不使用 `submissionId`；结果行同名字段会覆盖共享提交信息。新增模型不要复用原始论文 baseline 的提交 ID `technical-report-2026-11-30`，除非确实来自该报告。
