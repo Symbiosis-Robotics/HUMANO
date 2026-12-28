@@ -21,7 +21,7 @@ For the public `Symbiosis-Robotics/HUMANO` repository, select **Settings → Pag
    - Joint ID：`benchmark.joint.id.rows`
    - Joint OOD：`benchmark.joint.ood.rows`
 3. 在 `updatesFeed` 添加更新记录，保留发布时的成绩快照。
-4. 运行 `node scripts/validate-data.cjs`，再运行 `npm run build` 并预览。首页 Per-Suite Top 3、Joint Top 2 与完整榜单自动读取同一份数据，不需要手改 HTML。
+4. 运行 `node scripts/validate-data.cjs`，再运行 `npm run build` 并预览。首页榜单默认显示 Per-Suite，可切换到 Joint。两个协议都展示 ID 和 OOD 的前三名，并从提交记录读取贡献方。首页和完整榜单共用成绩数据。
 
 8 个 ID 和 7 个 OOD 图标直接复用 Overview 的 SVG 图标，`metricIcons` 指向 `public/assets/illustrations/` 下的对应素材。后续更换素材时同步维护对应路径。
 

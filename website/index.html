@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="./src/styles.css">
 
 <script type="module" src="./src/app.js"></script>
-<link rel="stylesheet" href="./home-benchmark.css">
+<link rel="stylesheet" href="./home-benchmark.css?v=20261228-home-switch">
 <script defer src="./benchmark-data.js?v=20261228-joint-results"></script>
-<script defer src="./home-benchmark.js?v=20261206-metrics"></script>
+<script defer src="./home-benchmark.js?v=20261228-home-top3"></script>
 <link rel="stylesheet" href="./home-news.css">
 <script defer src="./home-news.js"></script>
 </head>
@@ -154,29 +154,44 @@
       <h2 id="home-benchmark-title">HUMANO Leaderboard<span class="wordmark-dot">.</span></h2>
       <p class="hb-intro">Compare humanoid loco-manipulation policies on task capabilities and robustness to distribution shifts.</p>
     </div>
-    <a class="hb-primary" href="./benchmark.html">View full leaderboard <span aria-hidden="true">↗</span></a>
+    <a class="hb-primary" href="./benchmark.html?protocol=per-suite&amp;split=id#leaderboard">View full leaderboard <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="hb-context"><span><img src="./assets/mountain/protocol-per-suite.png" alt="" width="54" height="36">Per-Suite Protocol</span><span>Success rate (%) · task (ID) / ood (OOD)</span></div>
-  <div class="hb-grid">
-    <article class="hb-board hb-id" aria-labelledby="hb-id-title">
-      <div class="hb-board-head"><div><h3 id="hb-id-title">HUMANO <small>ID</small></h3><p>8 task suites · In-distribution evaluation</p></div><a href="./benchmark.html?protocol=per-suite&amp;split=id#leaderboard" aria-label="View full HUMANO ID ranking">View rankings <span aria-hidden="true">↗</span></a></div>
-      <div class="hb-results" data-hb-split="id"><p>See the full leaderboard for published results.</p></div>
-    </article>
-    <article class="hb-board hb-ood" aria-labelledby="hb-ood-title">
-      <div class="hb-board-head"><div><h3 id="hb-ood-title">HUMANO-Plus <small>OOD</small></h3><p>7 distribution shifts · Generalization evaluation</p></div><a href="./benchmark.html?protocol=per-suite&amp;split=ood#leaderboard" aria-label="View full HUMANO-Plus OOD ranking">View rankings <span aria-hidden="true">↗</span></a></div>
-      <div class="hb-results" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
-    </article>
+  <div class="hb-context" data-hb-controls hidden>
+    <div class="hb-protocols" role="group" aria-label="Training protocol">
+      <button type="button" data-hb-choice="per-suite" aria-pressed="true" aria-controls="hb-per-suite">
+        <img src="./assets/mountain/protocol-per-suite.png" alt="" width="54" height="36">Per-Suite
+      </button>
+      <button type="button" data-hb-choice="joint" aria-pressed="false" aria-controls="hb-joint">
+        <img src="./assets/mountain/protocol-joint.png" alt="" width="36" height="36">Joint
+      </button>
+    </div>
+    <span>Success rate (%) · task (ID) / ood (OOD)</span>
   </div>
-  <div class="hb-context"><span><img class="joint-climber" src="./assets/mountain/protocol-joint.png" alt="" width="36" height="36">Joint Protocol</span><span>Success rate (%) · task (ID) / ood (OOD)</span></div>
-  <div class="hb-grid">
-    <article class="hb-board hb-id" aria-labelledby="hb-joint-id-title">
-      <div class="hb-board-head"><div><h3 id="hb-joint-id-title">HUMANO <small>ID</small></h3><p>8 task suites · In-distribution evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=id#leaderboard" aria-label="View full Joint HUMANO ID ranking">View rankings <span aria-hidden="true">↗</span></a></div>
-      <div class="hb-results" data-hb-protocol="joint" data-hb-split="id"><p>See the full leaderboard for published results.</p></div>
-    </article>
-    <article class="hb-board hb-ood" aria-labelledby="hb-joint-ood-title">
-      <div class="hb-board-head"><div><h3 id="hb-joint-ood-title">HUMANO-Plus <small>OOD</small></h3><p>7 distribution shifts · Generalization evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=ood#leaderboard" aria-label="View full Joint HUMANO-Plus OOD ranking">View rankings <span aria-hidden="true">↗</span></a></div>
-      <div class="hb-results" data-hb-protocol="joint" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
-    </article>
+  <div id="hb-per-suite" data-hb-panel="per-suite">
+    <h3 class="hb-protocol-title">Per-Suite Protocol</h3>
+    <div class="hb-grid">
+      <article class="hb-board hb-id" aria-labelledby="hb-id-title">
+        <div class="hb-board-head"><div><h3 id="hb-id-title">HUMANO <small>ID</small></h3><p>8 task suites · In-distribution evaluation</p></div><a href="./benchmark.html?protocol=per-suite&amp;split=id#leaderboard" aria-label="View full HUMANO ID ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+        <div class="hb-results" data-hb-split="id"><p>See the full leaderboard for published results.</p></div>
+      </article>
+      <article class="hb-board hb-ood" aria-labelledby="hb-ood-title">
+        <div class="hb-board-head"><div><h3 id="hb-ood-title">HUMANO-Plus <small>OOD</small></h3><p>7 distribution shifts · Generalization evaluation</p></div><a href="./benchmark.html?protocol=per-suite&amp;split=ood#leaderboard" aria-label="View full HUMANO-Plus OOD ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+        <div class="hb-results" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
+      </article>
+    </div>
+  </div>
+  <div id="hb-joint" data-hb-panel="joint">
+    <h3 class="hb-protocol-title">Joint Protocol</h3>
+    <div class="hb-grid">
+      <article class="hb-board hb-id" aria-labelledby="hb-joint-id-title">
+        <div class="hb-board-head"><div><h3 id="hb-joint-id-title">HUMANO <small>ID</small></h3><p>8 task suites · In-distribution evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=id#leaderboard" aria-label="View full Joint HUMANO ID ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+        <div class="hb-results" data-hb-protocol="joint" data-hb-split="id"><p>See the full leaderboard for published results.</p></div>
+      </article>
+      <article class="hb-board hb-ood" aria-labelledby="hb-joint-ood-title">
+        <div class="hb-board-head"><div><h3 id="hb-joint-ood-title">HUMANO-Plus <small>OOD</small></h3><p>7 distribution shifts · Generalization evaluation</p></div><a href="./benchmark.html?protocol=joint&amp;split=ood#leaderboard" aria-label="View full Joint HUMANO-Plus OOD ranking">View rankings <span aria-hidden="true">↗</span></a></div>
+        <div class="hb-results" data-hb-protocol="joint" data-hb-split="ood"><p>See the full leaderboard for published results.</p></div>
+      </article>
+    </div>
   </div>
   <div class="hb-foot"><span><strong>task</strong>: mean success rate across 100 tasks. <strong>ood</strong>: mean across seven OOD conditions per task, then across 100 tasks. See the <a href="./benchmark.html#evaluation-scoring">evaluation protocol and scoring definitions</a> for suite scores and full details.</span></div>
 </section>

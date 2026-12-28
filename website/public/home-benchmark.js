@@ -9,7 +9,7 @@
   for (const target of root.querySelectorAll('[data-hb-split]')) {
     const split = target.dataset.hbSplit;
     const joint = target.dataset.hbProtocol === 'joint';
-    const limit = joint ? 2 : 3;
+    const limit = 3;
     const board = joint ? data.benchmark?.joint?.[split] : data.published?.[split === 'id' ? 'idResults' : 'oodResults'];
     if (!target || !Array.isArray(board?.rows)) continue;
     const ranked = board.rows.filter(row=>complete(row,board)).sort((a,b)=>b.reportedAverage-a.reportedAverage || a.model.localeCompare(b.model));
@@ -29,9 +29,30 @@
       }
       const model=make('span','hb-model');
       if(origin.displaySymbol && origin.displaySubscript){model.append(document.createTextNode(origin.displaySymbol),make('sub','',origin.displaySubscript));}else model.textContent=row.model;
-      identity.append(model);
+      const names = make('span', 'hb-names');
+      names.append(model);
+      const { organization, organizationShort, team } = { ...data.submissions?.[row.submissionId], ...row };
+      const credit = [organizationShort || organization, team].filter(Boolean).join(' · ');
+      if (credit) names.append(make('span', 'hb-credit', credit));
+      identity.append(names);
       li.append(number,identity,make('span','hb-score',row.reportedAverage.toFixed(1)+'%'));list.append(li);
     }
     target.append(list,make('p','hb-count',`${ranked.length} ranked ${ranked.length===1?'model':'models'} · Top ${limit} places shown (ties included)`));
   }
+
+  const controls = root.querySelector('[data-hb-controls]');
+  const choices = controls.querySelectorAll('[data-hb-choice]');
+  const panels = root.querySelectorAll('[data-hb-panel]');
+  const fullLeaderboard = root.querySelector('.hb-primary');
+
+  function selectProtocol(protocol) {
+    for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.hbChoice === protocol));
+    for (const panel of panels) panel.hidden = panel.dataset.hbPanel !== protocol;
+    fullLeaderboard.href = `./benchmark.html?protocol=${protocol}&split=id#leaderboard`;
+  }
+
+  for (const choice of choices) choice.addEventListener('click', () => selectProtocol(choice.dataset.hbChoice));
+  for (const title of root.querySelectorAll('.hb-protocol-title')) title.hidden = true;
+  selectProtocol('per-suite');
+  controls.hidden = false;
 })();
