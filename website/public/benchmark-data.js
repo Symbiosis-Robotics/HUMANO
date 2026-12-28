@@ -331,6 +331,23 @@ window.HUMANO_LEADERBOARD_DATA = {
         ],
         "rows": [
           {
+            "model": "OpenHumaniom",
+            "scores": [
+              70.0,
+              64.4,
+              54.4,
+              64.4,
+              56.4,
+              36.0,
+              24.8,
+              44.0
+            ],
+            "reportedAverage": 49.4,
+            "averageBasis": "100 tasks",
+            "submissionId": "openhumaniom-joint-2026-12-27",
+            "suiteAverage": 51.8
+          },
+          {
             "model": "λ₀",
             "scores": [
               71.2,
@@ -416,6 +433,23 @@ window.HUMANO_LEADERBOARD_DATA = {
             "submissionId": "act-joint-2026-12-17"
           },
           {
+            "model": "Diffusion Policy",
+            "scores": [
+              10.0,
+              1.2,
+              5.0,
+              10.8,
+              12.4,
+              1.2,
+              0.0,
+              3.2
+            ],
+            "reportedAverage": 4.9,
+            "averageBasis": "100 tasks",
+            "submissionId": "diffusion-policy-joint-2026-12-27",
+            "suiteAverage": 5.5
+          },
+          {
             "model": "X-VLA",
             "scores": [
               12.4,
@@ -430,7 +464,8 @@ window.HUMANO_LEADERBOARD_DATA = {
             "reportedAverage": 4.2,
             "suiteAverage": 4.5,
             "averageBasis": "100 tasks",
-            "submissionId": "x-vla-joint-2026-12-07"
+            "submissionId": "x-vla-joint-2026-12-07",
+            "comparisonId": "x-vla-joint-2026-12"
           }
         ]
       },
@@ -445,6 +480,21 @@ window.HUMANO_LEADERBOARD_DATA = {
           "Robot Init."
         ],
         "rows": [
+          {
+            "model": "OpenHumaniom",
+            "scores": [
+              51.6,
+              39.7,
+              55.6,
+              0.2,
+              56.3,
+              0.1,
+              58.0
+            ],
+            "reportedAverage": 37.3,
+            "averageBasis": "100 tasks",
+            "submissionId": "openhumaniom-joint-2026-12-27"
+          },
           {
             "model": "λ₀",
             "scores": [
@@ -533,13 +583,61 @@ window.HUMANO_LEADERBOARD_DATA = {
             ],
             "reportedAverage": 3.8,
             "averageBasis": "100 tasks",
-            "submissionId": "x-vla-joint-ood-2026-12-09"
+            "submissionId": "x-vla-joint-ood-2026-12-09",
+            "comparisonId": "x-vla-joint-2026-12"
+          },
+          {
+            "model": "Diffusion Policy",
+            "scores": [
+              1.3,
+              2.7,
+              1.4,
+              0.8,
+              7.7,
+              0.0,
+              6.1
+            ],
+            "reportedAverage": 2.9,
+            "averageBasis": "100 tasks",
+            "submissionId": "diffusion-policy-joint-2026-12-27"
           }
         ]
       }
     }
   },
   "updatesFeed": [
+    {
+      "date": "2026-12-27",
+      "type": "NEW MODEL",
+      "model": "OpenHumaniom",
+      "organization": "Fudan University",
+      "protocol": "joint",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 49.4,
+        "ood": 37.3
+      },
+      "description": "Logos Intelligence Lab at Fudan University contributed Joint results for OpenHumaniom on HUMANO and HUMANO-Plus."
+    },
+    {
+      "date": "2026-12-27",
+      "type": "RESULTS UPDATE",
+      "model": "Diffusion Policy",
+      "organization": "Symbiosis Robotics",
+      "protocol": "joint",
+      "splits": [
+        "id",
+        "ood"
+      ],
+      "averages": {
+        "id": 4.9,
+        "ood": 2.9
+      },
+      "description": "We added Joint results for Diffusion Policy across all eight suites. The ID suite average is 5.5%."
+    },
     {
       "date": "2026-12-24",
       "type": "NEW MODEL",
@@ -553,7 +651,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 52.8,
         "ood": 36.6
       },
-      "description": "Tsinghua University contributed Per-Suite results for WB-WAM on HUMANO and HUMANO-Plus.",
+      "description": "MARS Lab at Tsinghua University contributed Per-Suite results for WB-WAM on HUMANO and HUMANO-Plus.",
       "organization": "Tsinghua University"
     },
     {
@@ -623,7 +721,7 @@ window.HUMANO_LEADERBOARD_DATA = {
       "date": "2026-12-07",
       "type": "RESULTS UPDATE",
       "model": "λ₀",
-      "organization": "Alibaba",
+      "organization": "Alibaba Token Hub & Amap",
       "protocol": "per-suite",
       "splits": [
         "id",
@@ -633,13 +731,13 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 16.8,
         "ood": 11.7
       },
-      "description": "Alibaba contributed Per-Suite results for λ₀. The ID and OOD scores are 100-task averages."
+      "description": "The Lambda-Humanoid Team contributed Per-Suite results for λ₀. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-12-04",
       "type": "NEW MODEL",
       "model": "λ₀",
-      "organization": "Alibaba",
+      "organization": "Alibaba Token Hub & Amap",
       "protocol": "joint",
       "splits": [
         "id",
@@ -649,7 +747,7 @@ window.HUMANO_LEADERBOARD_DATA = {
         "id": 38.1,
         "ood": 22.6
       },
-      "description": "Alibaba contributed Joint results for λ₀. The ID and OOD scores are 100-task averages."
+      "description": "The Lambda-Humanoid Team contributed Joint results for λ₀. Symbiosis Robotics ran the evaluation. The ID and OOD scores are 100-task averages."
     },
     {
       "date": "2026-12-04",
@@ -707,10 +805,11 @@ window.HUMANO_LEADERBOARD_DATA = {
       "organizationShort": "Symbiosis Robotics"
     },
     "lambda0-joint-2026-12-04": {
-      "organization": "Alibaba",
-      "organizationShort": "Alibaba",
+      "team": "Lambda-Humanoid Team",
+      "organization": "Alibaba Token Hub and Amap, Alibaba Group",
+      "organizationShort": "Alibaba Token Hub & Amap",
       "date": "2026-12-04",
-      "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
+      "details": "Symbiosis Robotics ran the Joint evaluation. ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
     },
     "groot-n17-joint-2026-12-04": {
       "organization": "Symbiosis Robotics Team",
@@ -725,8 +824,9 @@ window.HUMANO_LEADERBOARD_DATA = {
       "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
     },
     "lambda0-per-suite-2026-12-07": {
-      "organization": "Alibaba",
-      "organizationShort": "Alibaba",
+      "team": "Lambda-Humanoid Team",
+      "organization": "Alibaba Token Hub and Amap, Alibaba Group",
+      "organizationShort": "Alibaba Token Hub & Amap",
       "date": "2026-12-07",
       "details": "ID and OOD averages are computed over 100 tasks. The ID 8-suite average is reported separately. Checkpoint, seeds and rollout counts have not been supplied with this result."
     },
@@ -758,9 +858,21 @@ window.HUMANO_LEADERBOARD_DATA = {
       "details": "Joint training across all eight suites (8suite1policy). ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the 100-task OOD average."
     },
     "wb-wam-per-suite-2026-12-24": {
+      "team": "MARS Lab",
       "organization": "Tsinghua University",
       "date": "2026-12-24",
       "details": "One policy per suite. ID reports both the 100-task and 8-suite averages. HUMANO-Plus averages the seven OOD settings across 100 tasks."
+    },
+    "openhumaniom-joint-2026-12-27": {
+      "team": "Logos Intelligence Lab",
+      "organization": "Fudan University",
+      "date": "2026-12-27",
+      "details": "One policy trained across all eight suites. ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the submitted 100-task OOD average."
+    },
+    "diffusion-policy-joint-2026-12-27": {
+      "organization": "Symbiosis Robotics",
+      "date": "2026-12-27",
+      "details": "One policy trained across all eight suites. ID reports the 100-task and 8-suite averages. HUMANO-Plus reports the submitted 100-task OOD average."
     }
   },
   "metricIcons": {
@@ -914,6 +1026,12 @@ window.HUMANO_LEADERBOARD_DATA = {
       "logo": "assets/model-logos/tsinghua.png",
       "logoSource": "https://vi.tsinghua.edu.cn/gk/xxbz/xh/bzjbzsy.htm",
       "modelPaper": "https://arxiv.org/abs/2609.34199"
+    },
+    "OpenHumaniom": {
+      "name": "Fudan University",
+      "logoSource": "User-provided Fudan-Blue.svg",
+      "logo": "assets/model-logos/fudan.svg",
+      "modelPaper": "https://logosintelligence.ai/research/openhumaniom/"
     }
   }
 };

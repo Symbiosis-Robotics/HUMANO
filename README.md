@@ -56,17 +56,20 @@ HUMANO evaluates generalist humanoid loco-manipulation on the Unitree G1. It pro
 
 ## Benchmark Updates
 
-- **[2026-12-24]** Tsinghua University contributed Per-Suite results for [**WB-WAM**](https://wb-wam.github.io/), with 52.8% ID Task Avg., 52.8% ID Suite Avg., and 36.6% OOD Avg.
+- **[2026-12-27]** Logos Intelligence Lab at Fudan University contributed Joint results for [**OpenHumaniom**](https://logosintelligence.ai/research/openhumaniom/), with 49.4% ID Task Avg., 51.8% ID Suite Avg., and 37.3% OOD Avg.
+- **[2026-12-27]** We added Joint results for **Diffusion Policy**, with 4.9% ID Task Avg., 5.5% ID Suite Avg., and 2.9% OOD Avg.
+
+- **[2026-12-24]** MARS Lab at Tsinghua University contributed Per-Suite results for [**WB-WAM**](https://wb-wam.github.io/), with 52.8% ID Task Avg., 52.8% ID Suite Avg., and 36.6% OOD Avg.
 - **[2026-12-23]** We added Joint results for **Flow Matching**, with 24.6% ID Task Avg., 27.3% ID Suite Avg., and 12.4% OOD Avg.
 - **[2026-12-17]** We added Joint results for [**ACT**](https://tonyzhaozh.github.io/aloha/), with 14.2% ID Task Avg., 16.3% ID Suite Avg., and 6.7% OOD Avg.
 - **[2026-12-14]** X-Humanoid contributed Joint results for [**HEX**](https://hex-humanoid.github.io/), with 36.5% ID Task Avg., 38.6% ID Suite Avg., and 18.7% OOD Avg.
 - **[2026-12-09]** We added Joint results for [**X-VLA**](https://arxiv.org/abs/2510.10274) (Tsinghua University), with 4.2% ID Task Avg., 4.5% ID Suite Avg., and 3.8% OOD Avg.
-- **[2026-12-07]** Alibaba contributed Per-Suite results for **λ₀**, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
+- **[2026-12-07]** The Lambda-Humanoid Team (Alibaba Token Hub and Amap) contributed Per-Suite results for **λ₀**, with 16.8% Task Avg. on ID and 11.7% OOD Avg.
 
 <details>
 <summary>Earlier updates</summary>
 
-- **[2026-12-04]** Alibaba contributed Joint results for **λ₀**, with 38.1% Task Avg. on ID and 22.6% OOD Avg.
+- **[2026-12-04]** The Lambda-Humanoid Team (Alibaba Token Hub and Amap) contributed Joint results for **λ₀**, with 38.1% Task Avg. on ID and 22.6% OOD Avg. Symbiosis Robotics ran the evaluation.
 - **[2026-12-04]** D-Robotics contributed Per-Suite results for **CHAMP**, with 33.4% Task Avg. on ID and 19.4% OOD Avg.
 - **[2026-12-04]** We added Joint results for **GR00T N1.7**, with 19.5% Task Avg. on ID and 14.1% OOD Avg.
 - **[2026-11-30]** We added Per-Suite ID and OOD results for six baselines in the [technical report](https://arxiv.org/pdf/2611.41337). See the [benchmark](https://symbiosis-robotics.github.io/HUMANO/benchmark.html) for results and the [project news](https://symbiosis-robotics.github.io/HUMANO/#news) for the full update history.
@@ -346,25 +349,29 @@ One policy is trained jointly on all suites and evaluated on all ID and OOD task
 
 #### HUMANO (ID)
 
-| Method        | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
-| ------------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
-| λ₀            |  **38.1** |   **41.3** | **71.2** | **53.2** |     35.0 |     50.4 | **71.2** |     12.0 |     15.2 |    **22.4** |
-| HEX           |      36.5 |       38.6 |     70.8 |     46.8 | **38.8** | **61.6** |     48.0 | **21.2** | **17.8** |         3.6 |
-| Flow Matching |      24.6 |       27.3 |     59.2 |     35.2 |     23.8 |     38.8 |     37.2 |      6.8 |      3.8 |        13.2 |
-| GR00T N1.7    |      19.5 |       21.8 |     55.6 |     21.2 |     18.8 |     27.6 |     32.8 |      3.2 |      2.0 |        13.2 |
-| ACT           |      14.2 |       16.3 |     43.6 |     16.4 |     10.0 |     24.8 |     24.4 |      2.0 |      2.4 |         6.4 |
-| X-VLA         |       4.2 |        4.5 |     12.4 |      6.8 |      5.8 |      1.2 |      5.6 |      1.2 |      0.0 |         2.8 |
+| Method           | Task Avg. | Suite Avg. |    Basic | Advanced |  Spatial |   Object | Movement |     Goal |     Long | Conditional |
+| ---------------- | --------: | ---------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | ----------: |
+| OpenHumaniom     |  **49.4** |   **51.8** |     70.0 | **64.4** | **54.4** | **64.4** |     56.4 | **36.0** | **24.8** |    **44.0** |
+| λ₀               |      38.1 |       41.3 | **71.2** |     53.2 |     35.0 |     50.4 | **71.2** |     12.0 |     15.2 |        22.4 |
+| HEX              |      36.5 |       38.6 |     70.8 |     46.8 |     38.8 |     61.6 |     48.0 |     21.2 |     17.8 |         3.6 |
+| Flow Matching    |      24.6 |       27.3 |     59.2 |     35.2 |     23.8 |     38.8 |     37.2 |      6.8 |      3.8 |        13.2 |
+| GR00T N1.7       |      19.5 |       21.8 |     55.6 |     21.2 |     18.8 |     27.6 |     32.8 |      3.2 |      2.0 |        13.2 |
+| ACT              |      14.2 |       16.3 |     43.6 |     16.4 |     10.0 |     24.8 |     24.4 |      2.0 |      2.4 |         6.4 |
+| Diffusion Policy |       4.9 |        5.5 |     10.0 |      1.2 |      5.0 |     10.8 |     12.4 |      1.2 |      0.0 |         3.2 |
+| X-VLA            |       4.2 |        4.5 |     12.4 |      6.8 |      5.8 |      1.2 |      5.6 |      1.2 |      0.0 |         2.8 |
 
 #### HUMANO-Plus (OOD)
 
-| Method        | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
-| ------------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
-| λ₀            | **22.6** |   **28.9** | **31.7** |   **33.1** | **21.2** |      9.0 |     3.6 |    **31.0** |
-| HEX           |     18.7 |       23.6 |     23.7 |       29.0 |      0.2 | **25.4** |     0.7 |        28.3 |
-| GR00T N1.7    |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 |     16.0 | **9.6** |        14.4 |
-| Flow Matching |     12.4 |       11.0 |     13.0 |       18.9 |      1.1 |     18.5 |     1.9 |        22.7 |
-| ACT           |      6.7 |        6.5 |      4.7 |        9.0 |      1.5 |     14.2 |     0.0 |        10.8 |
-| X-VLA         |      3.8 |        3.5 |      2.8 |        3.7 |      4.2 |      4.4 |     4.2 |         3.6 |
+| Method           | OOD Avg. | Distractor | Lighting | Background |   Camera | Language |  Sensor | Robot Init. |
+| ---------------- | -------: | ---------: | -------: | ---------: | -------: | -------: | ------: | ----------: |
+| OpenHumaniom     | **37.3** |   **51.6** | **39.7** |   **55.6** |      0.2 | **56.3** |     0.1 |    **58.0** |
+| λ₀               |     22.6 |       28.9 |     31.7 |       33.1 | **21.2** |      9.0 |     3.6 |        31.0 |
+| HEX              |     18.7 |       23.6 |     23.7 |       29.0 |      0.2 |     25.4 |     0.7 |        28.3 |
+| GR00T N1.7       |     14.1 |       15.5 |     17.3 |       19.9 |      6.1 |     16.0 | **9.6** |        14.4 |
+| Flow Matching    |     12.4 |       11.0 |     13.0 |       18.9 |      1.1 |     18.5 |     1.9 |        22.7 |
+| ACT              |      6.7 |        6.5 |      4.7 |        9.0 |      1.5 |     14.2 |     0.0 |        10.8 |
+| X-VLA            |      3.8 |        3.5 |      2.8 |        3.7 |      4.2 |      4.4 |     4.2 |         3.6 |
+| Diffusion Policy |      2.9 |        1.3 |      2.7 |        1.4 |      0.8 |      7.7 |     0.0 |         6.1 |
 
 ## Sim-to-Real
 

@@ -392,3 +392,17 @@
     min-height: 32px;
   }
 }
+
+.mount-overflow:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--lb-soft);
+}
+.mount-overflow .mount-label {
+  position: static;
+  border-color: var(--lb-line);
+  box-shadow: none;
+}

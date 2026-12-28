@@ -27,6 +27,10 @@ export function rankings(data, protocol, face) {
   const boards =
     protocol === 'joint' ? data.benchmark.joint : { id: data.published.idResults, ood: data.published.oodResults };
   const key = (row) => submissionKey(protocol, row);
+  // Separately published splits may share a comparison ID. Keep submission IDs for navigation.
+  const comparisonKey = (row) => row.comparisonId
+    ? JSON.stringify([protocol, row.model, row.version, 'comparison', row.comparisonId])
+    : key(row);
   function complete(board) {
     return board.rows.filter((row) => {
       const values = [row.reportedAverage, ...(row.scores ?? [])];
@@ -35,10 +39,10 @@ export function rankings(data, protocol, face) {
       return valid(row.reportedAverage) && board.columns.every((_, i) => valid(row.scores?.[i]));
     });
   }
-  const other = new Map(complete(boards[face === 'id' ? 'ood' : 'id']).map((r) => [key(r), r.reportedAverage]));
+  const other = new Map(complete(boards[face === 'id' ? 'ood' : 'id']).map((r) => [comparisonKey(r), r.reportedAverage]));
   const sorted = complete(boards[face])
     .map((row) => {
-      const paired = other.get(key(row)) ?? null;
+      const paired = other.get(comparisonKey(row)) ?? null;
       const score = row.reportedAverage;
       return {
         key: key(row),
@@ -56,7 +60,7 @@ export function rankings(data, protocol, face) {
 
 export const altitude = (score, h) => h * 0.96 - (h * 0.816 * score) / 100;
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
-export const labelLimit = (w) => (w >= 1080 ? 10 : w >= 880 ? 8 : w >= 600 ? 5 : 3);
+export const labelLimit = (w) => (w >= 1080 ? 10 : 8);
 
 export function placePoints(rows, w, h) {
   const points = [];

@@ -129,7 +129,8 @@ function showCard(p, anchor, row = p.members.length === 1 ? p.members[0] : null,
   card.hidden = false;
   card.scrollTop = 0;
   const bounds = map.getBoundingClientRect();
-  const rect = anchor.getBoundingClientRect();
+  const target = anchor.closest('.mount-overflow') ? locations.get(row?.key ?? p.members[0].key)?.pin : anchor;
+  const rect = (target ?? anchor).getBoundingClientRect();
   // Keep the alternate score visible if the marker and the card would overlap.
   const other = face === 'id' ? row?.ood : row?.id;
   const otherY = other == null ? p.y : altitude(other, bounds.height);
@@ -239,6 +240,9 @@ function render(fade = false) {
     ).className = 'mount-empty';
   const points = placePoints(rows, w, h);
   const leaders = svg('g', plot, { 'aria-hidden': true });
+  root.querySelector('.mount-overflow')?.remove();
+  const overflow = html('div', root);
+  overflow.className = 'mount-overflow';
   const labels = points.slice(0, labelLimit(w)).map((p) => label(layer, p));
   const sizes = labels.map((el) => [el.offsetWidth, el.offsetHeight]);
   const boxes = [];
@@ -246,7 +250,7 @@ function render(fade = false) {
     const p = points[i];
     const box = labelBox(p, ...sizes[i], points, boxes, w, h);
     if (!box) {
-      el.remove();
+      overflow.append(el);
       continue;
     }
     boxes.push(box);

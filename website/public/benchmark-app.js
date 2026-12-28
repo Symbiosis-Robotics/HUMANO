@@ -31,8 +31,13 @@
   const resetSort = () => { sort = defaultSort; descending = true; };
   const activeName = columns => sort === 'average' ? averageName() : sort === 'suiteAverage' ? 'Suite' : columns[Number(sort)];
   const isComplete = (row, columns) => score(row.reportedAverage) && Array.isArray(row.scores) && columns.every((_, i) => score(row.scores[i]));
-  const team = row => row.organization || '';
-  const shortTeam = row => row.organizationShort || team(row);
+  const contributor = row => [row.organization, row.team].filter(Boolean).join(', ');
+  const organizationLabel = row => row.organizationShort || row.organization || '';
+  const contributorMarkup = row => {
+    const organization = esc(organizationLabel(row));
+    if (!row.team) return organization || '—';
+    return `${organization}<span>${esc(row.team)}</span>`;
+  };
   const origin = row => Object.hasOwn(modelOrigins, row.model) ? modelOrigins[row.model] : {};
   const modelName = row => { const o = origin(row); return o.displaySymbol && o.displaySubscript ? `${esc(o.displaySymbol)}<sub>${esc(o.displaySubscript)}</sub>` : esc(row.model); };
   const originMarkup = row => {
@@ -86,7 +91,7 @@
     const complete = rows.filter(row => row.complete);
     const ranks = new Map(complete.filter(row => score(rankValue(row))).map(row => [row.index, 1 + complete.filter(other => rankValue(other) > rankValue(row)).length]));
     const query = search.value.trim().toLowerCase();
-    displayedRows = rows.filter(row => `${row.model} ${team(row)} ${shortTeam(row)} ${origin(row).name || ""} ${origin(row).fullName || ""}`.toLowerCase().includes(query)).sort((a, b) => {
+    displayedRows = rows.filter(row => `${row.model} ${contributor(row)} ${organizationLabel(row)} ${origin(row).name || ""} ${origin(row).fullName || ""}`.toLowerCase().includes(query)).sort((a, b) => {
       if (a.complete !== b.complete) return a.complete ? -1 : 1;
       const av = rankValue(a), bv = rankValue(b);
       if (score(av) !== score(bv)) return score(av) ? -1 : 1;
@@ -104,14 +109,14 @@
     const cell = (row, value, key) => `<td class="score-cell${sort === key ? ' sorted-col' : ''}${key === 'average' ? ' average-col' : ''}${row.complete && score(value) && value === best(key) ? ' best' : ''}"><span class="score-value"${key === 'average' && row.averageBasis ? ` title="${esc(row.averageBasis)} average"` : ''}>${format(value)}</span></td>`;
     const rankMarkup = rank => rank == null ? '<span class="rank-number unranked">—</span>' : `<span class="rank-number${rank === 1 ? ' rank-gold' : rank === 2 ? ' rank-silver' : rank === 3 ? ' rank-bronze' : ''}" aria-label="Rank ${rank}">${String(rank).padStart(2, '0')}</span>`;
     const groupName = split === 'id' ? 'Task Suites' : 'Distribution shifts';
-    table.innerHTML = `<colgroup><col class="rank-width"><col class="model-width"><col class="contributor-width"></colgroup><colgroup><col class="average-width">${split === 'id' ? '<col class="average-width">' : ''}</colgroup><colgroup>${source.columns.map(() => '<col>').join('')}</colgroup><thead><tr class="column-groups"><th scope="colgroup" colspan="3" class="identity-group">Model information</th><th scope="colgroup" colspan="${split === 'id' ? 2 : 1}" class="overall-group">Average</th><th scope="colgroup" colspan="${source.columns.length}" class="metrics-group">${groupName}</th></tr><tr><th scope="col" class="rank-cell">Rank</th><th scope="col" class="model-cell">Model</th><th scope="col" class="contributor-cell">Contributor</th>${heading(averageName(), 'average')}${split === 'id' ? heading('Suite', 'suiteAverage') : ''}${source.columns.map((column, i) => heading(column, String(i))).join('')}</tr></thead><tbody>${displayedRows.map((row, index) => `<tr${row.complete ? '' : ' class="incomplete-row"'}><td class="rank-cell">${rankMarkup(ranks.get(row.index))}</td><th scope="row" class="model-cell">${modelCell(row, index)}</th><td class="contributor-cell" title="${esc(team(row))}">${esc(shortTeam(row) || '—')}</td>${cell(row, row.reportedAverage, 'average')}${split === 'id' ? cell(row, row.suiteAverage, 'suiteAverage') : ''}${source.columns.map((_, i) => cell(row, row.scores?.[i], String(i))).join('')}</tr>`).join('')}</tbody>`;
+    table.innerHTML = `<colgroup><col class="rank-width"><col class="model-width"><col class="contributor-width"></colgroup><colgroup><col class="average-width">${split === 'id' ? '<col class="average-width">' : ''}</colgroup><colgroup>${source.columns.map(() => '<col>').join('')}</colgroup><thead><tr class="column-groups"><th scope="colgroup" colspan="3" class="identity-group">Model information</th><th scope="colgroup" colspan="${split === 'id' ? 2 : 1}" class="overall-group">Average</th><th scope="colgroup" colspan="${source.columns.length}" class="metrics-group">${groupName}</th></tr><tr><th scope="col" class="rank-cell">Rank</th><th scope="col" class="model-cell">Model</th><th scope="col" class="contributor-cell">Contributor</th>${heading(averageName(), 'average')}${split === 'id' ? heading('Suite', 'suiteAverage') : ''}${source.columns.map((column, i) => heading(column, String(i))).join('')}</tr></thead><tbody>${displayedRows.map((row, index) => `<tr${row.complete ? '' : ' class="incomplete-row"'}><td class="rank-cell">${rankMarkup(ranks.get(row.index))}</td><th scope="row" class="model-cell">${modelCell(row, index)}</th><td class="contributor-cell" title="${esc(contributor(row))}">${contributorMarkup(row)}</td>${cell(row, row.reportedAverage, 'average')}${split === 'id' ? cell(row, row.suiteAverage, 'suiteAverage') : ''}${source.columns.map((_, i) => cell(row, row.scores?.[i], String(i))).join('')}</tr>`).join('')}</tbody>`;
     table.querySelectorAll('.metric-icon-slot img').forEach(img => { const fallback = () => { img.hidden = true; img.nextElementSibling.hidden = false; }; img.addEventListener('error', fallback, { once: true }); if (img.complete && !img.naturalWidth) fallback(); });
     table.querySelectorAll('.model-origin-logo').forEach(img => { const hide = () => { img.closest(".model-origin").hidden = true; }; img.addEventListener('error', hide, { once: true }); if (img.complete && !img.naturalWidth) hide(); });
     const empty = $('#benchmark-empty');
     const hasRows = displayedRows.length > 0;
     $('.result-scroll').hidden = !hasRows;
     empty.hidden = hasRows;
-    if (!hasRows) empty.innerHTML = rows.length ? '<strong>No matching models</strong><p>Try a different model, developer or contributor name.</p><button type="button" id="clear-benchmark-search">Clear search</button>' : `<strong>${protocol === 'joint' ? 'Joint' : 'Per-Suite'} ${split.toUpperCase()} results forthcoming</strong><p>No results have been published for this setting.</p>${protocol === 'joint' ? '<button type="button" id="view-per-suite">View Per-Suite results →</button>' : ''}`;
+    if (!hasRows) empty.innerHTML = rows.length ? '<strong>No matching models</strong><p>Try a different model or contributor.</p><button type="button" id="clear-benchmark-search">Clear search</button>' : `<strong>${protocol === 'joint' ? 'Joint' : 'Per-Suite'} ${split.toUpperCase()} results forthcoming</strong><p>No results have been published for this setting.</p>${protocol === 'joint' ? '<button type="button" id="view-per-suite">View Per-Suite results →</button>' : ''}`;
     const name = activeName(source.columns);
     $('#benchmark-count').textContent = `${query ? `${displayedRows.length} of ${rows.length}` : rows.length} ${rows.length === 1 ? 'model' : 'models'} · Success rate (%)`;
     $('#benchmark-sort-label').textContent = rows.length ? `Rank by ${name} ${descending ? '↓' : '↑'}` : '';
@@ -217,7 +222,7 @@
     $('#detail-title').innerHTML = modelName(row);
     const modelPaper = link(row.modelPaper || origin(row).modelPaper, 'Read paper');
     const links = [link(row.modelUrl, 'Model website'), link(row.paper === reportUrl ? null : row.paper, 'Evaluation report'), link(row.code, 'Code'), link(row.checkpoint, 'Checkpoint')].filter(Boolean);
-    $('#detail-content').innerHTML = `${profileMarkup(row)}<dl>${modelPaper ? `<div><dt>Paper / technical report</dt><dd>${modelPaper}</dd></div>` : ''}<div><dt>${origin(row).kind === "implementation" ? "Implementation reference" : "Model origin"}</dt><dd>${esc(origin(row).fullName || origin(row).name || "Not provided")} ${link(origin(row).source, "Source")}</dd></div><div><dt>Contributor</dt><dd>${esc(team(row) || 'Not provided')}</dd></div><div><dt>Result date</dt><dd>${esc(dateText(row.date))}</dd></div><div><dt>Protocol</dt><dd>${protocolName(protocol)} · ${split === 'id' ? 'HUMANO (ID)' : 'HUMANO-Plus (OOD)'}</dd></div></dl><h3>Evaluation details</h3><p>${esc(row.details || 'No additional evaluation details provided.')}</p>${links.length ? `<div class="detail-links">${links.join('')}</div>` : ''}`;
+    $('#detail-content').innerHTML = `${profileMarkup(row)}<dl>${modelPaper ? `<div><dt>Paper / technical report</dt><dd>${modelPaper}</dd></div>` : ''}<div><dt>${origin(row).kind === "implementation" ? "Implementation reference" : "Model origin"}</dt><dd>${esc(origin(row).fullName || origin(row).name || "Not provided")} ${link(origin(row).source, "Source")}</dd></div><div><dt>Contributor</dt><dd>${esc(contributor(row) || 'Not provided')}</dd></div><div><dt>Result date</dt><dd>${esc(dateText(row.date))}</dd></div><div><dt>Protocol</dt><dd>${protocolName(protocol)} · ${split === 'id' ? 'HUMANO (ID)' : 'HUMANO-Plus (OOD)'}</dd></div></dl><h3>Evaluation details</h3><p>${esc(row.details || 'No additional evaluation details provided.')}</p>${links.length ? `<div class="detail-links">${links.join('')}</div>` : ''}`;
     dialog.showModal();
   }
   $('#detail-close').addEventListener('click', () => dialog.close());
@@ -225,7 +230,7 @@
   dialog.addEventListener('close', () => { if (detailTrigger?.isConnected) detailTrigger.focus(); });
 
   function renderUpdates() {
-    const entries = [...updatesFeed].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
+    const entries = [...updatesFeed].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const feed = $('#benchmark-updates');
     const hint = $('#updates-scroll-hint');
     const validSplits = update => [...new Set((update.splits || []).filter(value => ['id','ood'].includes(value)))];

@@ -9,7 +9,7 @@ body[data-page="benchmark"] {
   --lb-rank-width: 55px;
   --lb-model-width: 169px;
 }
-.benchmark-main { color:var(--lb-ink); }
+.benchmark-main { --shell:1280px;color:var(--lb-ink); }
 .benchmark-main [hidden] { display:none !important; }
 .benchmark-main button:focus-visible, .benchmark-main a:focus-visible, .benchmark-main input:focus-visible, .benchmark-detail button:focus-visible, .benchmark-detail a:focus-visible { outline:2px solid var(--lb-accent); outline-offset:3px; }
 .benchmark-sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
@@ -167,7 +167,7 @@ body[data-page="benchmark"] {
   --rank-bronze-line: #c7a18c;
   --lb-rank-width: 49px;
   --lb-model-width: 151px;
-  --lb-contributor-width: 147px;
+  --lb-contributor-width: 174px;
 }
 body[data-page="benchmark"][data-split="ood"] {
   --lb-accent: var(--lb-ood);
@@ -199,7 +199,7 @@ body[data-page="benchmark"] .protocol-tab.active { border-bottom-color:var(--lb-
 body[data-page="benchmark"] .result-scroll table { min-width:1130px; }
 body[data-page="benchmark"][data-split="ood"] .result-scroll table { min-width:1020px; }
 .contributor-width { width:var(--lb-contributor-width); }
-.average-width { width:95px; }
+.average-width { width:75px; }
 body[data-page="benchmark"] .result-scroll thead .column-groups th { font-size:10px;letter-spacing:.085em;text-transform:uppercase;padding:7px 9px;background:#f6f7f5;font-weight:700;text-align:center;color:var(--lb-muted);border-bottom:1px solid #dfe2df; }
 body[data-page="benchmark"] .result-scroll thead .column-groups .identity-group { text-align:left;padding-left:13px; }
 body[data-page="benchmark"] .result-scroll thead .column-groups .overall-group { color:var(--lb-accent);background:var(--lb-tint); }
@@ -215,7 +215,9 @@ body[data-page="benchmark"] .result-scroll thead th.score-heading button { flex-
 .sort-arrow { font-size:12px;color:#899189; }
 body[data-page="benchmark"] .result-scroll thead th.sorted-col { background:var(--lb-tint);color:var(--lb-accent); }
 body[data-page="benchmark"] .result-scroll .contributor-cell { text-align:left;overflow-wrap:anywhere; }
-body[data-page="benchmark"] .result-scroll tbody .contributor-cell { color:var(--lb-muted);font-size:11px;line-height:1.4;padding:10px 8px; }
+body[data-page="benchmark"] .result-scroll tbody .contributor-cell { color:var(--lb-ink);font-size:12px;font-weight:400;line-height:1.4; }
+body[data-page="benchmark"] .result-scroll tbody .contributor-cell { padding:10px 8px; }
+.contributor-cell span { display:block;font-size:11px; }
 body[data-page="benchmark"] .result-scroll .average-col { border-left:1px solid #e2e4e1;border-right:1px solid #e2e4e1; }
 body[data-page="benchmark"] .result-scroll tbody .score-cell { text-align:center;font-size:13px;padding:9px 4px; }
 body[data-page="benchmark"] .result-scroll tbody .sorted-col { background:var(--lb-faint);color:var(--lb-accent);font-weight:700; }
@@ -252,7 +254,7 @@ body[data-page="benchmark"] .result-scroll tbody .update-target .rank-cell,body[
 .profile-values b { color:var(--lb-ink);font-variant-numeric:tabular-nums; }
 .benchmark-detail .profile-note { font-size:11px;margin:7px 0 0; }
 @media(max-width:700px) {
-  body[data-page="benchmark"] { --lb-rank-width:41px;--lb-model-width:125px;--lb-contributor-width:105px; }
+  body[data-page="benchmark"] { --lb-rank-width:36px;--lb-model-width:125px;--lb-contributor-width:clamp(96px, 100vw - 214px, 174px); }
   .updates-panel { grid-template-columns:1fr;gap:8px;padding:13px; }
   .updates-kicker { display:none; }
   .update-meta .update-team { border:0;padding:0;flex-basis:100%; }
@@ -304,14 +306,14 @@ body[data-page="benchmark"] #benchmark-updates::-webkit-scrollbar-thumb {backgro
 
 /* Model names and row actions. */
 .benchmark-intro-actions{flex:none;display:flex;align-items:center;justify-content:flex-end}
-body[data-page="benchmark"] { --lb-model-width:208px; }
-body[data-page="benchmark"] .result-scroll table { min-width:1115px; }
-body[data-page="benchmark"][data-split="ood"] .result-scroll table { min-width:1045px; }
+body[data-page="benchmark"] { --lb-model-width:228px; }
+body[data-page="benchmark"] .result-scroll #leaderboard-table { min-width:1220px; }
+body[data-page="benchmark"][data-split="ood"] .result-scroll #leaderboard-table { min-width:1150px; }
 .model-identity {display:flex;flex-direction:row;gap:8px;min-width:0;align-items:center}
 .model-origin {display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;text-decoration:none}
 .model-origin-logo {max-width:20px;max-height:20px;width:20px;height:20px;object-fit:contain;flex:none}
 .model-origin[hidden],.model-origin-logo[hidden] {display:none}
-@media(max-width:700px){body[data-page="benchmark"]{--lb-model-width:194px}.benchmark-intro-actions{justify-content:flex-start}.model-identity{gap:6px}.model-origin{flex-basis:20px;width:20px}.model-origin-logo{max-width:20px;max-height:20px}}
+@media(max-width:700px){body[data-page="benchmark"]{--lb-model-width:140px}.benchmark-intro-actions{justify-content:flex-start}.model-identity{gap:6px}.model-origin{flex-basis:20px;width:20px}.model-origin-logo{max-width:20px;max-height:20px}}
 
 
 
@@ -330,7 +332,18 @@ body[data-page="benchmark"][data-split="ood"] .result-scroll table { min-width:1
   color:var(--lb-ink);
   font:650 13px/1.4 'Instrument Sans','Helvetica Neue',Arial,sans-serif;
 }
-@media(max-width:700px) { .model-display-name { font-size:12px; } }
+@media(max-width:700px) {
+  .model-display-name { font-size:12px; }
+  .model-line { flex-direction:column;align-items:flex-start; }
+  body[data-page="benchmark"] .result-scroll tbody .contributor-cell { padding-inline:5px;font-size:11px; }
+  body[data-page="benchmark"] .result-scroll tbody .model-cell { padding-inline:5px; }
+}
+@media(max-width:419px) {
+  body[data-page="benchmark"] { --lb-model-width:132px;--lb-contributor-width:clamp(96px, 100vw - 206px, 174px); }
+  .model-line { flex-flow:row wrap;align-items:center;justify-content:flex-start; }
+  .model-identity { display:contents; }
+  .model-display-name { order:-1;flex-basis:100%; }
+}
 .model-actions { display:flex;flex:none;gap:3px; }
 body[data-page="benchmark"] .result-scroll .model-actions button {
   display:grid;

@@ -97,3 +97,16 @@ test('new model emphasis lasts 14 days and follows the published result', () => 
   assert.equal(check('2026-12-17', release, 'joint', 'id', row('X', 0, 'a', 'release')), false);
   assert.equal(check('2026-12-17', release, 'joint', 'id', row('X', 0, 'b', 'other')), false);
 });
+
+test('separately dated Joint results can pair without changing table navigation keys', () => {
+  const id = { ...row('X-VLA', 4.2, 'a', 'dec07'), comparisonId: 'pair' };
+  const ood = { ...row('X-VLA', 3.8, 'a', 'dec09'), comparisonId: 'pair' };
+  const source = data([]);
+  source.benchmark.joint = { id: board([id]), ood: board([ood]) };
+  for (const face of ['id', 'ood']) {
+    const [r] = rankings(source, 'joint', face);
+    assert.deepEqual([r.id, r.ood, r.submissionId], [4.2, 3.8, face === 'id' ? 'dec07' : 'dec09']);
+  }
+  ood.version = 'b';
+  assert.equal(rankings(source, 'joint', 'id')[0].ood, null);
+});

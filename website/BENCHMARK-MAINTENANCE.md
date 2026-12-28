@@ -43,14 +43,15 @@ python3 -m http.server 4173
 
 ```js
 "example-model-per-suite-2026-12-15": {
-  "organization": "Example Research Team",
-  "organizationShort": "Example Team",
+  "team": "Example Robotics Lab",
+  "organization": "Example University",
   "date": "2026-12-15",
   "details": "Evaluation protocol, benchmark version, checkpoint and other relevant notes."
 }
 ```
 
-- `organization`：实际提供评测结果的团队，不一定是原模型开发团队。
+- `team` 可选，使用提交方确认的团队名或可从论文、技术报告、团队官网核实的正式署名。仅有机构名时省略此字段，避免用模型名拼接 “team”。榜单用常规字重先显示机构，再另起一行显示团队。详情和搜索同时使用两者。
+- `organization` 填写成绩贡献方的机构名。只有一个公开署名时填在这里，省略 `team`。评测由其他团队运行时，在 `details` 里说明分工。
 - `organizationShort`：可选，表格中显示的简写；详情中仍显示完整名称。
 - `date`：结果日期，使用 `YYYY-MM-DD`。
 - `details`：建议记录真实评测设置、版本、checkpoint、试验次数、随机种子（如有）及其他需要说明的差异；不要猜测未知信息。
@@ -129,7 +130,7 @@ Distractor, Lighting, Background, Camera, Language, Sensor, Robot Init.
 - `protocol` 只使用 `per-suite` 或 `joint`。`splits` 只列实际发布的 `id`、`ood`；只发布 ID 时填 `["id"]`，并省略 `averages.ood`。
 - `averages` 是发布时的历史成绩快照，应与该次发布的成绩一致。以后重测，不要回头覆盖旧记录的快照。没有已公开综合成绩时可省略该字段。
 - 可选 `description` 补充必要信息、`url` 添加发布来源链接。批量发布或协议发布可以不填 `model`，使用 `title` 或 `displayTitle` 概括内容。
-- Benchmark 页的 Recent Updates 按日期倒序显示最新 3 条。历史记录保留在共享的 `updatesFeed` 中，仍可在项目首页的 News 查看。
+- Benchmark 页的 Recent Updates 按日期倒序显示全部榜单消息，支持在面板内滚动查看历史记录。
 
 ## 3. 更新已有模型与发布 Joint
 
@@ -203,7 +204,7 @@ node scripts/validate-data.cjs
 - [ ] 打开页面，分别切换 Per-Suite / Joint 和 ID / OOD，检查新增行与空榜单状态。
 - [ ] 默认按 Avg. 排名；切换分项、升降序、搜索和并列时，名次正确。
 - [ ] 检查模型详情、所有可用资源链接、能力雷达图；没有逐任务成绩。
-- [ ] Recent Updates 只显示最新 3 条，成绩摘要正确；点击模型和各 split 能定位。
+- [ ] Recent Updates 可滚动查看全部榜单消息，成绩摘要正确；点击模型和各 split 能定位。
 - [ ] 检查桌面和手机端，尤其横向滚动时 Rank / Model 固定列和图标可见性。
 - [ ] 查看 `git diff`，确认没有无关的成绩、资源、页面或共享样式变更；提交 PR/部署后再验证线上效果。
 
